@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Kaspa Research & Development | Kaspa",
+    "description": "Follow the research, plans, and upgrades shaping Kaspa, with a source for each update."
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — Real-time Decentralization"
+  },
+  "page": {
+    "heading": "Kaspa Research & Development",
+    "intro": "Follow the research, plans, and upgrades shaping Kaspa, with a source for each update.",
+    "languageNote": "Roadmap entries are available in English.",
+    "filterLabel": "Filter by stage",
+    "filters": {
+      "all": "All",
+      "recent": "Recently updated",
+      "research": "Research",
+      "planning": "Planning",
+      "development": "Development",
+      "live": "Live"
+    },
+    "latestUpdate": "Latest update",
+    "earlierUpdates": "Earlier updates",
+    "empty": "There are no entries at this stage.",
+    "target": "Target",
+    "plainLanguageHeading": "Simply Put and Why This Matters"
+  }
+}

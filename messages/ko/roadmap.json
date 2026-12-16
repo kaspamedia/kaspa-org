@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Kaspa 연구 및 개발 | Kaspa",
+    "description": "Kaspa의 연구, 계획, 업그레이드 소식을 확인하세요. 각 소식에 출처를 표시합니다."
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — 실시간 탈중앙화"
+  },
+  "page": {
+    "heading": "Kaspa 연구 및 개발",
+    "intro": "Kaspa의 연구, 계획, 업그레이드 소식을 확인하세요. 각 소식에 출처를 표시합니다.",
+    "languageNote": "개발 계획의 세부 내용은 영어로 제공됩니다.",
+    "filterLabel": "단계별 보기",
+    "filters": {
+      "all": "전체",
+      "recent": "최근 업데이트",
+      "research": "연구",
+      "planning": "계획",
+      "development": "개발",
+      "live": "활성"
+    },
+    "latestUpdate": "최신 소식",
+    "earlierUpdates": "이전 소식",
+    "empty": "이 단계에는 항목이 없습니다.",
+    "target": "목표",
+    "plainLanguageHeading": "내용과 중요한 이유"
+  }
+}

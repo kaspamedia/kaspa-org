@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Recherche et développement de Kaspa | Kaspa",
+    "description": "Suivez les recherches, les projets et les mises à niveau de Kaspa. Chaque actualité renvoie à une source."
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — La décentralisation en temps réel"
+  },
+  "page": {
+    "heading": "Recherche et développement de Kaspa",
+    "intro": "Suivez les recherches, les projets et les mises à niveau de Kaspa. Chaque actualité renvoie à une source.",
+    "languageNote": "Les entrées de la feuille de route sont disponibles en anglais.",
+    "filterLabel": "Filtrer par étape",
+    "filters": {
+      "all": "Tout",
+      "recent": "Mises à jour récentes",
+      "research": "Recherche",
+      "planning": "Planification",
+      "development": "Développement",
+      "live": "En service"
+    },
+    "latestUpdate": "Dernière actualité",
+    "earlierUpdates": "Actualités précédentes",
+    "empty": "Aucune entrée à cette étape.",
+    "target": "Objectif",
+    "plainLanguageHeading": "En clair et pourquoi c’est important"
+  }
+}

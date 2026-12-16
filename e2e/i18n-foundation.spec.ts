@@ -41,6 +41,11 @@ const englishRouteExpectations = {
     title: "Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa",
     description: "Get a wallet, buy KAS, and transfer to self-custody.",
   },
+  roadmap: {
+    title: "Kaspa Research & Development | Kaspa",
+    description:
+      "Follow the research, plans, and upgrades shaping Kaspa, with a source for each update.",
+  },
 } as const satisfies Record<PublicRouteId, EnglishRouteExpectation>;
 
 const publicRoutes = publicRouteGolden.map((route) => ({

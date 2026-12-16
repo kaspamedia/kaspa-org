@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server";
 
+import { Link } from "@/i18n/link";
 import type { Locale } from "@/i18n/locale-registry";
+import { localizedDestinationInventory } from "@/i18n/manifest";
+import { getRouteMessages } from "@/i18n/messages";
 
 import { ContributorStrip } from "../ContributorStrip";
 import { LoreLink } from "../LoreLink";
@@ -130,6 +133,15 @@ export async function LoreFoundationsSection({
             </LoreLink>
           ),
         })}
+      </p>
+
+      <p className="mt-3 text-[15px] leading-[1.72]">
+        <Link
+          href={localizedDestinationInventory.navigationRoadmap.pathname}
+          className="text-primary underline underline-offset-4"
+        >
+          {getRouteMessages(locale, "roadmap").page.heading}
+        </Link>
       </p>
 
       <ContributorStrip

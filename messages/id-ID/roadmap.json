@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Riset dan Pengembangan Kaspa | Kaspa",
+    "description": "Ikuti riset, rencana, dan peningkatan Kaspa. Setiap kabar menyertakan sumbernya."
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — Desentralisasi Real-time"
+  },
+  "page": {
+    "heading": "Riset dan Pengembangan Kaspa",
+    "intro": "Ikuti riset, rencana, dan peningkatan Kaspa. Setiap kabar menyertakan sumbernya.",
+    "languageNote": "Entri peta jalan tersedia dalam bahasa Inggris.",
+    "filterLabel": "Filter berdasarkan tahap",
+    "filters": {
+      "all": "Semua",
+      "recent": "Baru diperbarui",
+      "research": "Riset",
+      "planning": "Perencanaan",
+      "development": "Pengembangan",
+      "live": "Aktif"
+    },
+    "latestUpdate": "Kabar terbaru",
+    "earlierUpdates": "Kabar sebelumnya",
+    "empty": "Belum ada entri pada tahap ini.",
+    "target": "Sasaran",
+    "plainLanguageHeading": "Penjelasan singkat dan mengapa ini penting"
+  }
+}

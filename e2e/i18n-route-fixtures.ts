@@ -11,6 +11,7 @@ export const publicRouteGolden = [
   { id: "build", path: "/build" },
   { id: "assets", path: "/assets" },
   { id: "hodl", path: "/hodl" },
+  { id: "roadmap", path: "/roadmap" },
 ] as const;
 
 export type PublicRouteId = (typeof publicRouteGolden)[number]["id"];

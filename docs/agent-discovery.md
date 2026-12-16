@@ -1,7 +1,7 @@
 # Agent discovery
 
 `npm run build` regenerates `public/llms.txt` and `public/llms-full.txt` in
-its `postbuild` step. The generator reads the five English pages from this
+its `postbuild` step. The generator reads the English pages in the route manifest from this
 build's `.next/server/app` HTML artifacts. It never fetches the live site or
 calls an AI service. Missing artifacts, metadata, or main content fail generation.
 
