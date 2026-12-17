@@ -227,9 +227,8 @@
     "commandCopied": "Comando de {docker} copiado",
     "dockerHub": "{dockerHub}",
     "compile": "Compilar desde el código fuente",
-    "imageNotice": "La etiqueta latest de Docker puede ir por detrás de GitHub. Comprueba la versión de la imagen antes de actualizar.",
-    "upgrade": "Al iniciar por primera vez con --utxoindex, v2.3.0 te pedirá reconstruir los índices antiguos con datos locales. Reserva tiempo adicional. Para consultar covenants, activa también --covenant-index.",
-    "storage": "En nodos podados, --rocksdb-preset=lowio reduce las escrituras en disco a costa de usar más RAM."
+    "upgrade": "Al iniciar por primera vez con <flag>--utxoindex</flag>, v2.3.0 te pedirá reconstruir los índices antiguos con datos locales. Reserva tiempo adicional. Para consultar covenants, activa también <flag>--covenant-index</flag>.",
+    "storage": "En nodos podados, <flag>--rocksdb-preset=lowio</flag> reduce las escrituras en disco a costa de usar más RAM."
   },
   "tooling": {
     "heading": {
@@ -324,7 +323,7 @@
       },
       "node": {
         "title": "Nodo y {rpc}",
-        "description": "Consulta los UTXO por dirección en páginas, búscalos por ID de covenant u obtén transacciones por bloque de aceptación.",
+        "description": "Consulta los UTXO por dirección en páginas, búscalos por ID de covenant u obtén transacciones por sus ID y el bloque que las aceptó.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Última versión"
@@ -363,7 +362,7 @@
       "toccata": {
         "label": "Activa en la red principal",
         "title": "Programabilidad de {toccata}",
-        "description": "{toccata} introdujo los UTXO programables en {kaspa}. Evita Groth16 y RISC Zero STARK en nuevos despliegues. Rusty Kaspa v2.3.0 eliminó el SDK de ZK."
+        "description": "{toccata} introdujo los UTXO programables en {kaspa}. Evita los verificadores nativos de Groth16 y RISC Zero STARK de Kaspa en nuevos despliegues en producción. Rusty Kaspa v2.3.0 eliminó el SDK de ZK."
       },
       "silverscript": {
         "label": "Herramientas de covenant",

@@ -15,6 +15,10 @@ import {
 import { ArrowUpRightIcon, CheckIcon, ClipboardIcon } from "../icons";
 import { MetaPill } from "../ui";
 
+function renderFlag(value: React.ReactNode) {
+  return <code className="text-[0.9em] whitespace-nowrap">{value}</code>;
+}
+
 export default function RunNodeSection() {
   const t = useTranslations("build.runNode");
   const [copied, setCopied] = useState(false);
@@ -62,10 +66,6 @@ export default function RunNodeSection() {
                 grpc: BUILD_TERMS.grpc,
                 p2p: BUILD_TERMS.p2p,
               })}
-            </p>
-
-            <p className="text-secondary mt-3 text-[15px] leading-[1.7]">
-              {t("imageNotice")}
             </p>
 
             <button
@@ -116,8 +116,8 @@ export default function RunNodeSection() {
               {KASPA_VERSION}
               <ArrowUpRightIcon size={10} />
             </ExternalLink>
-            <p>{t("upgrade")}</p>
-            <p>{t("storage")}</p>
+            <p>{t.rich("upgrade", { flag: renderFlag })}</p>
+            <p>{t.rich("storage", { flag: renderFlag })}</p>
           </div>
         </div>
       </div>

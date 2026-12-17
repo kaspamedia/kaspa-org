@@ -227,9 +227,8 @@
     "commandCopied": "已复制 {docker} 命令",
     "dockerHub": "{dockerHub}",
     "compile": "从源代码编译",
-    "imageNotice": "Docker 的 latest 标签可能落后于 GitHub 发布的版本。升级前请检查镜像版本。",
-    "upgrade": "首次使用 --utxoindex 启动 v2.3.0 时，系统会提示你用本地数据重建旧索引。请预留额外时间。如需按契约查询，请同时启用 --covenant-index。",
-    "storage": "在剪枝节点上，--rocksdb-preset=lowio 可减少磁盘写入，但会占用更多内存。"
+    "upgrade": "首次使用 <flag>--utxoindex</flag> 启动 v2.3.0 时，系统会提示你用本地数据重建旧索引。请预留额外时间。如需按契约查询，请同时启用 <flag>--covenant-index</flag>。",
+    "storage": "在剪枝节点上，<flag>--rocksdb-preset=lowio</flag> 可减少磁盘写入，但会占用更多内存。"
   },
   "tooling": {
     "heading": {
@@ -324,7 +323,7 @@
       },
       "node": {
         "title": "节点与 {rpc}",
-        "description": "按地址分页查询 UTXO，按契约 ID 查找 UTXO，或按接受交易的区块获取交易。",
+        "description": "按地址分页查询 UTXO，按契约 ID 查找 UTXO，或按交易 ID 和接受交易的区块获取交易。",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "最新版本"
@@ -363,7 +362,7 @@
       "toccata": {
         "label": "已在主网上线",
         "title": "{toccata} 可编程能力",
-        "description": "{toccata} 为 {kaspa} 引入了可编程 UTXO。新部署应避免使用 Groth16 和 RISC Zero STARK。Rusty Kaspa v2.3.0 已移除 ZK SDK。"
+        "description": "{toccata} 为 {kaspa} 引入了可编程 UTXO。在生产环境中新部署应用时，请避免使用 Kaspa 的 Groth16 和 RISC Zero STARK 原生验证器。Rusty Kaspa v2.3.0 已移除 ZK SDK。"
       },
       "silverscript": {
         "label": "契约工具",

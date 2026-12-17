@@ -227,9 +227,8 @@
     "commandCopied": "Comando do {docker} copiado",
     "dockerHub": "{dockerHub}",
     "compile": "Compilar a partir do código-fonte",
-    "imageNotice": "A tag latest do Docker pode ficar atrás da versão do GitHub. Confira a versão da imagem antes de atualizar.",
-    "upgrade": "Na primeira inicialização com --utxoindex, a v2.3.0 pede para recriar índices antigos com dados locais. Reserve um tempo extra. Para consultar covenants, ative também --covenant-index.",
-    "storage": "Em nós podados, --rocksdb-preset=lowio reduz as gravações em disco, mas usa mais RAM."
+    "upgrade": "Na primeira inicialização com <flag>--utxoindex</flag>, a v2.3.0 pede para recriar índices antigos com dados locais. Reserve um tempo extra. Para consultar covenants, ative também <flag>--covenant-index</flag>.",
+    "storage": "Em nós podados, <flag>--rocksdb-preset=lowio</flag> reduz as gravações em disco, mas usa mais RAM."
   },
   "tooling": {
     "heading": {
@@ -324,7 +323,7 @@
       },
       "node": {
         "title": "Nó e {rpc}",
-        "description": "Consulte UTXOs por endereço com paginação, busque por ID de covenant ou obtenha transações por bloco de aceitação.",
+        "description": "Consulte UTXOs por endereço com paginação, busque por ID de covenant ou obtenha transações pelos IDs e pelo bloco que as aceitou.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Versão mais recente"
@@ -363,7 +362,7 @@
       "toccata": {
         "label": "Ativo na mainnet",
         "title": "Programabilidade do {toccata}",
-        "description": "{toccata} trouxe UTXOs programáveis para {kaspa}. Evite Groth16 e RISC Zero STARK em novas implantações. O Rusty Kaspa v2.3.0 removeu o SDK ZK."
+        "description": "{toccata} trouxe UTXOs programáveis para {kaspa}. Evite os verificadores nativos de Groth16 e RISC Zero STARK da Kaspa em novas implantações em produção. O Rusty Kaspa v2.3.0 removeu o SDK ZK."
       },
       "silverscript": {
         "label": "Ferramentas de covenant",

@@ -227,9 +227,8 @@
     "commandCopied": "Perintah {docker} disalin",
     "dockerHub": "{dockerHub}",
     "compile": "Kompilasi dari kode sumber",
-    "imageNotice": "Tag latest di Docker bisa tertinggal dari GitHub. Periksa versi image sebelum memperbarui.",
-    "upgrade": "Saat pertama dijalankan dengan --utxoindex, v2.3.0 meminta Anda membangun ulang indeks lama dari data lokal. Siapkan waktu tambahan. Untuk kueri covenant, aktifkan juga --covenant-index.",
-    "storage": "Pada node yang menjalankan pruning, --rocksdb-preset=lowio mengurangi penulisan ke disk tetapi membutuhkan lebih banyak RAM."
+    "upgrade": "Saat pertama dijalankan dengan <flag>--utxoindex</flag>, v2.3.0 meminta Anda membangun ulang indeks lama dari data lokal. Siapkan waktu tambahan. Untuk kueri covenant, aktifkan juga <flag>--covenant-index</flag>.",
+    "storage": "Pada node yang menjalankan pruning, <flag>--rocksdb-preset=lowio</flag> mengurangi penulisan ke disk tetapi membutuhkan lebih banyak RAM."
   },
   "tooling": {
     "heading": {
@@ -324,7 +323,7 @@
       },
       "node": {
         "title": "Node dan {rpc}",
-        "description": "Telusuri UTXO per halaman berdasarkan alamat, cari berdasarkan ID covenant, atau ambil transaksi berdasarkan blok yang menerimanya.",
+        "description": "Telusuri UTXO per halaman berdasarkan alamat, cari berdasarkan ID covenant, atau ambil transaksi berdasarkan ID transaksi dan blok yang menerimanya.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Rilis terbaru"
@@ -363,7 +362,7 @@
       "toccata": {
         "label": "Tersedia di mainnet",
         "title": "Programabilitas {toccata}",
-        "description": "{toccata} menghadirkan UTXO yang dapat diprogram di {kaspa}. Hindari Groth16 dan RISC Zero STARK untuk penerapan baru. Rusty Kaspa v2.3.0 menghapus SDK ZK."
+        "description": "{toccata} menghadirkan UTXO yang dapat diprogram di {kaspa}. Hindari verifikator bawaan Kaspa untuk Groth16 dan RISC Zero STARK dalam penerapan baru di lingkungan produksi. Rusty Kaspa v2.3.0 menghapus SDK ZK."
       },
       "silverscript": {
         "label": "Alat covenant",

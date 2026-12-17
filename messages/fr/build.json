@@ -227,9 +227,8 @@
     "commandCopied": "Commande {docker} copiée",
     "dockerHub": "{dockerHub}",
     "compile": "Compiler depuis le code source",
-    "imageNotice": "Le tag latest de Docker peut être en retard sur GitHub. Vérifiez la version de l’image avant la mise à niveau.",
-    "upgrade": "Au premier démarrage avec --utxoindex, la version v2.3.0 propose de reconstruire les anciens index à partir des données locales. Prévoyez un délai supplémentaire. Pour interroger les covenants, activez aussi --covenant-index.",
-    "storage": "Sur les nœuds élagués, --rocksdb-preset=lowio réduit les écritures sur disque mais utilise plus de RAM."
+    "upgrade": "Au premier démarrage avec <flag>--utxoindex</flag>, la version v2.3.0 propose de reconstruire les anciens index à partir des données locales. Prévoyez un délai supplémentaire. Pour interroger les covenants, activez aussi <flag>--covenant-index</flag>.",
+    "storage": "Sur les nœuds élagués, <flag>--rocksdb-preset=lowio</flag> réduit les écritures sur disque mais utilise plus de RAM."
   },
   "tooling": {
     "heading": {
@@ -324,7 +323,7 @@
       },
       "node": {
         "title": "Nœud et {rpc}",
-        "description": "Parcourez les UTXO par adresse avec pagination, recherchez-les par identifiant de covenant ou récupérez les transactions par bloc d’acceptation.",
+        "description": "Parcourez les UTXO par adresse avec pagination, recherchez-les par identifiant de covenant ou récupérez les transactions à partir de leurs identifiants et du bloc qui les a acceptées.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Dernière version"
@@ -363,7 +362,7 @@
       "toccata": {
         "label": "Actif sur le réseau principal",
         "title": "Programmabilité de {toccata}",
-        "description": "{toccata} a introduit les UTXO programmables sur {kaspa}. Évitez Groth16 et RISC Zero STARK pour les nouveaux déploiements. Rusty Kaspa v2.3.0 a retiré le SDK ZK."
+        "description": "{toccata} a introduit les UTXO programmables sur {kaspa}. Évitez les vérificateurs natifs de Kaspa pour Groth16 et RISC Zero STARK lors des nouvelles mises en production. Rusty Kaspa v2.3.0 a retiré le SDK ZK."
       },
       "silverscript": {
         "label": "Outils de covenant",

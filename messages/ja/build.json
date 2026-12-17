@@ -227,9 +227,8 @@
     "commandCopied": "{docker} コマンドをコピーしました",
     "dockerHub": "{dockerHub}",
     "compile": "ソースからコンパイル",
-    "imageNotice": "Docker の latest タグは GitHub のリリースより古い場合があります。更新前にイメージのバージョンを確認してください。",
-    "upgrade": "v2.3.0 を --utxoindex 付きで初めて起動すると、古いインデックスをローカルデータから再構築するか確認されます。通常より時間がかかります。コベナンツの検索には --covenant-index も有効にしてください。",
-    "storage": "剪定済みノードでは --rocksdb-preset=lowio でディスクへの書き込みを減らせますが、RAM の使用量は増えます。"
+    "upgrade": "v2.3.0 を <flag>--utxoindex</flag> 付きで初めて起動すると、古いインデックスをローカルデータから再構築するか確認されます。通常より時間がかかります。コベナントの検索には <flag>--covenant-index</flag> も有効にしてください。",
+    "storage": "剪定済みノードでは <flag>--rocksdb-preset=lowio</flag> でディスクへの書き込みを減らせますが、RAM の使用量は増えます。"
   },
   "tooling": {
     "heading": {
@@ -324,7 +323,7 @@
       },
       "node": {
         "title": "ノードと {rpc}",
-        "description": "アドレス別に UTXO をページ単位で取得したり、コベナンツ ID で検索したり、取引を承認したブロックから取引を取得したりできます。",
+        "description": "アドレス別に UTXO をページ単位で取得したり、コベナント ID で検索したり、取引 ID とその取引を承認したブロックを指定して取引を取得したりできます。",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "最新リリース"
@@ -363,7 +362,7 @@
       "toccata": {
         "label": "メインネットで稼働中",
         "title": "{toccata} プログラマビリティ",
-        "description": "{toccata} で {kaspa} にプログラム可能な UTXO が導入されました。新規導入では Groth16 と RISC Zero STARK を避けてください。Rusty Kaspa v2.3.0 で ZK SDK は削除されました。"
+        "description": "{toccata} で {kaspa} にプログラム可能な UTXO が導入されました。新たに本番環境に導入する際は、Kaspa の Groth16 と RISC Zero STARK のネイティブ検証機能を避けてください。Rusty Kaspa v2.3.0 で ZK SDK は削除されました。"
       },
       "silverscript": {
         "label": "コベナントツール",

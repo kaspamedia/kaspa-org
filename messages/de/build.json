@@ -227,9 +227,8 @@
     "commandCopied": "{docker}-Befehl kopiert",
     "dockerHub": "{dockerHub}",
     "compile": "Aus Quellcode kompilieren",
-    "imageNotice": "Das Docker-Tag latest kann hinter GitHub zurückliegen. Prüfe vor dem Upgrade die Version des Images.",
-    "upgrade": "Beim ersten Start mit --utxoindex fragt v2.3.0, ob ältere Indizes aus lokalen Daten neu aufgebaut werden sollen. Plane dafür Zeit ein. Für Covenant-Abfragen aktiviere zusätzlich --covenant-index.",
-    "storage": "Auf Pruning-Nodes reduziert --rocksdb-preset=lowio die Schreibzugriffe auf den Datenträger, benötigt aber mehr RAM."
+    "upgrade": "Beim ersten Start mit <flag>--utxoindex</flag> fragt v2.3.0, ob ältere Indizes aus lokalen Daten neu aufgebaut werden sollen. Plane dafür Zeit ein. Für Covenant-Abfragen aktiviere zusätzlich <flag>--covenant-index</flag>.",
+    "storage": "Auf Pruning-Nodes reduziert <flag>--rocksdb-preset=lowio</flag> die Schreibzugriffe auf den Datenträger, benötigt aber mehr RAM."
   },
   "tooling": {
     "heading": {
@@ -324,7 +323,7 @@
       },
       "node": {
         "title": "Node und {rpc}",
-        "description": "Rufe UTXOs je Adresse seitenweise ab, suche nach Covenant-ID oder frage Transaktionen nach dem Block ab, der sie akzeptiert hat.",
+        "description": "Rufe UTXOs je Adresse seitenweise ab, suche nach Covenant-ID oder rufe Transaktionen anhand ihrer IDs und des Blocks ab, der sie akzeptiert hat.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Neueste Version"
@@ -363,7 +362,7 @@
       "toccata": {
         "label": "Im Mainnet aktiv",
         "title": "{toccata}-Programmierbarkeit",
-        "description": "{toccata} führte programmierbare UTXOs auf {kaspa} ein. Vermeide Groth16 und RISC Zero STARK bei neuen Anwendungen. Rusty Kaspa v2.3.0 hat das ZK-SDK entfernt."
+        "description": "{toccata} führte programmierbare UTXOs auf {kaspa} ein. Vermeide bei neuen Produktivsystemen die nativen Verifizierer von Kaspa für Groth16 und RISC Zero STARK. Rusty Kaspa v2.3.0 hat das ZK-SDK entfernt."
       },
       "silverscript": {
         "label": "Covenant-Werkzeuge",
