@@ -196,7 +196,7 @@
       "programmability": {
         "tier": "Programmable apps",
         "title": "Build programmable apps",
-        "description": "Compare {covenants}, {basedApps}, and specialist {inlineZk}. {fullVprogs} remain the future direction for composition between independent apps.",
+        "description": "Compare {covenants} and {basedApps}. {fullVprogs} remain the future direction for composition between independent apps.",
         "guide": "Choose a model",
         "toccata": "Toccata developer guide"
       },
@@ -226,7 +226,10 @@
     "copyCommand": "Copy {docker} command",
     "commandCopied": "{docker} command copied",
     "dockerHub": "{dockerHub}",
-    "compile": "Compile from source"
+    "compile": "Compile from source",
+    "imageNotice": "Docker’s latest tag can lag behind GitHub. Check the image version before upgrading.",
+    "upgrade": "On first start with --utxoindex, v2.3.0 prompts you to rebuild older indexes from local data. Allow extra time. For covenant lookups, also enable --covenant-index.",
+    "storage": "On pruned nodes, --rocksdb-preset=lowio reduces disk writes at the cost of extra RAM."
   },
   "tooling": {
     "heading": {
@@ -321,7 +324,7 @@
       },
       "node": {
         "title": "Node and {rpc}",
-        "description": "Run full infrastructure or go deeper into the node stack.",
+        "description": "Page through UTXOs by address, look them up by covenant ID, or fetch transactions by accepting block.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Latest release"
@@ -360,7 +363,7 @@
       "toccata": {
         "label": "Live on mainnet",
         "title": "{toccata} programmability",
-        "description": "{toccata} added programmable UTXOs to {kaspa} through covenants, transaction introspection, ZK verification, and sequencing support for based apps. It has been live on mainnet since June 30, 2026."
+        "description": "{toccata} brought programmable UTXOs to {kaspa}. Avoid Groth16 and RISC Zero STARK for new deployments. Rusty Kaspa v2.3.0 removed the ZK SDK."
       },
       "silverscript": {
         "label": "Covenant tooling",
@@ -422,7 +425,7 @@
       "hardware": "What hardware do I need for a node?",
       "toccata": "What changed with {toccata}, and what is live on mainnet?",
       "covenants": "What are covenants in {kaspa}?",
-      "programmability": "Should I use {covenants}, {basedApps}, or {inlineZk}?",
+      "programmability": "Should I use {covenants} or {basedApps}?",
       "silverscript": "What is {silverscript}?",
       "testing": "How should I test a programmable Kaspa app before deploying it?"
     }
