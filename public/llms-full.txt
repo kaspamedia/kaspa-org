@@ -77,7 +77,7 @@ The original Golang node was rewritten from scratch in Rust. The rewrite was bac
 
 That rewrite is what made Crescendo possible. Kaspa could not move to 10 blocks per second on mainnet without it. Crescendo is where the thesis became live. [Crescendo reference](https://medium.com/@michaelsuttonil/unveiling-the-crescendo-hard-fork-roadmap-10bps-and-more-6072329e177f) · [Release notes](https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0)
 
-[View Rusty Kaspa contributors on GitHub+33 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
+[View Rusty Kaspa contributors on GitHub+31 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
 
 * * *
 
@@ -85,9 +85,7 @@ That rewrite is what made Crescendo possible. Kaspa could not move to 10 blocks 
 
 Toccata activated on mainnet on June 30, 2026, at DAA score 474,165,565. Programmability on L1. Covenants -- the construction coined by Gregory Maxwell in a 2013 BitcoinTalk post -- are spending rules that carry state forward across transactions. They restrict who can spend and how. This is what programmability means in a UTXO-principled, verification-oriented environment like Bitcoin or Kaspa. Covenants open the way to vaults, smart wallets, and native assets. [BitcoinTalk, 2013](https://bitcointalk.org/index.php?topic=278122.msg2970937#msg2970937)
 
-Toccata is a ground-up design of OP\_CAT, the heatedly debated Bitcoin opcode. Block headers carry a designated sequencing commitment to application transaction ordering, enabling ZK-enforced based-apps.
-
-Toccata introduced native verification of Groth16 and RISC Zero STARK proofs. [Developers advise against both](https://medium.com/@michaelsuttonil/what-the-risc-zero-advisory-means-for-kaspas-zk-covenants-e8cb067ea65b) for new deployments. Groth16 relies on BN254, whose security is in question. The native STARK verifier can accept invalid proofs. KAS transfers and non-ZK covenants are unaffected.
+Toccata is a ground-up design of OP\_CAT, the heatedly debated Bitcoin opcode. It ships a ZK proof verifier as a native opcode -- Groth16 and RISC Zero STARK verification at L1, the only L1 with native STARK verification. Block headers carry a designated sequencing commitment to application transaction ordering, enabling ZK-enforced based-apps.
 
 #### Silverscript
 
