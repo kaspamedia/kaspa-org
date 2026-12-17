@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Forschung und Entwicklung bei Kaspa | Kaspa",
+    "description": "Verfolge Forschung, Pläne und Upgrades bei Kaspa. Jede Meldung verweist auf ihre Quelle."
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa – Echtzeit-Dezentralisierung"
+  },
+  "page": {
+    "heading": "Forschung und Entwicklung bei Kaspa",
+    "intro": "Verfolge Forschung, Pläne und Upgrades bei Kaspa. Jede Meldung verweist auf ihre Quelle.",
+    "languageNote": "Die Roadmap-Einträge sind auf Englisch verfügbar.",
+    "filterLabel": "Nach Phase filtern",
+    "filters": {
+      "all": "Alle",
+      "recent": "Kürzlich aktualisiert",
+      "research": "Forschung",
+      "planning": "Planung",
+      "development": "Entwicklung",
+      "live": "Aktiv"
+    },
+    "latestUpdate": "Neuestes Update",
+    "earlierUpdates": "Frühere Updates",
+    "empty": "In dieser Phase gibt es keine Einträge.",
+    "target": "Ziel",
+    "plainLanguageHeading": "Einfach erklärt und warum es wichtig ist"
+  }
+}

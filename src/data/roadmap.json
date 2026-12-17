@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "contentLanguage": "en",
+  "entries": [
+    {
+      "id": "pqai",
+      "stage": "development",
+      "title": "PQAI protocol upgrade",
+      "summary": "Kaspa developers are working on native hash-based signatures as part of a transition toward post-quantum cryptography.",
+      "plainLanguage": "For people and businesses that hold their own keys, PQAI would give wallets a path to support signatures designed to resist quantum attacks. It would also change how nodes verify the set of unspent outputs when they sync.",
+      "technicalContext": {
+        "summary": "The proposal pairs native hash-based signatures with QuHash, a hash-based commitment to the unspent output set. The roadmap also outlines work on additional opcodes for STARK proof verification. Existing Schnorr and ECDSA addresses would stay usable under the proposal. Migration would depend on compatible wallets.",
+        "sources": [
+          {
+            "label": "Ori Newman’s PQAI roadmap",
+            "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e"
+          }
+        ]
+      },
+      "target": {
+        "label": "End of January 2027",
+        "source": {
+          "kind": "announcement",
+          "label": "Ori Newman’s PQAI roadmap",
+          "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e"
+        }
+      },
+      "updates": [
+        {
+          "id": "signature-pr-opened",
+          "date": "2026-12-13",
+          "summary": "A Rusty Kaspa pull request proposes signature verification for testing on Testnet 14.",
+          "source": {
+            "kind": "github-pull-request",
+            "label": "Rusty Kaspa PR #1199",
+            "url": "https://github.com/kaspanet/rusty-kaspa/pull/1199"
+          }
+        },
+        {
+          "id": "developer-roadmap-published",
+          "date": "2026-12-13",
+          "summary": "Ori Newman published the proposed scope of the PQAI fork, including native hash-based signatures and a new commitment to the set of unspent coins.",
+          "source": {
+            "kind": "announcement",
+            "label": "Ori Newman’s PQAI roadmap",
+            "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dagknight",
+      "stage": "development",
+      "title": "DAGKnight",
+      "summary": "A proposed consensus upgrade that adapts to observed network delays when ordering blocks.",
+      "plainLanguage": "When network delays change, wallets and applications need a way to decide when a payment is safe to accept. DAGKnight aims to make that decision more responsive to network conditions while keeping Kaspa’s permissionless proof of work.",
+      "technicalContext": {
+        "summary": "KIP-2 proposes adapting the block-ordering protocol to observed delays by moving away from GHOSTDAG’s fixed k parameter. It also proposes support for wallet-specific confirmation policies, so acceptance can depend on network conditions and the recipient’s risk tolerance.",
+        "sources": [
+          {
+            "label": "DAGKnight proposal (KIP-2)",
+            "url": "https://github.com/kaspanet/kips/blob/master/kip-0002.md"
+          }
+        ]
+      },
+      "updates": [
+        {
+          "id": "depth-limit-pr-opened",
+          "date": "2026-09-08",
+          "summary": "A Rusty Kaspa pull request proposes a change to how the DAGKnight implementation limits its block-ordering work.",
+          "source": {
+            "kind": "github-pull-request",
+            "label": "Rusty Kaspa PR #1127",
+            "url": "https://github.com/kaspanet/rusty-kaspa/pull/1127"
+          }
+        },
+        {
+          "id": "kip-published",
+          "summary": "Kaspa Improvement Proposal 2 describes the proposed move from GHOSTDAG to DAGKnight.",
+          "source": {
+            "kind": "proposal",
+            "label": "Kaspa Improvement Proposal 2",
+            "url": "https://github.com/kaspanet/kips/blob/master/kip-0002.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "network-split-payments",
+      "stage": "planning",
+      "title": "Payments during network splits",
+      "summary": "Kaspa’s longer-term plan explores ways for payments to keep moving locally when parts of the wider network lose contact.",
+      "plainLanguage": "A regional internet outage can cut local businesses off from the wider network even while their local connections still work. This work explores how people in those connected areas could keep paying one another during a wider interruption.",
+      "technicalContext": {
+        "summary": "Kaspa’s published direction proposes combining payment channels with finality windows that adapt to observed mining power. The aim is local payment progress during a split, alongside DAGKnight’s work on protecting previously confirmed transactions.",
+        "sources": [
+          {
+            "label": "Kaspa’s protocol overview",
+            "url": "https://kaspa.org/lore"
+          }
+        ]
+      },
+      "updates": [
+        {
+          "id": "protocol-direction-described",
+          "summary": "Kaspa’s protocol overview describes payment channels and finality rules that could adapt to the mining power a part of the network can see.",
+          "source": {
+            "kind": "announcement",
+            "label": "Kaspa protocol overview",
+            "url": "https://kaspa.org/lore"
+          }
+        }
+      ]
+    },
+    {
+      "id": "higher-block-rate",
+      "stage": "research",
+      "title": "Toward 100 blocks per second",
+      "summary": "Kaspa is researching a move from 10 to 100 blocks per second, including changes to how miners reference recent blocks and how nodes process them.",
+      "plainLanguage": "Kaspa’s Real-Time Decentralization goal is to draw enough evidence from its mining network to inform time-sensitive decisions. At 100 blocks per second, the network could gather more proof-of-work samples in the time it takes messages to travel among miners.",
+      "technicalContext": {
+        "summary": "A higher block rate has to account for block propagation, validation and the resources a new node needs to catch up. The research includes changes to how miners reference recent blocks and how nodes handle the added work.",
+        "sources": [
+          {
+            "label": "Michael Sutton on block rate and Real-Time Decentralization",
+            "url": "https://bitcoin-takeover.com/transcripts/s17-e52-michael-sutton-kaspa-dag-knight-covenants-research"
+          },
+          {
+            "label": "Kaspa’s protocol overview",
+            "url": "https://kaspa.org/lore"
+          }
+        ]
+      },
+      "updates": [
+        {
+          "id": "throughput-direction-described",
+          "summary": "Kaspa’s protocol overview identifies blockDAG design changes and node performance improvements as work toward 100 blocks per second.",
+          "source": {
+            "kind": "announcement",
+            "label": "Kaspa protocol overview",
+            "url": "https://kaspa.org/lore"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toccata",
+      "stage": "live",
+      "title": "Toccata",
+      "summary": "Toccata expanded Kaspa’s base-layer programmability with native covenants, transaction introspection, proof verification and app-specific sequencing commitments.",
+      "plainLanguage": "Businesses could build escrow with agreed release conditions, and applications can verify the order of their on-chain activity against a shared record. That is the practical idea behind Kaspa’s “Sovereignty as a Service” framing. Independent parties can coordinate and verify settlement using rules the network checks.",
+      "technicalContext": {
+        "summary": "Covenants can carry spending rules and state across transactions. Toccata also introduced app-specific sequencing commitments and proof verification. The developer docs describe which proof schemes are available for new deployments.",
+        "sources": [
+          {
+            "label": "Kaspa developer docs on programmability",
+            "url": "https://docs.kaspa.org/programmability"
+          },
+          {
+            "label": "Partitioned sequencing commitments (KIP-21)",
+            "url": "https://github.com/kaspanet/kips/blob/master/kip-0021.md"
+          }
+        ]
+      },
+      "updates": [
+        {
+          "id": "mainnet-activated",
+          "date": "2026-06-30",
+          "summary": "The Toccata network upgrade activated on Kaspa mainnet.",
+          "source": {
+            "kind": "activation",
+            "label": "Kaspa developer documentation",
+            "url": "https://kaspa.org/build#developments"
+          }
+        },
+        {
+          "id": "mainnet-release-published",
+          "date": "2026-06-05",
+          "summary": "Rusty Kaspa published the mainnet release and its activation threshold.",
+          "source": {
+            "kind": "github-release",
+            "label": "Rusty Kaspa v2.0.0 release",
+            "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crescendo",
+      "stage": "live",
+      "title": "Crescendo",
+      "summary": "Crescendo raised Kaspa’s mainnet block rate from one to ten blocks per second.",
+      "plainLanguage": "Crescendo made Kaspa’s proof-of-work network more responsive. Wallets and applications get more frequent opportunities for transactions to enter the ledger while mining stays open and node operators can verify the network independently.",
+      "technicalContext": {
+        "summary": "A longest-chain proof-of-work design selects one branch as canonical. Kaspa’s blockDAG orders blocks mined in parallel, which makes a higher block cadence possible. Confidence in a payment still depends on how information travels through the network and the recipient’s confirmation policy.",
+        "sources": [
+          {
+            "label": "Crescendo specification (KIP-14)",
+            "url": "https://github.com/kaspanet/kips/blob/master/kip-0014.md"
+          },
+          {
+            "label": "Kaspa’s proof-of-work design",
+            "url": "https://kaspa.org/lore"
+          }
+        ]
+      },
+      "updates": [
+        {
+          "id": "mainnet-activated",
+          "date": "2025-05-05",
+          "summary": "The ten-blocks-per-second upgrade activated on Kaspa mainnet.",
+          "source": {
+            "kind": "activation",
+            "label": "Kaspa protocol overview",
+            "url": "https://kaspa.org/lore"
+          }
+        },
+        {
+          "id": "mainnet-release-published",
+          "summary": "The Crescendo release describes the block-rate change and the conditions for mainnet activation.",
+          "source": {
+            "kind": "github-release",
+            "label": "Rusty Kaspa v1.0.0 release",
+            "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0"
+          }
+        }
+      ]
+    }
+  ]
+}

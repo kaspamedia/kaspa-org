@@ -51,6 +51,12 @@ export const routeManifest = defineRouteManifest({
     namespaces: ["shared", "hodl"],
     sitemap: { changeFrequency: "weekly", priority: 0.9 },
   },
+  roadmap: {
+    id: "roadmap",
+    pathname: "/roadmap",
+    namespaces: ["shared", "roadmap"],
+    sitemap: { changeFrequency: "weekly", priority: 0.8 },
+  },
 });
 
 export type RouteId = Extract<keyof typeof routeManifest, string>;
@@ -77,6 +83,7 @@ export const localizedDestinationInventory = {
   navigationLore: { pathname: routeManifest.lore.pathname },
   navigationHodl: { pathname: routeManifest.hodl.pathname },
   navigationBuild: { pathname: routeManifest.build.pathname },
+  navigationRoadmap: { pathname: routeManifest.roadmap.pathname },
   logoAssets: { pathname: routeManifest.assets.pathname },
   homeGetStarted: { pathname: routeManifest.lore.pathname },
   homeGetWallet: { pathname: routeManifest.hodl.pathname, hash: "wallet" },

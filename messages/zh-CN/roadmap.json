@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Kaspa 研究与开发 | Kaspa",
+    "description": "了解 Kaspa 的研究、计划与升级。每项更新都附有来源。"
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — 实时去中心化"
+  },
+  "page": {
+    "heading": "Kaspa 研究与开发",
+    "intro": "了解 Kaspa 的研究、计划与升级。每项更新都附有来源。",
+    "languageNote": "路线图条目以英文提供。",
+    "filterLabel": "按阶段筛选",
+    "filters": {
+      "all": "全部",
+      "recent": "近期更新",
+      "research": "研究",
+      "planning": "规划",
+      "development": "开发",
+      "live": "已上线"
+    },
+    "latestUpdate": "最新进展",
+    "earlierUpdates": "早期进展",
+    "empty": "此阶段暂无条目。",
+    "target": "目标",
+    "plainLanguageHeading": "简单来说，以及为什么重要"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Pesquisa e desenvolvimento da Kaspa | Kaspa",
+    "description": "Acompanhe as pesquisas, os planos e as atualizações da Kaspa. Cada novidade inclui uma fonte."
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — Descentralização em tempo real"
+  },
+  "page": {
+    "heading": "Pesquisa e desenvolvimento da Kaspa",
+    "intro": "Acompanhe as pesquisas, os planos e as atualizações da Kaspa. Cada novidade inclui uma fonte.",
+    "languageNote": "Os itens do roteiro estão disponíveis em inglês.",
+    "filterLabel": "Filtrar por etapa",
+    "filters": {
+      "all": "Todos",
+      "recent": "Atualizações recentes",
+      "research": "Pesquisa",
+      "planning": "Planejamento",
+      "development": "Desenvolvimento",
+      "live": "Em operação"
+    },
+    "latestUpdate": "Última novidade",
+    "earlierUpdates": "Novidades anteriores",
+    "empty": "Não há itens nesta etapa.",
+    "target": "Meta",
+    "plainLanguageHeading": "Em poucas palavras e por que isso importa"
+  }
+}

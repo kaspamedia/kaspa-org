@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Kaspaの研究開発 | Kaspa",
+    "description": "Kaspaの研究、計画、アップグレードの進捗を確認できます。各更新には出典があります。"
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — リアルタイムの分散化"
+  },
+  "page": {
+    "heading": "Kaspaの研究開発",
+    "intro": "Kaspaの研究、計画、アップグレードの進捗を確認できます。各更新には出典があります。",
+    "languageNote": "ロードマップの各項目は英語で掲載しています。",
+    "filterLabel": "段階で絞り込む",
+    "filters": {
+      "all": "すべて",
+      "recent": "最近の更新",
+      "research": "研究",
+      "planning": "計画",
+      "development": "開発",
+      "live": "稼働中"
+    },
+    "latestUpdate": "最新の進捗",
+    "earlierUpdates": "過去の進捗",
+    "empty": "この段階の項目はありません。",
+    "target": "目標",
+    "plainLanguageHeading": "簡単に言うと、なぜ重要なのか"
+  }
+}
