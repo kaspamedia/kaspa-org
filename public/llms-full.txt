@@ -877,9 +877,9 @@ Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.co
 
 Development
 
-KAA lets you change your signing key without changing your receiving address. In the one-time signature example, each spend sets the next key for the whole account. The prototype runs locally under existing covenant rules and hasn't been audited. Do not use it with real funds.
+KAA lets you change your signing key without changing your receiving address. In the one-time signature example, each spend sets the next key for the whole account. KAA uses Kaspa's existing covenant rules. Its latest hash-based signature examples also use experimental opcodes proposed for PQAI. The prototype runs locally and hasn't been audited. Do not use it with real funds.
 
-Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [KAA · GitHub](https://github.com/hmoog/kaa)
+Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [KAA · GitHub](https://github.com/hmoog/kaa) · [KAA dependencies, Dec 18, 2026](https://github.com/hmoog/kaa/blob/main/docs/building.md#pinned-versions) · [PR #23](https://github.com/hmoog/kaa/pull/23) · [PR #34](https://github.com/hmoog/kaa/pull/34)
 
 #### Hardware wallet support
 
@@ -911,9 +911,13 @@ Sources: [KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md) · [D
 
 Latest update Dec 13, 2026
 
-A proposed change would let DAGKnight switch paths when it finds a higher-ranked route through the DAG. [PR #1200](https://github.com/kaspanet/rusty-kaspa/pull/1200)
+A proposed change would let DAGKnight reconsider which path to follow as it evaluates a wider set of blocks. [PR #1200](https://github.com/kaspanet/rusty-kaspa/pull/1200)
 
 Earlier updates
+
+Dec 2, 2026
+
+Developers merged a new rule for breaking ties between competing paths into Rusty Kaspa's DAGKnight branch. [PR #1172](https://github.com/kaspanet/rusty-kaspa/pull/1172)
 
 Sep 8, 2026
 
@@ -973,11 +977,13 @@ Sources: [Rusty Kaspa v2.0.0](https://github.com/kaspanet/rusty-kaspa/releases/t
 
 ### Silverscript
 
-v1.0.2 released November 23, 2026
+v1.0.3 released December 19, 2026
 
-Silverscript is a high-level language for writing covenant rules. Its compiler translates those rules into Kaspa Script. The first stable release, v1.0.0, shipped on September 9, 2026.
+Silverscript is a high-level language for writing covenant rules. Its compiler translates those rules into Kaspa Script. This release removed built-in ZK verification support from the compiler and improved source code formatting.
 
-Sources: [Silverscript compiler](https://github.com/kaspanet/silverscript) · [Silverscript releases](https://github.com/kaspanet/silverscript/releases)
+v1.0.0 shipped on September 9, 2026, followed by v1.0.2 on November 23.
+
+Sources: [Silverscript compiler](https://github.com/kaspanet/silverscript) · [Silverscript releases](https://github.com/kaspanet/silverscript/releases) · [Silverscript v1.0.3](https://github.com/kaspanet/silverscript/releases/tag/v1.0.3) · [PR #269](https://github.com/kaspanet/silverscript/pull/269)
 
 ### KCC-20 fungible tokens
 
@@ -986,6 +992,14 @@ Specification finalized
 KCC-20 standardizes how token covenants describe balances and transfers, so wallets can use the same interface for different tokens. It requires no change to Kaspa's consensus rules.
 
 Sources: [KCC conventions](https://github.com/kaspanet/kccs) · [KCC-20](https://github.com/kaspanet/kccs/blob/main/kcc-0020.md)
+
+### Rusty Kaspa v2.3.0
+
+December 16, 2026
+
+Nodes can now index unspent outputs by covenant ID. Applications can retrieve large sets of outputs in pages and look up transactions by the block that accepted them. This release also removed the ZK SDK.
+
+Sources: [Rusty Kaspa v2.3.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0)
 
 ### Rusty Kaspa v2.1.0
 

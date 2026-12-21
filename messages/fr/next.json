@@ -65,7 +65,7 @@
     },
     "kaa": {
       "title": "Abstraction de compte sur Kaspa (KAA)",
-      "summary": "KAA permet de changer de clé de signature tout en gardant la même adresse de réception. Dans l’exemple des signatures à usage unique, chaque dépense définit la prochaine clé pour tout le compte. Le prototype fonctionne en local avec les règles actuelles des covenants et n’a pas été audité. Ne l’utilisez pas avec des fonds réels."
+      "summary": "KAA permet de changer de clé de signature tout en gardant la même adresse de réception. Dans l’exemple des signatures à usage unique, chaque dépense définit la prochaine clé pour tout le compte. KAA utilise les règles actuelles des covenants de Kaspa. Les derniers exemples de signatures fondées sur le hachage utilisent aussi des instructions expérimentales proposées pour PQAI. Le prototype fonctionne en local et n’a pas été audité. Ne l’utilisez pas avec des fonds réels."
     },
     "hardwareWallets": {
       "title": "Prise en charge des portefeuilles matériels",
@@ -91,13 +91,19 @@
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript est un langage de haut niveau pour écrire les règles des covenants. Son compilateur les traduit en Kaspa Script. La première version stable, v1.0.0, est sortie le 9 septembre 2026.",
-      "date": "v1.0.2 publiée le 23 novembre 2026"
+      "summary": "Silverscript est un langage de haut niveau pour écrire les règles des covenants. Son compilateur les traduit en Kaspa Script. Cette version a supprimé la fonction de vérification des preuves ZK intégrée au compilateur et amélioré la mise en forme du code source.",
+      "date": "v1.0.3 publiée le 19 décembre 2026",
+      "note": "La version v1.0.0 est sortie le 9 septembre 2026, suivie de la v1.0.2 le 23 novembre."
     },
     "kcc20": {
       "title": "Jetons fongibles KCC-20",
       "summary": "KCC-20 normalise la façon dont les covenants de jetons décrivent les soldes et les transferts. Les portefeuilles peuvent ainsi utiliser une même interface pour différents jetons, sans modifier les règles de consensus de Kaspa.",
       "date": "Spécification finalisée"
+    },
+    "rustyKaspa23": {
+      "title": "Rusty Kaspa v2.3.0",
+      "summary": "Les nœuds peuvent désormais indexer les sorties non dépensées par identifiant de covenant. Les applications peuvent récupérer de grands ensembles de sorties page par page et retrouver les transactions à partir du bloc qui les a acceptées. Cette version a aussi supprimé le SDK ZK.",
+      "date": "16 décembre 2026"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
@@ -117,13 +123,15 @@
     "wotsOpcode": "Une nouvelle instruction permettrait aux scripts de vérifier les signatures à usage unique WOTS+C.",
     "signaturesMerged": "Le code de vérification des signatures SPHINCS+ sur Testnet 14 a été intégré à la branche pq de Rusty Kaspa.",
     "roadmapPublished": "La feuille de route de PQAI a présenté la bifurcation proposée et les possibilités de migration des portefeuilles existants.",
-    "reroute": "Une modification proposée permettrait à DAGKnight de changer de chemin si un autre chemin de rang supérieur apparaît dans le DAG.",
+    "reroute": "Une modification proposée permettrait à DAGKnight de réexaminer le choix du chemin à suivre en évaluant un ensemble plus large de blocs.",
+    "tiebreak": "Les développeurs ont intégré à la branche DAGKnight de Rusty Kaspa une nouvelle règle pour départager les chemins concurrents en cas d’égalité.",
     "depthLimit": "Une proposition limiterait la profondeur de recherche de DAGKnight lors de l’ordonnancement des blocs.",
     "proofRetry": "Le prototype de vProgs génère désormais une nouvelle preuve si la première échoue à la vérification.",
     "designPublished": "La conception de vProgs montre comment une seule transaction pourrait interagir avec plusieurs programmes."
   },
   "sourceLabels": {
     "pqai": "Feuille de route de PQAI par Ori Newman, 13 déc. 2026",
+    "kaaVersions": "Dépendances de KAA, 18 déc. 2026",
     "quhash": "Article sur QuHash",
     "lifting": "Article sur le relèvement de signatures",
     "february": "Yonatan Sompolinsky, 16 févr. 2026",
