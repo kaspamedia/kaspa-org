@@ -65,7 +65,7 @@
     },
     "kaa": {
       "title": "Abstracción de cuentas de Kaspa (KAA)",
-      "summary": "KAA permite cambiar la clave de firma sin cambiar la dirección de recepción. En el ejemplo con firmas de un solo uso, cada gasto establece la siguiente clave de toda la cuenta. El prototipo funciona en local con las reglas actuales de los covenants y no se ha auditado. No lo uses con fondos reales."
+      "summary": "KAA permite cambiar la clave de firma sin cambiar la dirección de recepción. En el ejemplo con firmas de un solo uso, cada gasto establece la siguiente clave de toda la cuenta. KAA utiliza las reglas actuales de los covenants de Kaspa. Los ejemplos más recientes de firmas basadas en hashes también usan instrucciones experimentales propuestas para PQAI. El prototipo funciona en local y no se ha auditado. No lo uses con fondos reales."
     },
     "hardwareWallets": {
       "title": "Compatibilidad con billeteras físicas",
@@ -91,13 +91,19 @@
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript es un lenguaje de alto nivel para escribir reglas de covenants. Su compilador las traduce a Kaspa Script. La primera versión estable, v1.0.0, se publicó el 9 de septiembre de 2026.",
-      "date": "v1.0.2 publicada el 23 de noviembre de 2026"
+      "summary": "Silverscript es un lenguaje de alto nivel para escribir reglas de covenants. Su compilador las traduce a Kaspa Script. En esta versión se eliminó del compilador la función integrada de verificación de pruebas ZK y se mejoró el formato del código fuente.",
+      "date": "v1.0.3 publicada el 19 de diciembre de 2026",
+      "note": "La versión v1.0.0 se publicó el 9 de septiembre de 2026 y la v1.0.2, el 23 de noviembre."
     },
     "kcc20": {
       "title": "Tokens fungibles KCC-20",
       "summary": "KCC-20 normaliza cómo los covenants de tokens describen saldos y transferencias, lo que permite a las billeteras usar una misma interfaz para distintos tokens. No requiere cambios en las reglas de consenso de Kaspa.",
       "date": "Especificación definitiva"
+    },
+    "rustyKaspa23": {
+      "title": "Rusty Kaspa v2.3.0",
+      "summary": "Los nodos ya pueden indexar las salidas sin gastar por identificador de covenant. Las aplicaciones pueden recuperar grandes conjuntos de salidas por páginas y buscar transacciones por el bloque que las aceptó. En esta versión también se eliminó el SDK de ZK.",
+      "date": "16 de diciembre de 2026"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
@@ -117,13 +123,15 @@
     "wotsOpcode": "Una nueva instrucción permitiría que los scripts verificaran firmas de un solo uso WOTS+C.",
     "signaturesMerged": "El código para verificar firmas SPHINCS+ en la red de pruebas 14 se incorporó a la rama pq de Rusty Kaspa.",
     "roadmapPublished": "La hoja de ruta de PQAI describió la bifurcación propuesta y cómo podrían migrar las billeteras actuales.",
-    "reroute": "Un cambio propuesto permitiría a DAGKnight cambiar de ruta si encuentra otra de mayor rango en el DAG.",
+    "reroute": "Un cambio propuesto permitiría a DAGKnight reconsiderar qué ruta seguir al evaluar un conjunto más amplio de bloques.",
+    "tiebreak": "Los desarrolladores incorporaron a la rama DAGKnight de Rusty Kaspa una nueva regla para desempatar entre rutas en competencia.",
     "depthLimit": "Una propuesta limitaría cuánto debe retroceder DAGKnight para ordenar los bloques.",
     "proofRetry": "El prototipo de vProgs ahora vuelve a generar la prueba si la primera no supera la verificación.",
     "designPublished": "El diseño de vProgs mostró cómo una sola transacción podría interactuar con varios programas."
   },
   "sourceLabels": {
     "pqai": "Hoja de ruta de PQAI por Ori Newman, 13 dic 2026",
+    "kaaVersions": "Dependencias de KAA, 18 dic 2026",
     "quhash": "Artículo sobre QuHash",
     "lifting": "Artículo sobre la elevación de firmas",
     "february": "Yonatan Sompolinsky, 16 feb 2026",

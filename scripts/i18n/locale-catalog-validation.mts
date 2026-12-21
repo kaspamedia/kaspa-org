@@ -346,7 +346,7 @@ const caseInsensitiveProtectedSourceTerms = new Set<ProtectedTerm>([
   "Crescendo",
 ]);
 
-// These are navigation branding, protocol names and an exact release identifier.
+// These are navigation branding, protocol names and exact release identifiers.
 const nextProperNames = [
   "next.metadata.title",
   "next.topics.pqai.title",
@@ -354,6 +354,7 @@ const nextProperNames = [
   "next.topics.vprogs.title",
   "next.items.toccata.title",
   "next.items.silverscript.title",
+  "next.items.rustyKaspa23.title",
   "next.items.rustyKaspa21.title",
   "next.items.crescendo.title",
 ] as const;

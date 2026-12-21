@@ -65,7 +65,7 @@
     },
     "kaa": {
       "title": "Abstraksi akun Kaspa (KAA)",
-      "summary": "Dengan KAA, Anda bisa mengganti kunci penandatanganan tanpa mengubah alamat penerimaan. Dalam contoh tanda tangan sekali pakai, setiap pengeluaran menetapkan kunci berikutnya untuk seluruh akun. Prototipe ini berjalan secara lokal dengan aturan covenant yang sudah ada dan belum diaudit. Jangan gunakan dengan dana sungguhan."
+      "summary": "Dengan KAA, Anda bisa mengganti kunci penandatanganan tanpa mengubah alamat penerimaan. Dalam contoh tanda tangan sekali pakai, setiap pengeluaran menetapkan kunci berikutnya untuk seluruh akun. KAA menggunakan aturan covenant yang sudah ada di Kaspa. Contoh terbaru tanda tangan berbasis hash juga menggunakan kode operasi eksperimental yang diusulkan untuk PQAI. Prototipe ini berjalan secara lokal dan belum diaudit. Jangan gunakan dengan dana sungguhan."
     },
     "hardwareWallets": {
       "title": "Dukungan dompet perangkat keras",
@@ -91,13 +91,19 @@
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript adalah bahasa tingkat tinggi untuk menulis aturan covenant. Kompilatornya menerjemahkan aturan tersebut ke Kaspa Script. Versi stabil pertama, v1.0.0, dirilis pada 9 September 2026.",
-      "date": "v1.0.2 dirilis pada 23 November 2026"
+      "summary": "Silverscript adalah bahasa tingkat tinggi untuk menulis aturan covenant. Kompilatornya menerjemahkan aturan tersebut ke Kaspa Script. Rilis ini menghapus fitur verifikasi ZK bawaan dari kompilator dan menyempurnakan pemformatan kode sumber.",
+      "date": "v1.0.3 dirilis pada 19 Desember 2026",
+      "note": "v1.0.0 dirilis pada 9 September 2026, disusul v1.0.2 pada 23 November."
     },
     "kcc20": {
       "title": "Token yang dapat dipertukarkan (KCC-20)",
       "summary": "KCC-20 membakukan cara covenant token mendeskripsikan saldo dan transfer agar dompet dapat menggunakan antarmuka yang sama untuk berbagai token. Aturan konsensus Kaspa tidak perlu diubah.",
       "date": "Spesifikasi final"
+    },
+    "rustyKaspa23": {
+      "title": "Rusty Kaspa v2.3.0",
+      "summary": "Node kini dapat mengindeks output yang belum dibelanjakan berdasarkan ID covenant. Aplikasi dapat mengambil output dalam jumlah besar halaman demi halaman dan mencari transaksi berdasarkan blok yang menerimanya. Rilis ini juga menghapus SDK ZK.",
+      "date": "16 Desember 2026"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
@@ -117,13 +123,15 @@
     "wotsOpcode": "Kode operasi yang diusulkan akan memungkinkan skrip memverifikasi tanda tangan sekali pakai WOTS+C.",
     "signaturesMerged": "Kode verifikasi tanda tangan SPHINCS+ untuk Testnet 14 telah digabungkan ke cabang pq Rusty Kaspa.",
     "roadmapPublished": "Peta jalan PQAI menjelaskan usulan perubahan protokol dan cara migrasi dompet yang sudah ada.",
-    "reroute": "Perubahan yang diusulkan akan memungkinkan DAGKnight berpindah jalur saat menemukan jalur dengan peringkat lebih tinggi dalam DAG.",
+    "reroute": "Perubahan yang diusulkan akan memungkinkan DAGKnight mempertimbangkan kembali jalur yang akan diikuti saat mengevaluasi kumpulan blok yang lebih luas.",
+    "tiebreak": "Pengembang telah menggabungkan aturan baru ke cabang DAGKnight di Rusty Kaspa untuk memilih di antara jalur yang bersaing jika terjadi seri.",
     "depthLimit": "Ada usulan untuk membatasi seberapa jauh DAGKnight perlu menelusuri blok terdahulu saat mengurutkan blok.",
     "proofRetry": "Prototipe vProgs kini membuat ulang bukti jika bukti pertama gagal diverifikasi.",
     "designPublished": "Rancangan vProgs menunjukkan cara satu transaksi dapat berinteraksi dengan beberapa program."
   },
   "sourceLabels": {
     "pqai": "Peta jalan PQAI oleh Ori Newman, 13 Des 2026",
+    "kaaVersions": "Dependensi KAA, 18 Des 2026",
     "quhash": "Makalah QuHash",
     "lifting": "Makalah tentang pengangkatan tanda tangan",
     "february": "Yonatan Sompolinsky, 16 Feb 2026",

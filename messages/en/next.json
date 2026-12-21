@@ -65,7 +65,7 @@
     },
     "kaa": {
       "title": "Kaspa Account Abstraction (KAA)",
-      "summary": "KAA lets you change your signing key without changing your receiving address. In the one-time signature example, each spend sets the next key for the whole account. The prototype runs locally under existing covenant rules and hasn't been audited. Do not use it with real funds."
+      "summary": "KAA lets you change your signing key without changing your receiving address. In the one-time signature example, each spend sets the next key for the whole account. KAA uses Kaspa's existing covenant rules. Its latest hash-based signature examples also use experimental opcodes proposed for PQAI. The prototype runs locally and hasn't been audited. Do not use it with real funds."
     },
     "hardwareWallets": {
       "title": "Hardware wallet support",
@@ -91,13 +91,19 @@
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript is a high-level language for writing covenant rules. Its compiler translates those rules into Kaspa Script. The first stable release, v1.0.0, shipped on September 9, 2026.",
-      "date": "v1.0.2 released November 23, 2026"
+      "summary": "Silverscript is a high-level language for writing covenant rules. Its compiler translates those rules into Kaspa Script. This release removed built-in ZK verification support from the compiler and improved source code formatting.",
+      "date": "v1.0.3 released December 19, 2026",
+      "note": "v1.0.0 shipped on September 9, 2026, followed by v1.0.2 on November 23."
     },
     "kcc20": {
       "title": "KCC-20 fungible tokens",
       "summary": "KCC-20 standardizes how token covenants describe balances and transfers, so wallets can use the same interface for different tokens. It requires no change to Kaspa's consensus rules.",
       "date": "Specification finalized"
+    },
+    "rustyKaspa23": {
+      "title": "Rusty Kaspa v2.3.0",
+      "summary": "Nodes can now index unspent outputs by covenant ID. Applications can retrieve large sets of outputs in pages and look up transactions by the block that accepted them. This release also removed the ZK SDK.",
+      "date": "December 16, 2026"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
@@ -117,13 +123,15 @@
     "wotsOpcode": "A proposed opcode would let scripts verify one-time WOTS+C signatures.",
     "signaturesMerged": "The code for verifying SPHINCS+ signatures on Testnet 14 merged into the pq branch of Rusty Kaspa.",
     "roadmapPublished": "The PQAI roadmap outlined the proposed fork and how existing wallets could migrate.",
-    "reroute": "A proposed change would let DAGKnight switch paths when it finds a higher-ranked route through the DAG.",
+    "reroute": "A proposed change would let DAGKnight reconsider which path to follow as it evaluates a wider set of blocks.",
+    "tiebreak": "Developers merged a new rule for breaking ties between competing paths into Rusty Kaspa's DAGKnight branch.",
     "depthLimit": "A proposal would limit how far back DAGKnight needs to look when ordering blocks.",
     "proofRetry": "The vProgs prototype now retries proof generation if the first proof fails verification.",
     "designPublished": "The vProgs design showed how a single transaction could interact with several programs."
   },
   "sourceLabels": {
     "pqai": "PQAI roadmap by Ori Newman, Dec 13, 2026",
+    "kaaVersions": "KAA dependencies, Dec 18, 2026",
     "quhash": "QuHash paper",
     "lifting": "Signature lifting paper",
     "february": "Yonatan Sompolinsky, Feb 16, 2026",

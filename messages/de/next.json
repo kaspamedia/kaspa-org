@@ -65,7 +65,7 @@
     },
     "kaa": {
       "title": "Kontoabstraktion für Kaspa (KAA)",
-      "summary": "Mit KAA lässt sich der Signaturschlüssel wechseln, ohne die Empfangsadresse zu ändern. Im Beispiel mit Einmalsignaturen legt jede Ausgabe den nächsten Schlüssel für das gesamte Konto fest. Der Prototyp läuft lokal mit den bestehenden Covenant-Regeln und wurde noch nicht auditiert. Verwende ihn nicht mit echtem Geld."
+      "summary": "Mit KAA lässt sich der Signaturschlüssel wechseln, ohne die Empfangsadresse zu ändern. Im Beispiel mit Einmalsignaturen legt jede Ausgabe den nächsten Schlüssel für das gesamte Konto fest. KAA nutzt die bestehenden Covenant-Regeln von Kaspa. Die neuesten Beispiele für hashbasierte Signaturen verwenden außerdem experimentelle Opcodes, die für PQAI vorgeschlagen wurden. Der Prototyp läuft lokal und wurde noch nicht auditiert. Verwende ihn nicht mit echtem Geld."
     },
     "hardwareWallets": {
       "title": "Unterstützung für Hardware-Wallets",
@@ -91,13 +91,19 @@
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript ist eine höhere Programmiersprache für Covenant-Regeln. Der Compiler übersetzt diese Regeln in Kaspa Script. Die erste stabile Version v1.0.0 erschien am 9. September 2026.",
-      "date": "v1.0.2 erschien am 23. November 2026"
+      "summary": "Silverscript ist eine höhere Programmiersprache für Covenant-Regeln. Der Compiler übersetzt diese Regeln in Kaspa Script. In dieser Version wurde die integrierte ZK-Verifikation aus dem Compiler entfernt und die Formatierung des Quellcodes verbessert.",
+      "date": "v1.0.3 erschien am 19. Dezember 2026",
+      "note": "v1.0.0 erschien am 9. September 2026, gefolgt von v1.0.2 am 23. November."
     },
     "kcc20": {
       "title": "Fungible Token nach KCC-20",
       "summary": "KCC-20 vereinheitlicht die Darstellung von Guthaben und Übertragungen in Token-Covenants. So können Wallets für verschiedene Token dieselbe Schnittstelle nutzen. Die Konsensregeln von Kaspa bleiben unverändert.",
       "date": "Spezifikation abgeschlossen"
+    },
+    "rustyKaspa23": {
+      "title": "Rusty Kaspa v2.3.0",
+      "summary": "Nodes können noch nicht ausgegebene Transaktionsausgänge jetzt nach Covenant-ID indexieren. Anwendungen können große Mengen von Ausgängen seitenweise abrufen und Transaktionen über den Block nachschlagen, der sie akzeptiert hat. Mit dieser Version wurde auch das ZK-SDK entfernt.",
+      "date": "16. Dezember 2026"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
@@ -117,13 +123,15 @@
     "wotsOpcode": "Ein vorgeschlagener Opcode würde es Skripten ermöglichen, WOTS+C-Einmalsignaturen zu prüfen.",
     "signaturesMerged": "Der Code zur Prüfung von SPHINCS+-Signaturen auf Testnet 14 wurde in den pq-Zweig von Rusty Kaspa übernommen.",
     "roadmapPublished": "Die PQAI-Roadmap stellte die vorgeschlagene Protokolländerung und mögliche Umstiegswege für bestehende Wallets vor.",
-    "reroute": "Eine vorgeschlagene Änderung würde DAGKnight erlauben, auf einen höherrangigen Pfad im DAG zu wechseln.",
+    "reroute": "Eine vorgeschlagene Änderung würde es DAGKnight ermöglichen, die Wahl des Pfads zu überdenken, wenn es weitere Blöcke in die Bewertung einbezieht.",
+    "tiebreak": "Die Entwickler haben eine neue Regel in den DAGKnight-Branch von Rusty Kaspa übernommen. Sie entscheidet bei Gleichstand zwischen konkurrierenden Pfaden.",
     "depthLimit": "Ein Vorschlag würde begrenzen, wie weit DAGKnight beim Ordnen von Blöcken zurückgehen muss.",
     "proofRetry": "Der vProgs-Prototyp erzeugt bei fehlgeschlagener Prüfung nun einen neuen Beweis.",
     "designPublished": "Der Entwurf für vProgs zeigte, wie eine einzelne Transaktion mit mehreren Programmen interagieren könnte."
   },
   "sourceLabels": {
     "pqai": "PQAI-Roadmap von Ori Newman, 13. Dez. 2026",
+    "kaaVersions": "KAA-Abhängigkeiten, 18. Dez. 2026",
     "quhash": "Fachartikel zu QuHash",
     "lifting": "Fachartikel zu Signature Lifting",
     "february": "Yonatan Sompolinsky, 16. Feb. 2026",

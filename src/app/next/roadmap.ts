@@ -4,10 +4,10 @@
 // A branch merge doesn't establish activation. A fork target isn't a delivery date
 // for its individual tasks. Credit article authors in sources, not as project owners.
 
-const pull = (number: number, repo = "rusty-kaspa") => ({
+const pull = (number: number, repo = "rusty-kaspa", owner = "kaspanet") => ({
   kind: "github-pull-request",
   ref: `PR #${number}`,
-  href: `https://github.com/kaspanet/${repo}/pull/${number}`,
+  href: `https://github.com/${owner}/${repo}/pull/${number}`,
 });
 const kip = (number: number) => ({
   kind: "proposal",
@@ -40,6 +40,13 @@ export const sources = {
     ref: "KAA · GitHub",
     href: "https://github.com/hmoog/kaa",
   },
+  kaaVersions: {
+    label: "kaaVersions",
+    kind: "code",
+    href: "https://github.com/hmoog/kaa/blob/main/docs/building.md#pinned-versions",
+  },
+  kaaWots: pull(23, "kaa", "hmoog"),
+  kaaSphincs: pull(34, "kaa", "hmoog"),
   lifting: {
     label: "lifting",
     kind: "paper",
@@ -62,6 +69,7 @@ export const sources = {
     href: "https://eprint.iacr.org/2022/1494",
   },
   reroute: pull(1200),
+  tiebreak: pull(1172),
   depth: pull(1127),
   design: {
     label: "design",
@@ -96,6 +104,12 @@ export const sources = {
     kind: "github-release",
     href: "https://github.com/kaspanet/silverscript/releases",
   },
+  silverscript103: {
+    kind: "github-release",
+    ref: "Silverscript v1.0.3",
+    href: "https://github.com/kaspanet/silverscript/releases/tag/v1.0.3",
+  },
+  compilerZk: pull(269, "silverscript"),
   conventions: {
     label: "conventions",
     kind: "repository",
@@ -106,6 +120,7 @@ export const sources = {
     ref: "KCC-20",
     href: "https://github.com/kaspanet/kccs/blob/main/kcc-0020.md",
   },
+  rustyKaspa23: release("2.3.0"),
   rustyKaspa21: release("2.1.0"),
   crescendo: release("1.0.0"),
   kip15: kip(15),
@@ -156,7 +171,11 @@ export const topics = [
       {
         id: "wallets",
         items: [
-          { id: "kaa", stage: "development", sources: ["pqai", "kaa"] },
+          {
+            id: "kaa",
+            stage: "development",
+            sources: ["pqai", "kaa", "kaaVersions", "kaaWots", "kaaSphincs"],
+          },
           { id: "hardwareWallets", stage: "planning", sources: ["pqai"] },
           { id: "migration", stage: "research", sources: ["pqai", "lifting"] },
         ],
@@ -168,6 +187,7 @@ export const topics = [
     sources: ["kip2", "dkBranch", "dkPaper", "february"],
     updates: [
       { id: "reroute", date: "2026-12-13", source: "reroute" },
+      { id: "tiebreak", date: "2026-12-02", source: "tiebreak" },
       { id: "depthLimit", date: "2026-09-08", source: "depth" },
     ],
     groups: [
@@ -197,8 +217,13 @@ export const releases = [
     note: true,
     sources: ["toccata", "advisory", "deprecation", "sdk"],
   },
-  { id: "silverscript", sources: ["compiler", "releases"] },
+  {
+    id: "silverscript",
+    note: true,
+    sources: ["compiler", "releases", "silverscript103", "compilerZk"],
+  },
   { id: "kcc20", sources: ["conventions", "kcc20"] },
+  { id: "rustyKaspa23", sources: ["rustyKaspa23"] },
   { id: "rustyKaspa21", sources: ["rustyKaspa21"] },
   { id: "crescendo", sources: ["crescendo", "kip15", "kip14"] },
 ] as const satisfies readonly Item[];
