@@ -161,11 +161,11 @@ export default async function NextContent({
             {t(`items.${item.id}.date`)}
           </p>
         )}
-        <p className="text-tertiary mt-2 text-[15px] leading-[1.72]">
+        <p className="text-tertiary mt-2 text-[15px] leading-[1.72] text-pretty">
           {t(`items.${id}.summary`)}
         </p>
         {"note" in item && item.note && (
-          <p className="text-tertiary mt-3 text-[15px] leading-[1.72]">
+          <p className="text-tertiary mt-3 text-[15px] leading-[1.72] text-pretty">
             {t(`items.${item.id}.note`)}
           </p>
         )}
@@ -202,7 +202,7 @@ export default async function NextContent({
             <h1 className="text-[40px] leading-[0.96] font-bold tracking-[-0.04em] sm:text-[46px] md:text-[60px] lg:text-[72px]">
               {t("hero.heading")}
             </h1>
-            <p className="text-secondary mt-5 max-w-lg text-[17px] leading-[1.6] md:text-[20px]">
+            <p className="text-secondary mt-5 max-w-lg text-[17px] leading-[1.6] text-pretty md:text-[20px]">
               {t("hero.intro")}
             </p>
           </div>
@@ -241,26 +241,32 @@ export default async function NextContent({
             id={id}
             className="scroll-mt-28 px-6 md:px-12 lg:scroll-mt-32 lg:px-20"
           >
-            <div className="border-subtle mx-auto grid max-w-6xl gap-5 border-t py-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16 lg:py-20">
+            <div className="border-subtle mx-auto grid max-w-6xl gap-8 border-t py-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16 lg:py-20">
               <div className="h-fit lg:sticky lg:top-36">
                 <p className="text-tertiary mb-3 text-[13px] font-medium tracking-[0.08em] uppercase">
                   {t(`topics.${id}.label`)}
                 </p>
-                <SectionHeading
-                  title={t(`topics.${id}.title`)}
-                  description={t(`topics.${id}.description`)}
-                />
+                <SectionHeading title={t(`topics.${id}.title`)} />
               </div>
               <div className="max-w-2xl min-w-0">
-                <p className="text-secondary text-[16px] leading-[1.72]">
+                <h3 className="text-tertiary text-[13px] font-medium">
+                  {t("simplyPut")}
+                </h3>
+                <p className="text-primary mt-2 text-[18px] leading-[1.6] text-pretty">
+                  {t(`topics.${id}.simplyPut`)}
+                </p>
+                <h3 className="text-tertiary mt-9 text-[13px] font-medium">
+                  {t("technically")}
+                </h3>
+                <p className="text-secondary mt-2 text-[16px] leading-[1.72] text-pretty">
                   {t(`topics.${id}.summary`)}
                 </p>
                 {id === "pqai" ? (
                   <>
-                    <p className="text-primary mt-4 text-[16px] leading-[1.72] font-medium">
+                    <p className="text-secondary mt-4 text-[16px] leading-[1.72] text-pretty">
                       {t("topics.pqai.compatibility")}
                     </p>
-                    <p className="text-secondary mt-4 text-[16px] leading-[1.72]">
+                    <p className="text-secondary mt-4 text-[16px] leading-[1.72] text-pretty">
                       {t("topics.pqai.target")}
                     </p>
                     <ExternalLink
@@ -272,7 +278,7 @@ export default async function NextContent({
                   </>
                 ) : (
                   <>
-                    <p className="text-secondary mt-4 text-[16px] leading-[1.72]">
+                    <p className="text-secondary mt-4 text-[16px] leading-[1.72] text-pretty">
                       {t(`topics.${id}.implementation`)}
                     </p>
                     {renderSources(topic.sources)}
@@ -288,12 +294,18 @@ export default async function NextContent({
       <div className="px-6 pb-24 md:px-12 lg:px-20">
         <details
           id="live"
-          className="border-subtle mx-auto max-w-6xl scroll-mt-36 border-y"
+          className="group/releases border-subtle mx-auto max-w-6xl scroll-mt-36 border-y"
         >
-          <summary className="text-secondary cursor-pointer py-5 text-[16px] font-medium">
+          <summary className="text-secondary hover:text-primary flex cursor-pointer list-none items-center gap-2 rounded-sm py-5 text-[16px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
             {t("groups.history")}
+            <span
+              aria-hidden="true"
+              className="rotate-90 transition-transform group-open/releases:-rotate-90 motion-reduce:transition-none"
+            >
+              <ChevronRightIcon size={13} />
+            </span>
           </summary>
-          <div className="max-w-2xl divide-y divide-[var(--border-subtle)] py-6 lg:ml-[344px]">
+          <div className="max-w-2xl divide-y divide-[var(--border-subtle)] pt-2 pb-6 lg:ml-[344px]">
             {releases.map(renderItem)}
           </div>
         </details>

@@ -77,7 +77,7 @@ The original Golang node was rewritten from scratch in Rust. The rewrite was bac
 
 That rewrite is what made Crescendo possible. Kaspa could not move to 10 blocks per second on mainnet without it. Crescendo is where the thesis became live. [Crescendo reference](https://medium.com/@michaelsuttonil/unveiling-the-crescendo-hard-fork-roadmap-10bps-and-more-6072329e177f) · [Release notes](https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0)
 
-[View Rusty Kaspa contributors on GitHub+31 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
+[View Rusty Kaspa contributors on GitHub+33 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
 
 * * *
 
@@ -815,9 +815,13 @@ Proposed hard fork
 
 ## PQAI
 
-The proposed PQAI hard fork would introduce post-quantum signatures for Kaspa payments and change how nodes verify the set of unspent coins.
+### Simply put
 
-Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.
+In December 2026, AI labs reported weaknesses in widely used cryptography. They didn't break the signatures that protect KAS, but they left developers less confident those signatures will stay secure for decades. PQAI would add a type of signature that relies on fewer mathematical assumptions. Your address would still work.
+
+### Technically speaking
+
+The proposed PQAI hard fork would introduce post-quantum signatures for Kaspa payments and change how nodes verify the set of unspent coins. Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.
 
 Existing Schnorr and ECDSA addresses would still work after the fork.
 
@@ -851,7 +855,7 @@ Development
 
 A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. The Testnet 14 code supports SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.
 
-A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second.
+A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second.
 
 Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [PR #1199](https://github.com/kaspanet/rusty-kaspa/pull/1199) · [PR #1201](https://github.com/kaspanet/rusty-kaspa/pull/1201)
 
@@ -901,9 +905,13 @@ In development
 
 ## DAGKnight
 
-A consensus protocol that adapts confirmation times to network conditions.
+### Simply put
 
-When blocks spread quickly across the network, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes that honest miners control a majority of the mining power. Each client sets its own upper bound on network delay.
+When you receive a payment, you wait until it's very unlikely to be reversed. Today, Kaspa's rules build in a fixed assumption about network delays. DAGKnight would adapt to real conditions, so payments could confirm sooner when the network is running well and take longer when it isn't.
+
+### Technically speaking
+
+DAGKnight is a consensus protocol that adapts confirmation times to network conditions. It assumes that honest miners control a majority of the mining power. Each client sets its own upper bound on network delay.
 
 Developers are implementing DAGKnight on a separate branch of Rusty Kaspa. In February 2026, the target was 25–40 milliseconds between blocks, subject to benchmarks.
 
@@ -937,7 +945,7 @@ Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which
 
 Research
 
-DAGKnight protects transactions confirmed well before a network split. New confirmations have to wait until the network reconnects. Could on-chain payment channels and finality windows that adapt to the network's hashrate keep local payments moving during a split?
+If a region lost its connection to the rest of the world, could shops there keep taking KAS? DAGKnight would protect payments confirmed well before the split, but new ones couldn't confirm until the network reconnects. On-chain payment channels and finality windows that adapt to the network's hashrate are early ideas for keeping local payments moving.
 
 Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
 
@@ -945,9 +953,13 @@ Future direction
 
 ## vProgs
 
-Verifiable programs that can interact in a single transaction.
+### Simply put
 
-A transaction could read one program's state and use it to update another's. Each program would control its own state and prove to Kaspa that its updates are valid.
+vProgs would let separate apps work together in a single transaction. For example, you could swap a token in one app and use it in another, and either both steps happen or neither does. Each app would keep control of its own data. This is still an early prototype with no confirmed launch date.
+
+### Technically speaking
+
+vProgs are verifiable programs that can interact in a single transaction. A transaction could read one program's state and use it to update another's. Each program would control its own state and prove to Kaspa that its updates are valid.
 
 The Rust framework is still a prototype. The design described in February 2026 starts with a rollup that uses Kaspa to order transactions. Adding native support on L1 would require a separate hard fork.
 
