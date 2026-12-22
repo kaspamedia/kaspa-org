@@ -14,6 +14,7 @@ import { PauseIcon, PlayIcon } from "./icons";
 
 type DagPlaybackContextValue = {
   paused: boolean;
+  reducedMotion: boolean;
   preferenceReady: boolean;
   toggle: () => void;
 };
@@ -22,6 +23,7 @@ const DagPlaybackContext = createContext<DagPlaybackContextValue | null>(null);
 
 export function DagPlaybackProvider({ children }: { children: ReactNode }) {
   const [paused, setPaused] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [preferenceReady, setPreferenceReady] = useState(false);
 
   useEffect(() => {
@@ -30,6 +32,7 @@ export function DagPlaybackProvider({ children }: { children: ReactNode }) {
     );
 
     const applyPreference = () => {
+      setReducedMotion(reducedMotionQuery.matches);
       setPaused(reducedMotionQuery.matches);
       setPreferenceReady(true);
     };
@@ -44,6 +47,7 @@ export function DagPlaybackProvider({ children }: { children: ReactNode }) {
     <DagPlaybackContext.Provider
       value={{
         paused,
+        reducedMotion,
         preferenceReady,
         toggle: () => setPaused((current) => !current),
       }}
@@ -87,8 +91,8 @@ export function DagPlaybackControl({
   labels: { play: string; pause: string };
   className?: string;
 }) {
-  const { paused, preferenceReady, toggle } = useDagPlayback();
-  if (!preferenceReady) return null;
+  const { paused, reducedMotion, preferenceReady, toggle } = useDagPlayback();
+  if (!preferenceReady || !reducedMotion) return null;
 
   const label = paused ? labels.play : labels.pause;
 
