@@ -2,6 +2,15 @@
 
 Reviewed December 16, 2026. Covers the English page, its metadata, the four stage descriptions, the PQAI feature, all 15 entries, link labels and the closing invitation. At the time of the review, the other locales reused this English copy with localized image descriptions.
 
+## December 22 plain-language update
+
+PQAI, DAGKnight and vProgs now open with a short “Simply put” paragraph, followed by the technical copy under “Technically speaking.” The plain version sits beside the technical one and never replaces it. Every sentence has to be supported by a source linked in the same section. Proposed work uses “would” or “could,” and unsupported claims about adoption, price or use cases stay out.
+
+- **PQAI.** The [roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) says the December findings don't amount to a break of Schnorr or ECDSA, but have reduced confidence that either will stay secure against classical attacks for decades. It also says existing addresses would keep working. The copy avoids presenting quantum computers as the reason for the fork.
+- **DAGKnight.** [KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md) contrasts GHOSTDAG's hardcoded k with a protocol that adapts to the network.
+- **vProgs.** The [design](https://research.kas.pa/t/concrete-proposal-for-a-synchronously-composable-verifiable-programs-architecture/387) covers atomic transactions across programs that keep control of their own state. The token swap is an illustration, not an example from the design. The [repository](https://github.com/kaspanet/vprogs) describes itself as an early prototype.
+- **Network splits.** The regional outage illustrates the limits described in footnote 3 of the [February essay](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402). Payment channels and adaptive finality windows remain ideas.
+
 ## December 20 translation update
 
 All nine non-English catalogs now include localized NEXT content, update history, source labels and metadata. The shared validator checks NEXT like other pages. Only the page brand, protocol names and release identifier stay identical across languages.

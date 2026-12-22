@@ -12,6 +12,8 @@
     "navigation": "Roadmap"
   },
   "sourcesLabel": "Sources",
+  "simplyPut": "Simply put",
+  "technically": "Technically speaking",
   "stages": {
     "research": "Research",
     "planning": "Planning",
@@ -22,8 +24,8 @@
     "pqai": {
       "title": "PQAI",
       "label": "Proposed hard fork",
-      "description": "The proposed PQAI hard fork would introduce post-quantum signatures for Kaspa payments and change how nodes verify the set of unspent coins.",
-      "summary": "Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.",
+      "simplyPut": "In December 2026, AI labs reported weaknesses in widely used cryptography. They didn't break the signatures that protect KAS, but they left developers less confident those signatures will stay secure for decades. PQAI would add a type of signature that relies on fewer mathematical assumptions. Your address would still work.",
+      "summary": "The proposed PQAI hard fork would introduce post-quantum signatures for Kaspa payments and change how nodes verify the set of unspent coins. Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.",
       "compatibility": "Existing Schnorr and ECDSA addresses would still work after the fork.",
       "target": "The core developers working on PQAI are targeting the end of January 2027. Activation depends on community adoption.",
       "read": "Read the PQAI roadmap"
@@ -31,15 +33,15 @@
     "dagknight": {
       "title": "DAGKnight",
       "label": "In development",
-      "description": "A consensus protocol that adapts confirmation times to network conditions.",
-      "summary": "When blocks spread quickly across the network, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes that honest miners control a majority of the mining power. Each client sets its own upper bound on network delay.",
+      "simplyPut": "When you receive a payment, you wait until it's very unlikely to be reversed. Today, Kaspa's rules build in a fixed assumption about network delays. DAGKnight would adapt to real conditions, so payments could confirm sooner when the network is running well and take longer when it isn't.",
+      "summary": "DAGKnight is a consensus protocol that adapts confirmation times to network conditions. It assumes that honest miners control a majority of the mining power. Each client sets its own upper bound on network delay.",
       "implementation": "Developers are implementing DAGKnight on a separate branch of Rusty Kaspa. In February 2026, the target was 25–40 milliseconds between blocks, subject to benchmarks."
     },
     "vprogs": {
       "title": "vProgs",
       "label": "Future direction",
-      "description": "Verifiable programs that can interact in a single transaction.",
-      "summary": "A transaction could read one program's state and use it to update another's. Each program would control its own state and prove to Kaspa that its updates are valid.",
+      "simplyPut": "vProgs would let separate apps work together in a single transaction. For example, you could swap a token in one app and use it in another, and either both steps happen or neither does. Each app would keep control of its own data. This is still an early prototype with no confirmed launch date.",
+      "summary": "vProgs are verifiable programs that can interact in a single transaction. A transaction could read one program's state and use it to update another's. Each program would control its own state and prove to Kaspa that its updates are valid.",
       "implementation": "The Rust framework is still a prototype. The design described in February 2026 starts with a rollup that uses Kaspa to order transactions. Adding native support on L1 would require a separate hard fork."
     }
   },
@@ -53,7 +55,7 @@
     "pqSignatures": {
       "title": "Hash-based signatures",
       "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. The Testnet 14 code supports SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
-      "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
+      "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
       "title": "Stwo proofs in Kaspa Script",
@@ -81,7 +83,7 @@
     },
     "netsplit": {
       "title": "Payments during a network split",
-      "summary": "DAGKnight protects transactions confirmed well before a network split. New confirmations have to wait until the network reconnects. Could on-chain payment channels and finality windows that adapt to the network's hashrate keep local payments moving during a split?"
+      "summary": "If a region lost its connection to the rest of the world, could shops there keep taking KAS? DAGKnight would protect payments confirmed well before the split, but new ones couldn't confirm until the network reconnects. On-chain payment channels and finality windows that adapt to the network's hashrate are early ideas for keeping local payments moving."
     },
     "toccata": {
       "title": "Toccata",

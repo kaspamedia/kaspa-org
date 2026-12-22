@@ -12,6 +12,8 @@
     "navigation": "Hoja de ruta"
   },
   "sourcesLabel": "Fuentes",
+  "simplyPut": "En pocas palabras",
+  "technically": "En términos técnicos",
   "stages": {
     "research": "Investigación",
     "planning": "Planificación",
@@ -22,8 +24,8 @@
     "pqai": {
       "title": "PQAI",
       "label": "Propuesta de bifurcación dura",
-      "description": "La bifurcación dura propuesta para PQAI introduciría firmas poscuánticas para los pagos en Kaspa y cambiaría la forma en que los nodos verifican el conjunto de monedas sin gastar.",
-      "summary": "La seguridad de Schnorr, ECDSA y MuHash depende de lo difícil que resulta calcular logaritmos discretos. Los avances en criptoanálisis asistido por IA han generado dudas sobre cuánto tiempo seguirá siendo así. A largo plazo, PQAI busca depender únicamente de funciones hash.",
+      "simplyPut": "En diciembre de 2026, varios laboratorios de IA informaron de debilidades en sistemas criptográficos de uso generalizado. No rompieron las firmas que protegen los KAS, pero los desarrolladores confían menos en que sigan siendo seguras durante décadas. PQAI añadiría un tipo de firma que depende de menos supuestos matemáticos. Tu dirección seguiría funcionando.",
+      "summary": "La bifurcación dura propuesta para PQAI introduciría firmas poscuánticas para los pagos en Kaspa y cambiaría la forma en que los nodos verifican el conjunto de monedas sin gastar. La seguridad de Schnorr, ECDSA y MuHash depende de lo difícil que resulta calcular logaritmos discretos. Los avances en criptoanálisis asistido por IA han generado dudas sobre cuánto tiempo seguirá siendo así. A largo plazo, PQAI busca depender únicamente de funciones hash.",
       "compatibility": "Las direcciones Schnorr y ECDSA actuales seguirían funcionando tras la bifurcación.",
       "target": "Los desarrolladores del núcleo que trabajan en PQAI apuntan a finales de enero de 2027. La activación depende de que la comunidad adopte los cambios.",
       "read": "Leer la hoja de ruta de PQAI"
@@ -31,15 +33,15 @@
     "dagknight": {
       "title": "DAGKnight",
       "label": "En desarrollo",
-      "description": "Un protocolo de consenso que adapta los tiempos de confirmación a las condiciones de la red.",
-      "summary": "Cuando los bloques se propagan rápido, las transacciones pueden confirmarse antes. Si la red se ralentiza, las confirmaciones tardan más. DAGKnight supone que los mineros honestos controlan la mayor parte de la potencia de minado. Cada cliente fija su propio límite superior para el retardo de la red.",
+      "simplyPut": "Cuando recibes un pago, esperas hasta que sea muy improbable que se revierta. Hoy, las reglas de Kaspa parten de un supuesto fijo sobre los retardos de la red. DAGKnight se adaptaría a las condiciones reales, de modo que los pagos podrían confirmarse antes cuando la red funciona bien y tardar más cuando no.",
+      "summary": "DAGKnight es un protocolo de consenso que adapta los tiempos de confirmación a las condiciones de la red. Supone que los mineros honestos controlan la mayor parte de la potencia de minado. Cada cliente fija su propio límite superior para el retardo de la red.",
       "implementation": "El desarrollo de DAGKnight avanza en una rama aparte de Rusty Kaspa. En febrero de 2026, el objetivo era de 25 a 40 milisegundos entre bloques, a falta de pruebas de rendimiento."
     },
     "vprogs": {
       "title": "vProgs",
       "label": "Línea de trabajo futura",
-      "description": "Programas verificables que pueden interactuar en una misma transacción.",
-      "summary": "Una transacción podría leer el estado de un programa y usarlo para actualizar el de otro. Cada programa controlaría su propio estado y demostraría a Kaspa que sus actualizaciones son válidas.",
+      "simplyPut": "Los vProgs permitirían que aplicaciones independientes trabajaran juntas en una sola transacción. Por ejemplo, podrías intercambiar un token en una aplicación y usarlo en otra: o se completan ambos pasos o no se completa ninguno. Cada aplicación mantendría el control de sus propios datos. Por ahora es un prototipo inicial sin fecha de lanzamiento confirmada.",
+      "summary": "Los vProgs son programas verificables que pueden interactuar en una misma transacción. Una transacción podría leer el estado de un programa y usarlo para actualizar el de otro. Cada programa controlaría su propio estado y demostraría a Kaspa que sus actualizaciones son válidas.",
       "implementation": "El marco de desarrollo en Rust aún es un prototipo. El diseño de febrero de 2026 parte de un rollup que usa Kaspa para ordenar las transacciones. El soporte nativo en L1 requeriría otra bifurcación dura."
     }
   },
@@ -53,7 +55,7 @@
     "pqSignatures": {
       "title": "Firmas basadas en hashes",
       "summary": "Una clave SPHINCS+ permite firmar muchos pagos. Una clave WOTS+C solo se usa una vez, pero su firma es más pequeña y se verifica más rápido. El código de la red de pruebas 14 admite SLH-DSA-SHA2-128s, una variante estandarizada de SPHINCS+.",
-      "note": "Un pago con Schnorr de una entrada y dos salidas ocupa unos 300 bytes. Con soporte nativo para WOTS+C, los desarrolladores estiman que un pago optimizado ocuparía entre 1 y 2 kB. Con ese tamaño, calculan que Kaspa aún podría procesar entre 800 y 1.800 transacciones por segundo."
+      "note": "Un pago con Schnorr de una entrada y dos salidas ocupa unos 300 bytes. Con soporte nativo para WOTS+C, los desarrolladores estiman que un pago optimizado ocuparía entre 1 y 2 kB. Con ese tamaño, calculan que Kaspa aún podría procesar entre 800 y 1.800 transacciones por segundo."
     },
     "starkOpcodes": {
       "title": "Pruebas de Stwo en Kaspa Script",
@@ -81,7 +83,7 @@
     },
     "netsplit": {
       "title": "Pagos durante una partición de la red",
-      "summary": "DAGKnight protege las transacciones confirmadas con suficiente antelación a una partición. Para obtener nuevas confirmaciones hay que esperar a que la red vuelva a conectarse. ¿Podrían los canales de pago en cadena y las ventanas de finalidad ajustadas a la tasa de hash de la red mantener los pagos locales durante una partición?"
+      "summary": "Si una región perdiera la conexión con el resto del mundo, ¿podrían sus comercios seguir aceptando KAS? DAGKnight protegería los pagos confirmados con suficiente antelación a la partición, pero los nuevos no podrían confirmarse hasta que la red volviera a conectarse. Los canales de pago en cadena y las ventanas de finalidad ajustadas a la tasa de hash de la red son ideas preliminares para mantener los pagos locales."
     },
     "toccata": {
       "title": "Toccata",

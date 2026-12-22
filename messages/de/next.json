@@ -12,6 +12,8 @@
     "navigation": "Entwicklungsplan"
   },
   "sourcesLabel": "Quellen",
+  "simplyPut": "Einfach erklärt",
+  "technically": "Technisch erklärt",
   "stages": {
     "research": "Forschung",
     "planning": "Planung",
@@ -22,8 +24,8 @@
     "pqai": {
       "title": "PQAI",
       "label": "Vorgeschlagener Hardfork",
-      "description": "Der vorgeschlagene PQAI-Hardfork würde Post-Quanten-Signaturen für Zahlungen auf Kaspa einführen und das Verfahren ändern, mit dem Nodes die Menge der nicht ausgegebenen Coins prüfen.",
-      "summary": "Schnorr, ECDSA und MuHash beruhen darauf, dass diskrete Logarithmen schwer zu berechnen sind. Fortschritte in der KI-gestützten Kryptoanalyse wecken Zweifel daran, wie lange diese Annahme noch gilt. Langfristig soll PQAI allein auf Hashfunktionen beruhen.",
+      "simplyPut": "Im Dezember 2026 meldeten KI-Labore Schwachstellen in weitverbreiteten kryptografischen Verfahren. Die Signaturen, die KAS schützen, wurden dabei nicht gebrochen. Die Entwickler sind aber weniger zuversichtlich, dass sie noch jahrzehntelang sicher bleiben. PQAI würde eine Signaturart einführen, die auf weniger mathematischen Annahmen beruht. Deine Adresse würde weiterhin funktionieren.",
+      "summary": "Der vorgeschlagene PQAI-Hardfork würde Post-Quanten-Signaturen für Zahlungen auf Kaspa einführen und das Verfahren ändern, mit dem Nodes die Menge der nicht ausgegebenen Coins prüfen. Schnorr, ECDSA und MuHash beruhen darauf, dass diskrete Logarithmen schwer zu berechnen sind. Fortschritte in der KI-gestützten Kryptoanalyse wecken Zweifel daran, wie lange diese Annahme noch gilt. Langfristig soll PQAI allein auf Hashfunktionen beruhen.",
       "compatibility": "Bestehende Schnorr- und ECDSA-Adressen würden nach dem Hardfork weiterhin funktionieren.",
       "target": "Die an PQAI beteiligten Kernentwickler streben Ende Januar 2027 an. Die Aktivierung hängt davon ab, ob die Community die Änderungen übernimmt.",
       "read": "PQAI-Roadmap lesen"
@@ -31,15 +33,15 @@
     "dagknight": {
       "title": "DAGKnight",
       "label": "In Entwicklung",
-      "description": "Ein Konsensprotokoll, das die Bestätigungszeiten an die Netzwerkbedingungen anpasst.",
-      "summary": "Wenn sich Blöcke schnell verbreiten, können Transaktionen früher bestätigt werden. Wird das Netzwerk langsamer, dauern Bestätigungen länger. DAGKnight setzt voraus, dass ehrliche Miner die Mehrheit der Rechenleistung kontrollieren. Jeder Client legt eine eigene Obergrenze für die Netzwerkverzögerung fest.",
+      "simplyPut": "Wenn du eine Zahlung erhältst, wartest du, bis sie sehr wahrscheinlich nicht mehr rückgängig gemacht werden kann. Bisher gehen die Regeln von Kaspa von einer festen Annahme über Netzwerkverzögerungen aus. DAGKnight würde sich an die tatsächlichen Bedingungen anpassen. Zahlungen könnten so schneller bestätigt werden, wenn das Netzwerk gut läuft, und würden länger dauern, wenn nicht.",
+      "summary": "DAGKnight ist ein Konsensprotokoll, das die Bestätigungszeiten an die Netzwerkbedingungen anpasst. Es setzt voraus, dass ehrliche Miner die Mehrheit der Rechenleistung kontrollieren. Jeder Client legt eine eigene Obergrenze für die Netzwerkverzögerung fest.",
       "implementation": "Die Entwickler arbeiten in einem separaten Zweig von Rusty Kaspa an DAGKnight. Im Februar 2026 lag das Ziel bei 25 bis 40 Millisekunden zwischen den Blöcken, vorbehaltlich der Ergebnisse von Leistungstests."
     },
     "vprogs": {
       "title": "vProgs",
       "label": "Zukunftsperspektive",
-      "description": "Verifizierbare Programme, die innerhalb einer Transaktion miteinander interagieren können.",
-      "summary": "Eine Transaktion könnte den Zustand eines Programms lesen und damit den eines anderen aktualisieren. Jedes Programm würde seinen eigenen Zustand verwalten und Kaspa die Gültigkeit seiner Änderungen nachweisen.",
+      "simplyPut": "Mit vProgs könnten eigenständige Apps in einer einzigen Transaktion zusammenarbeiten. Du könntest zum Beispiel in einer App einen Token tauschen und ihn in einer anderen verwenden. Entweder werden beide Schritte ausgeführt oder keiner. Jede App würde die Kontrolle über ihre eigenen Daten behalten. Noch handelt es sich um einen frühen Prototyp ohne bestätigten Starttermin.",
+      "summary": "vProgs sind verifizierbare Programme, die innerhalb einer Transaktion miteinander interagieren können. Eine Transaktion könnte den Zustand eines Programms lesen und damit den eines anderen aktualisieren. Jedes Programm würde seinen eigenen Zustand verwalten und Kaspa die Gültigkeit seiner Änderungen nachweisen.",
       "implementation": "Das Rust-Framework ist noch ein Prototyp. Der im Februar 2026 vorgestellte Entwurf sieht zunächst ein Rollup vor, das Kaspa die Reihenfolge der Transaktionen bestimmen lässt. Native Unterstützung auf L1 würde einen weiteren Hardfork erfordern."
     }
   },
@@ -53,7 +55,7 @@
     "pqSignatures": {
       "title": "Hashbasierte Signaturen",
       "summary": "Ein einzelner SPHINCS+-Schlüssel kann viele Zahlungen signieren. Ein WOTS+C-Schlüssel kann nur einmal signieren, aber die Signatur ist kleiner und schneller zu prüfen. Der Code für Testnet 14 unterstützt SLH-DSA-SHA2-128s, eine standardisierte Variante von SPHINCS+.",
-      "note": "Eine Schnorr-Zahlung mit einem Eingang und zwei Ausgängen benötigt etwa 300 Byte. Bei nativer WOTS+C-Unterstützung schätzen die Entwickler die Größe einer optimierten Zahlung auf 1–2 kB. Damit könnte Kaspa nach ihrer Einschätzung noch 800–1.800 Transaktionen pro Sekunde verarbeiten."
+      "note": "Eine Schnorr-Zahlung mit einem Eingang und zwei Ausgängen benötigt etwa 300 Byte. Bei nativer WOTS+C-Unterstützung schätzen die Entwickler die Größe einer optimierten Zahlung auf 1–2 kB. Damit könnte Kaspa nach ihrer Einschätzung noch 800–1.800 Transaktionen pro Sekunde verarbeiten."
     },
     "starkOpcodes": {
       "title": "Stwo-Beweise in Kaspa Script",
@@ -81,7 +83,7 @@
     },
     "netsplit": {
       "title": "Zahlungen bei einer Netzwerkteilung",
-      "summary": "DAGKnight schützt Transaktionen, die lange genug vor einer Netzwerkteilung bestätigt wurden. Neue Bestätigungen müssen warten, bis die Verbindung wieder steht. Könnten On-Chain-Zahlungskanäle und an die Hashrate des Netzwerks angepasste Finalitätsfenster während einer Teilung lokale Zahlungen ermöglichen?"
+      "summary": "Könnten Geschäfte in einer Region, die die Verbindung zum Rest der Welt verliert, weiterhin KAS annehmen? DAGKnight würde Zahlungen schützen, die lange genug vor der Teilung bestätigt wurden. Neue Zahlungen könnten aber erst bestätigt werden, wenn die Verbindung wieder steht. On-Chain-Zahlungskanäle und an die Hashrate des Netzwerks angepasste Finalitätsfenster sind erste Ideen, um lokale Zahlungen weiterhin zu ermöglichen."
     },
     "toccata": {
       "title": "Toccata",

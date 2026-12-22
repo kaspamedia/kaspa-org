@@ -9,7 +9,7 @@ export default function SectionHeading({
 }: {
   label?: string;
   title: string;
-  description: string;
+  description?: string;
   className?: string;
   titleChildren?: ReactNode;
 }) {
@@ -24,9 +24,11 @@ export default function SectionHeading({
         {title}
       </h2>
       {titleChildren}
-      <p className="text-tertiary mt-4 text-[16px] leading-[1.7] md:text-[17px]">
-        {description}
-      </p>
+      {description ? (
+        <p className="text-tertiary mt-4 text-[16px] leading-[1.7] md:text-[17px]">
+          {description}
+        </p>
+      ) : null}
     </div>
   );
 }
