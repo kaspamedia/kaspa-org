@@ -47,12 +47,20 @@ export type WalletReview = {
   submission: string;
 };
 
+export type WalletSecurityAdvisory = {
+  heading: string;
+  note: string;
+  linkLabel: string;
+  link: string;
+};
+
 type WalletDetails = {
   id: string;
   title: string;
   icon: string;
   user: WalletUserType;
   summary: string;
+  securityAdvisory?: WalletSecurityAdvisory;
   compatibility?: {
     note: string;
     link: string;

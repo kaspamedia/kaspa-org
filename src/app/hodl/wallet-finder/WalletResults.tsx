@@ -5,13 +5,18 @@ import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import ExternalLink from "../../components/ExternalLink";
+import { ArrowUpRightIcon } from "../../components/icons";
 import { ACCENT, accentAlpha } from "../content";
 import { getStoreIcon } from "./icons";
 import CompatibilityInfo from "./CompatibilityInfo";
 import { RatingLegend, RatingSymbol, RatingTooltip } from "./Rating";
 import type { WalletMatch } from "./walletModel";
 import { WALLET_DISPLAY_RATINGS } from "./taxonomy";
-import type { WalletEntryAction, WalletOs } from "./types";
+import type {
+  WalletEntryAction,
+  WalletOs,
+  WalletSecurityAdvisory,
+} from "./types";
 import { walletCriteria } from "./walletMetadata";
 
 const RATING_ORDER = WALLET_DISPLAY_RATINGS;
@@ -28,6 +33,43 @@ function AdvancedBadge() {
     <span className="ml-1 shrink-0 rounded-full border border-[var(--border-subtle)] px-2 py-px text-[10.5px] font-semibold tracking-[0.02em] text-[var(--text-tertiary)]">
       {t("walletFinder.results.advanced")}
     </span>
+  );
+}
+
+function SecurityAdvisory({ advisory }: { advisory: WalletSecurityAdvisory }) {
+  return (
+    <div
+      role="note"
+      className="flex items-start gap-2.5 rounded-xl border border-amber-600/30 bg-amber-500/5 p-3 text-[13px] leading-relaxed"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400"
+      >
+        <path d="M12 3 2 21h20L12 3ZM12 10v4m0 3v.1" />
+      </svg>
+      <div className="min-w-0 [overflow-wrap:anywhere]">
+        <strong className="text-primary font-semibold">
+          {advisory.heading}
+        </strong>
+        <p className="text-secondary mt-1">{advisory.note}</p>
+        <ExternalLink
+          href={advisory.link}
+          className="text-primary mt-1.5 inline-flex items-center gap-1 font-medium text-balance underline underline-offset-4"
+        >
+          {advisory.linkLabel}
+          <span aria-hidden="true" className="shrink-0">
+            <ArrowUpRightIcon size={10} />
+          </span>
+        </ExternalLink>
+      </div>
+    </div>
   );
 }
 
@@ -135,6 +177,16 @@ function WalletRow({
           </button>
         </td>
       </tr>
+      {wallet.securityAdvisory && (
+        <tr>
+          <td colSpan={totalColumns} className="pb-4">
+            {/* Keep the notice in view when translated column labels widen the table. */}
+            <div className="sticky left-0 max-w-[100cqw]">
+              <SecurityAdvisory advisory={wallet.securityAdvisory} />
+            </div>
+          </td>
+        </tr>
+      )}
       <tr className="border-subtle border-t">
         <td colSpan={totalColumns} className="p-0">
           <div
@@ -210,6 +262,12 @@ function WalletCard({ match }: { match: WalletMatch }) {
       <p className="text-tertiary mt-3 text-[13px] leading-[1.6]">
         {wallet.summary}
       </p>
+
+      {wallet.securityAdvisory && (
+        <div className="mt-3">
+          <SecurityAdvisory advisory={wallet.securityAdvisory} />
+        </div>
+      )}
 
       {uniqueFeatures.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -374,7 +432,7 @@ export function DesktopResults({
           {/* overflow-x alone makes overflow-y auto too; subpixel rounding then
               adds a 1px vertical overflow that flashes a scrollbar (and reflows
               the table) on every frame of a row expanding. */}
-          <div className="overflow-x-auto overflow-y-hidden">
+          <div className="@container overflow-x-auto overflow-y-hidden">
             <table className="w-full border-collapse">
               <thead>
                 <tr>

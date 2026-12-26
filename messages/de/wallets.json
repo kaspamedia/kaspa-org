@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "Hardware-Wallets für Kaspa mit der Ledger Wallet App.",
-    "compatibilityNote": "Die Kompatibilität mit Smartphones und Computern hängt vom Hardware-Modell ab."
+    "compatibilityNote": "Die Kompatibilität mit Smartphones und Computern hängt vom Hardware-Modell ab.",
+    "advisoryHeading": "Sicherheitshinweis · Dezember 2026",
+    "advisoryNote": "Frühere Versionen der Kaspa-App von Ledger waren von einem Sicherheitsproblem betroffen. Aktualisiere Ledger OS und die Kaspa-App. Wenn du vor dem Update KAS gesendet hast, prüfe, ob du dein Guthaben auf ein neues Konto übertragen musst.",
+    "advisoryLinkLabel": "Offizielle Anleitung von Ledger lesen"
   },
   "onekey": {
     "summary": "Hardware-Wallets für Kaspa mit der OneKey-App.",

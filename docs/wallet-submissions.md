@@ -118,6 +118,7 @@ mean the submitter is expected to provide translations.
 | `user`              | yes         | `beginner` (approachable) or `experienced` (technical familiarity assumed; labelled Advanced and hidden by the Hide advanced wallets filter). |
 | `summary`           | yes         | Short, neutral English description. Maintainers own translated versions.                                                                      |
 | `compatibility`     | no          | Separate English `note` and official HTTPS `link`; opened from the info button beside the wallet name.                                        |
+| `securityAdvisory`  | no          | A dated safety notice with a link to the wallet provider’s official guidance.                                                                 |
 | `platforms`         | conditional | Non-empty list of independently usable OSs. Use this or `paths`, never both.                                                                  |
 | `paths`             | conditional | Non-empty list of platform combinations that must be used together. Use this or `platforms`, never both.                                      |
 | `features`          | yes         | Default features inherited by each platform. Use `[]` if none.                                                                                |
@@ -301,6 +302,14 @@ compatibility: {
 Locale catalogs in `messages/<locale>/wallets.json` store an object per wallet
 with `summary`, plus `compatibilityNote` only when the English record has a
 compatibility note. Links remain in the canonical wallet record.
+
+For a security notice, add `securityAdvisory` to the affected wallet with a
+dated `heading`, a short `note`, a descriptive `linkLabel` and the provider’s
+official HTTPS `link`. Translate the three text fields as `advisoryHeading`,
+`advisoryNote` and `advisoryLinkLabel` in each wallet catalog. The notice appears
+with the wallet even when its download links are collapsed. Review the notice
+against the provider’s guidance and remove the record’s advisory and its
+translations together when it no longer applies.
 
 `icon` must be a local public asset:
 

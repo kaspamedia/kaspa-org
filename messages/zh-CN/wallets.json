@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "搭配 Ledger Wallet 应用使用的 Kaspa 硬件钱包。",
-    "compatibilityNote": "支持的手机和电脑因硬件型号而异。"
+    "compatibilityNote": "支持的手机和电脑因硬件型号而异。",
+    "advisoryHeading": "安全公告 · 2026 年 12 月",
+    "advisoryNote": "Ledger 设备上的旧版 Kaspa 应用存在安全问题。请更新 Ledger OS 和 Kaspa 应用。如果您在更新前发送过 KAS，请查看是否需要将资金转入新账户。",
+    "advisoryLinkLabel": "查看 Ledger 官方指南"
   },
   "onekey": {
     "summary": "搭配 OneKey 应用使用的 Kaspa 硬件钱包。",

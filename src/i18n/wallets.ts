@@ -15,6 +15,9 @@ import type { Locale } from "./locale-registry.ts";
 type WalletCopy = {
   summary: string;
   compatibilityNote?: string;
+  advisoryHeading?: string;
+  advisoryNote?: string;
+  advisoryLinkLabel?: string;
 };
 type WalletCatalog = Readonly<Record<WalletId, WalletCopy>>;
 
@@ -29,6 +32,22 @@ const walletCatalogs = {
   ja: japaneseWalletSummariesSource,
   ko: koreanWalletSummariesSource,
 } satisfies Record<Exclude<Locale, "en">, WalletCatalog>;
+
+// Catalogs contain only the copy. Both links stay in the canonical record.
+export function getWalletCopy(wallet: KaspaWallet): WalletCopy {
+  const { summary, compatibility, securityAdvisory } = wallet;
+  return {
+    summary,
+    ...(compatibility ? { compatibilityNote: compatibility.note } : {}),
+    ...(securityAdvisory
+      ? {
+          advisoryHeading: securityAdvisory.heading,
+          advisoryNote: securityAdvisory.note,
+          advisoryLinkLabel: securityAdvisory.linkLabel,
+        }
+      : {}),
+  };
+}
 
 export function localizeWalletCatalog(
   locale: Locale,
@@ -47,9 +66,7 @@ export function localizeWalletCatalog(
         `Wallet copy for ${wallet.id}:${locale} must be an object`,
       );
     }
-    const expectedKeys = wallet.compatibility
-      ? ["compatibilityNote", "summary"]
-      : ["summary"];
+    const expectedKeys = Object.keys(getWalletCopy(wallet)).sort();
     if (
       JSON.stringify(Object.keys(copy).sort()) !== JSON.stringify(expectedKeys)
     ) {
@@ -57,30 +74,33 @@ export function localizeWalletCatalog(
         `Wallet copy for ${wallet.id}:${locale} must contain exactly ${expectedKeys.join(", ")}`,
       );
     }
-    if (
-      !("summary" in copy) ||
-      typeof copy.summary !== "string" ||
-      !copy.summary.trim()
-    ) {
-      throw new Error(
-        `Wallet summary for ${wallet.id}:${locale} must be a non-empty string`,
-      );
-    }
-    if (!wallet.compatibility) return { ...wallet, summary: copy.summary };
-    if (
-      !("compatibilityNote" in copy) ||
-      typeof copy.compatibilityNote !== "string" ||
-      !copy.compatibilityNote.trim()
-    ) {
-      throw new Error(
-        `Wallet compatibility note for ${wallet.id}:${locale} must be a non-empty string`,
-      );
-    }
-    return {
-      ...wallet,
-      summary: copy.summary,
-      compatibility: { ...wallet.compatibility, note: copy.compatibilityNote },
+
+    const text = (key: keyof WalletCopy) => {
+      const value = (copy as Record<string, unknown>)[key];
+      if (typeof value !== "string" || !value.trim()) {
+        throw new Error(
+          `Wallet ${key} for ${wallet.id}:${locale} must be a non-empty string`,
+        );
+      }
+      return value;
     };
+
+    const localized = { ...wallet, summary: text("summary") };
+    if (wallet.compatibility) {
+      localized.compatibility = {
+        ...wallet.compatibility,
+        note: text("compatibilityNote"),
+      };
+    }
+    if (wallet.securityAdvisory) {
+      localized.securityAdvisory = {
+        link: wallet.securityAdvisory.link,
+        heading: text("advisoryHeading"),
+        note: text("advisoryNote"),
+        linkLabel: text("advisoryLinkLabel"),
+      };
+    }
+    return localized;
   });
 }
 

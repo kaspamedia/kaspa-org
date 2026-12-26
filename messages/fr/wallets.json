@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "Portefeuilles matériels pour Kaspa avec l’application Ledger Wallet.",
-    "compatibilityNote": "La compatibilité avec les téléphones et ordinateurs varie selon le modèle matériel."
+    "compatibilityNote": "La compatibilité avec les téléphones et ordinateurs varie selon le modèle matériel.",
+    "advisoryHeading": "Avis de sécurité · décembre 2026",
+    "advisoryNote": "Un problème de sécurité a touché d’anciennes versions de l’application Kaspa de Ledger. Mettez à jour Ledger OS et l’application Kaspa. Si vous avez envoyé des KAS avant la mise à jour, vérifiez si vous devez transférer vos fonds vers un nouveau compte.",
+    "advisoryLinkLabel": "Consultez les instructions officielles de Ledger"
   },
   "onekey": {
     "summary": "Portefeuilles matériels pour Kaspa avec l’application OneKey.",

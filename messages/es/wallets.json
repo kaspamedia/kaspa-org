@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "Billeteras de hardware para Kaspa con la aplicación Ledger Wallet.",
-    "compatibilityNote": "La compatibilidad con teléfonos y ordenadores varía según el modelo de hardware."
+    "compatibilityNote": "La compatibilidad con teléfonos y ordenadores varía según el modelo de hardware.",
+    "advisoryHeading": "Aviso de seguridad · diciembre de 2026",
+    "advisoryNote": "Un problema de seguridad afectó a versiones anteriores de la aplicación de Kaspa para Ledger. Actualiza Ledger OS y la aplicación de Kaspa. Si enviaste KAS antes de actualizar, comprueba si necesitas transferir tus fondos a una cuenta nueva.",
+    "advisoryLinkLabel": "Consulta las instrucciones oficiales de Ledger"
   },
   "onekey": {
     "summary": "Billeteras de hardware para Kaspa con la aplicación OneKey.",

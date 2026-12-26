@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "Ledger Walletアプリと組み合わせて使うKaspa用ハードウェアウォレット。",
-    "compatibilityNote": "対応するスマートフォンやパソコンはハードウェアのモデルによって異なります。"
+    "compatibilityNote": "対応するスマートフォンやパソコンはハードウェアのモデルによって異なります。",
+    "advisoryHeading": "セキュリティに関するお知らせ · 2026年12月",
+    "advisoryNote": "Ledger の Kaspa アプリの旧バージョンにセキュリティ上の問題がありました。Ledger OS と Kaspa アプリを更新してください。更新前に KAS を送金した場合は、新しいアカウントに資金を移す必要があるかどうかを確認してください。",
+    "advisoryLinkLabel": "Ledger の公式ガイドを読む"
   },
   "onekey": {
     "summary": "OneKeyアプリと組み合わせて使うKaspa用ハードウェアウォレット。",
