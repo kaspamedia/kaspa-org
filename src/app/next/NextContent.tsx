@@ -294,6 +294,8 @@ export default async function NextContent({
       <div className="px-6 pb-24 md:px-12 lg:px-20">
         <details
           id="live"
+          // SiteStack's opening script may open this before React starts.
+          suppressHydrationWarning
           className="group/releases border-subtle mx-auto max-w-6xl scroll-mt-36 border-y"
         >
           <summary className="text-secondary hover:text-primary flex cursor-pointer list-none items-center gap-2 rounded-sm py-5 text-[16px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">

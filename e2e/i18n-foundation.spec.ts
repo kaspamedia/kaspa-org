@@ -91,6 +91,7 @@ const legacyRedirects = [
   ["/developers-resources", "/build"],
   ["/developers-resourses", "/build"],
   ["/developments", "/build#developments"],
+  ["/roadmap", "/next"],
   ["/swaps", "/hodl#buy"],
   ["/where-to-buy-kaspa-cryptocurrency-exchanges-for-trading-kas", "/hodl#buy"],
   ["/kaspa-wallets-non-custodial-wallet-options-for-kas", "/hodl#wallet"],
@@ -102,6 +103,21 @@ const legacyRedirects = [
   ["/whitepapers", "/lore"],
   ["/resources/white-papers", "/lore"],
   ["/kaspa-faq", "/lore"],
+  ["/about", "/lore"],
+  ["/kaspas-fair-launch", "/lore"],
+  ["/kaspa-on-rust", "/lore"],
+  ["/roadmaps", "/next"],
+  ["/updated-dagknight-whitepaper-released", "/next#dagknight"],
+  ["/the-dag-knight-protocol-elevating-kaspa", "/next#dagknight"],
+  ["/note-from-founder-on-dagknight", "/next#dagknight"],
+  ["/crescendo-hard-fork-roadmap-10bps", "/next#crescendo"],
+  ["/crescendo-features-benefits", "/next#crescendo"],
+  ["/kaspa-updates-to-crescendo-and-10bps", "/next#crescendo"],
+  ["/toccata-hard-fork-kaspa-covenants", "/next#toccata"],
+  ["/wallets", "/hodl#wallet"],
+  ["/all-listings", "/hodl#buy"],
+  ["/category/exchanges", "/hodl#buy"],
+  ["/media-kit", "/assets"],
 ] as const;
 
 function decodeHtml(value: string) {
@@ -261,7 +277,7 @@ test.describe("production i18n foundation contract", () => {
     for (const route of publicRoutes) {
       const prefixed = route.path === "/" ? "/en" : `/en${route.path}`;
       const response = await request.get(prefixed, { maxRedirects: 0 });
-      expect(response.status(), prefixed).toBe(307);
+      expect(response.status(), prefixed).toBe(308);
       expect(response.headers().location, prefixed).toBe(route.path);
     }
 
@@ -307,6 +323,12 @@ test.describe("production i18n foundation contract", () => {
     request,
   }) => {
     const unknownPaths = [
+      "/contributors",
+      "/contributors/page/3",
+      "/the-kaspa-founding-contributors",
+      "/what-is-ghostdag-and-dagknight",
+      "/kaspa-and-bitcoin-whats-the-difference",
+      "/kaspa-development-milestones-revealed-2025",
       "/missing",
       "/zz/missing",
       "/missing.txt",

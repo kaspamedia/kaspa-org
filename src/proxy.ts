@@ -35,7 +35,13 @@ export default function proxy(request: NextRequest): NextResponse {
   const sanitizedRequest = new NextRequest(request, {
     headers: requestHeaders,
   });
-  return handleI18nRouting(sanitizedRequest);
+  const response = handleI18nRouting(sanitizedRequest);
+  const location = response.headers.get("location");
+  // next-intl only sends 307s, which Google ignores when choosing a canonical
+  // URL. Locale detection is off, so /en/lore is always /lore: say so for good.
+  return location && response.status === 307
+    ? NextResponse.redirect(location, 308)
+    : response;
 }
 
 export const config = {

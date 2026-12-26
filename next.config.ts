@@ -36,6 +36,42 @@ const legacyRedirects = [
   { source: "/whitepapers", destination: "/lore" },
   { source: "/resources/white-papers", destination: "/lore" },
   { source: "/kaspa-faq", destination: "/lore" },
+  { source: "/about", destination: "/lore" },
+  { source: "/kaspas-fair-launch", destination: "/lore" },
+  { source: "/kaspa-on-rust", destination: "/lore" },
+  { source: "/roadmaps", destination: "/next" },
+  {
+    source: "/updated-dagknight-whitepaper-released",
+    destination: "/next#dagknight",
+  },
+  {
+    source: "/the-dag-knight-protocol-elevating-kaspa",
+    destination: "/next#dagknight",
+  },
+  {
+    source: "/note-from-founder-on-dagknight",
+    destination: "/next#dagknight",
+  },
+  {
+    source: "/crescendo-hard-fork-roadmap-10bps",
+    destination: "/next#crescendo",
+  },
+  {
+    source: "/crescendo-features-benefits",
+    destination: "/next#crescendo",
+  },
+  {
+    source: "/kaspa-updates-to-crescendo-and-10bps",
+    destination: "/next#crescendo",
+  },
+  {
+    source: "/toccata-hard-fork-kaspa-covenants",
+    destination: "/next#toccata",
+  },
+  { source: "/wallets", destination: "/hodl#wallet" },
+  { source: "/all-listings", destination: "/hodl#buy" },
+  { source: "/category/exchanges", destination: "/hodl#buy" },
+  { source: "/media-kit", destination: "/assets" },
 ] as const;
 
 const allowedDevOrigins = Array.from(

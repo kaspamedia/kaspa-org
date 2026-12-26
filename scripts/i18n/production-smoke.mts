@@ -65,7 +65,7 @@ async function main() {
       }
     }
 
-    const prefixed = await request("/en/lore", 307);
+    const prefixed = await request("/en/lore", 308);
     assert.equal(prefixed.headers.get("location"), "/lore");
 
     for (const locale of buildExampleContract.artifactManifest.locales) {
