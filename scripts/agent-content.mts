@@ -1,5 +1,86 @@
-import { load } from "cheerio";
+import { load, type CheerioAPI } from "cheerio";
 import TurndownService from "turndown";
+import hodl from "../messages/en/hodl.json" with { type: "json" };
+import { initialFilters } from "../src/app/hodl/wallet-finder/constants.ts";
+import {
+  WALLET_CRITERIA_IDS,
+  WALLET_DISPLAY_RATINGS,
+  type WalletDisplayRating,
+} from "../src/app/hodl/wallet-finder/taxonomy.ts";
+import { createWalletFinderModel } from "../src/app/hodl/wallet-finder/walletModel.ts";
+import { kaspaWallets } from "../src/data/wallets.ts";
+
+// Tooltips are mounted only on interaction. Use the unfiltered finder's own
+// ratings and English copy before the general export removes its buttons.
+function prepareWalletList($: CheerioAPI) {
+  const list = $("main [data-wallet-list]").removeAttr("hidden");
+  if (!list.length) return;
+  list.children(":not(.grid)").remove();
+  list.find("img").remove();
+
+  const { criteria, ratings, operatingSystems, transparencySurfaces } =
+    hodl.walletFinder;
+  const guide = $("<ul>");
+  for (const id of WALLET_CRITERIA_IDS) {
+    const explanations: Partial<Record<WalletDisplayRating, string>> =
+      ratings.explanations[id];
+    for (const rating of WALLET_DISPLAY_RATINGS) {
+      const text = explanations[rating];
+      if (text)
+        guide.append(
+          $("<li>").text(`${criteria[id].label} — ${ratings[rating]}. ${text}`),
+        );
+    }
+  }
+  list.before(
+    $("<h3>").text("How to read wallet ratings"),
+    $("<p>").text(`${ratings.mixed} — ${ratings.mixedExplanation}`),
+    guide,
+    $("<h3>").text("Wallet comparisons"),
+  );
+
+  const { matches } = createWalletFinderModel(kaspaWallets, initialFilters);
+  const cards = list.children(".grid").children();
+  if (cards.length !== matches.length)
+    throw new Error("Incomplete wallet list");
+  cards.each((index, element) => {
+    const card = $(element);
+    const { wallet, presentation } = matches[index];
+    const controls = card.children(".grid");
+    if (
+      card.find("h4").text().trim() !== wallet.title ||
+      controls.length !== 1
+    ) {
+      throw new Error(`Cannot match rating controls for ${wallet.title}`);
+    }
+    const checks = $("<ul>");
+    for (const id of WALLET_CRITERIA_IDS) {
+      const label = criteria[id].label;
+      const rating = ratings[presentation.ratings[id]];
+      const item = $("<li>").text(`${label} — ${rating}`);
+      const breakdown = $("<ul>");
+      for (const group of presentation.breakdowns[id]) {
+        const platforms = group.platforms.map((os) => {
+          const name = operatingSystems[os];
+          if (id !== "transparency") return name;
+          return os === "hardware"
+            ? transparencySurfaces.firmware
+            : transparencySurfaces.application.replace("{platform}", name);
+        });
+        breakdown.append(
+          $("<li>").text(`${platforms.join(", ")} — ${ratings[group.rating]}`),
+        );
+      }
+      if (breakdown.children().length) item.append(breakdown);
+      checks.append(item);
+    }
+    controls.replaceWith(checks);
+    if (wallet.compatibility) {
+      const { note, link } = wallet.compatibility;
+      checks.after($("<p>").append($("<a>").attr("href", link).text(note)));
+    }
+  });
+}
 
 export function extractPage(html: string, url: string) {
   const $ = load(html);
@@ -12,6 +93,7 @@ export function extractPage(html: string, url: string) {
   if (!title || !description || main.length !== 1) {
     throw new Error(`Expected title, description and one main element: ${url}`);
   }
+  prepareWalletList($);
   main
     .find(
       "script, style, svg, canvas, iframe, nav, header, aside, [role=navigation], select, input, textarea, [hidden], [aria-hidden=true], .animate-flicker-in",
@@ -45,7 +127,10 @@ export function extractPage(html: string, url: string) {
   // The roadmap has desktop and mobile copies of its floating navigation.
   main.find("#page-next .page-sections-scope").remove();
   // Separate adjacent labels that rely on CSS gaps in the browser.
-  main.find("#page-next .flex > span, #page-next .flex > a").after(" ");
+  main
+    .find("#page-next, [data-wallet-list]")
+    .find(".flex > span, .flex > a")
+    .after(" ");
   const markdown = new TurndownService({
     headingStyle: "atx",
     codeBlockStyle: "fenced",

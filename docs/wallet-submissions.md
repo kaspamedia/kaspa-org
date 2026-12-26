@@ -307,9 +307,10 @@ For a security notice, add `securityAdvisory` to the affected wallet with a
 dated `heading`, a short `note`, a descriptive `linkLabel` and the provider’s
 official HTTPS `link`. Translate the three text fields as `advisoryHeading`,
 `advisoryNote` and `advisoryLinkLabel` in each wallet catalog. The notice appears
-with the wallet even when its download links are collapsed. Review the notice
-against the provider’s guidance and remove the record’s advisory and its
-translations together when it no longer applies.
+with the wallet even when its download links are collapsed. The build also
+includes it in the English AI export. Review the notice against the provider’s
+guidance and remove the record’s advisory and its translations together when
+it no longer applies.
 
 `icon` must be a local public asset:
 

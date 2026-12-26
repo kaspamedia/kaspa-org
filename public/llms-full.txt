@@ -729,6 +729,193 @@ Pros and cons
 
 **11** of 11 wallets
 
+### How to read wallet ratings
+
+Mixed — This rating varies across the selected platforms.
+
+-   Control — Good. Self-custodial. You hold your private keys, so no third party can freeze or seize your funds.
+-   Control — Caution. A third party holds the private keys, or user control over them has not been verified.
+-   Validation — Good. Runs its own full Kaspa node by default, so it validates transactions independently.
+-   Validation — Acceptable. Lets you point it at any Kaspa node you trust, but cannot run as a node itself.
+-   Validation — Caution. Uses wallet-selected Kaspa nodes, or user-selectable nodes have not been verified.
+-   Validation — Not applicable. The hardware device signs transactions, while companion software handles network access and validation.
+-   Transparency — Good. The code is public, and independent checks can verify that the released software was built from it.
+-   Transparency — Acceptable. The required source is public, but independent reproduction of the released build has not been verified.
+-   Transparency — Mixed. Required parts of this wallet have different transparency levels.
+-   Transparency — Caution. Full source for the required app or firmware is unavailable, incomplete, or has not been verified.
+-   Fees — Good. Lets you set an arbitrary custom fee on each transaction.
+-   Fees — Acceptable. Offers preset fee tiers, but does not let you set a fully custom fee.
+-   Fees — Caution. Kaspa fee choices are unavailable, unclear, or have not been verified.
+
+### Wallet comparisons
+
+#### CLI Wallet
+
+Advanced
+
+Command-line wallet tooling for users comfortable managing keys and transactions from a terminal.
+
+Multisig Hashed addresses (P2SH)
+
+-   Control — Good
+-   Validation — Acceptable
+-   Transparency — Good
+-   Fees — Good
+
+[View source](https://github.com/kaspanet/rusty-kaspa/tree/master/wallet)
+
+#### Kaspa NG
+
+A modern Kaspa desktop wallet with a friendly default UI, optional full-node operation, and deep configuration for advanced use.
+
+-   Control — Good
+-   Validation — Good
+-   Transparency — Good
+-   Fees — Good
+
+[Download](https://github.com/aspectron/kaspa-ng/releases/) [View source](https://github.com/aspectron/kaspa-ng/)
+
+#### Kaspa NG Web
+
+The browser-based version of Kaspa NG. Friendly by default, no installation needed, with optional advanced configuration.
+
+-   Control — Good
+-   Validation — Acceptable
+-   Transparency — Good
+-   Fees — Good
+
+[Open wallet](https://kaspa-ng.org/) [View source](https://github.com/aspectron/kaspa-ng/)
+
+#### KaspaCom Wallet
+
+A browser-based KaspaCom wallet for creating, importing, and using self-custodial Kaspa wallets.
+
+-   Control — Good
+-   Validation — Caution
+-   Transparency — Acceptable
+-   Fees — Good
+
+[Open wallet](https://wallet.kaspa.com/) [View source](https://github.com/KASPACOM/kaspacom-web-wallet)
+
+#### Kaspium
+
+A self-custodial mobile wallet for sending, receiving, and holding KAS from a phone.
+
+-   Control — Good
+-   Validation — Acceptable
+-   Transparency — Good
+-   Fees — Good
+
+[App Store](https://apps.apple.com/us/app/kaspium/id1671845538) [Google Play](https://play.google.com/store/apps/details?id=io.kaspium.kaspiumwallet) [View source](https://github.com/azbuky/kaspium_wallet)
+
+#### Kastle
+
+Self-custody Kaspa wallet for KAS, KRC-20, KNS, and NFTs, with L2 bridging and in-app swaps. Mobile and browser extension.
+
+-   Control — Good
+-   Validation — Caution
+-   Transparency — Mixed
+    -   iOS app, Android app — Caution
+    -   Windows app, macOS app, Linux app — Acceptable
+-   Fees — Caution
+
+[App Store](https://apps.apple.com/app/id6745494363) [Google Play](https://play.google.com/store/apps/details?id=cc.kastle) [Download](https://chromewebstore.google.com/detail/kastle/oambclflhjfppdmkghokjmpppmaebego) [View source](https://github.com/forbole/kastle)
+
+#### KasWare Wallet
+
+A self-custodial Kaspa wallet for KAS and Kaspa assets, available as a browser extension and Android app.
+
+-   Control — Good
+-   Validation — Mixed
+    -   Windows, macOS, Linux — Acceptable
+    -   Android — Caution
+-   Transparency — Mixed
+    -   Windows app, macOS app, Linux app — Acceptable
+    -   Android app — Caution
+-   Fees — Mixed
+    -   Windows, macOS, Linux — Good
+    -   Android — Caution
+
+[Download](https://chromewebstore.google.com/detail/kasware-wallet/hklhheigdmpoolooomdihmhlpjjdbklf) [Download](https://github.com/kasware-wallet/kasware-app/releases) [View source](https://github.com/kasware-wallet/extension)
+
+#### Ledger
+
+Hardware wallets for Kaspa with the Ledger Wallet app.
+
+**Security advisory · December 2026**
+
+A security issue affected earlier versions of Ledger’s Kaspa app. Update Ledger OS and the Kaspa app. If you sent KAS before updating, check whether you need to move your funds to a new account.
+
+[Read Ledger’s official guidance](https://support.ledger.com/article/Kaspa-Qtum-and-other-affected-apps-what-to-do)
+
+Hardware wallet support
+
+-   Control — Good
+-   Validation — Caution
+    -   Hardware — Not applicable
+    -   Windows, macOS, Linux, iOS, Android — Caution
+-   Transparency — Mixed
+    -   Device firmware — Caution
+    -   Windows app, macOS app, Linux app, iOS app, Android app — Acceptable
+-   Fees — Good
+
+[Phone and computer compatibility varies by hardware model.](https://shop.ledger.com/pages/hardware-wallets-comparison)
+
+[Open wallet](https://www.ledger.com/coin/wallet/kaspa) [Download](https://www.ledger.com/ledger-live/download) [App Store](https://apps.apple.com/app/ledger-live-app-crypto-nft/id1361671700) [Google Play](https://play.google.com/store/apps/details?id=com.ledger.live) [View source](https://github.com/LedgerHQ/ledger-live) [View source](https://github.com/LedgerHQ/app-kaspa)
+
+#### OneKey
+
+Hardware wallets for Kaspa with the OneKey App.
+
+Hardware wallet support
+
+-   Control — Good
+-   Validation — Caution
+    -   Hardware — Not applicable
+    -   Windows, macOS, Linux, iOS, Android — Caution
+-   Transparency — Mixed
+    -   Device firmware — Caution
+    -   Windows app, macOS app, Linux app, iOS app, Android app — Acceptable
+-   Fees — Good
+
+[Phone and computer compatibility varies by hardware model.](https://help.onekey.so/en/articles/11461092-get-started-with-onekey-classic-1s)
+
+[Open wallet](https://onekey.so/) [Download](https://onekey.so/download/) [App Store](https://apps.apple.com/app/id1609559473) [Google Play](https://play.google.com/store/apps/details?id=so.onekey.app.wallet) [View source](https://github.com/OneKeyHQ/app-monorepo) [View source](https://github.com/OneKeyHQ/firmware-pro) [View source](https://github.com/OneKeyHQ/firmware-classic1s)
+
+#### SafePal
+
+Hardware wallets for Kaspa with the SafePal mobile app.
+
+Hardware wallet support
+
+-   Control — Good
+-   Validation — Caution
+    -   Hardware — Not applicable
+    -   iOS, Android — Caution
+-   Transparency — Caution
+-   Fees — Caution
+
+[Phone and computer compatibility varies by hardware model.](https://www.safepal.com/en/coin/lists)
+
+[Open wallet](https://www.safepal.com/en/products) [App Store](https://apps.apple.com/app/id1548297139) [Google Play](https://play.google.com/store/apps/details?id=io.safepal.wallet) [Download](https://www.safepal.com/en/download) [View source](https://github.com/SafePalWallet/safepal-app) [View source](https://github.com/SafePalWallet/safepal-s1) [View source](https://github.com/SafePalWallet/safepal-x1)
+
+#### Tangem Wallet
+
+Tangem Wallet is a secure self-custody hardware wallet for Kaspa and 14,000+ digital assets. No seed phrases required.
+
+2FA Hardware wallet support
+
+-   Control — Good
+-   Validation — Caution
+    -   Hardware — Not applicable
+    -   Android, iOS — Caution
+-   Transparency — Mixed
+    -   Device firmware — Caution
+    -   Android app, iOS app — Acceptable
+-   Fees — Good
+
+[Open wallet](https://tangem.com/) [App Store](https://apps.apple.com/app/tangem-crypto-wallet/id1354868448) [Google Play](https://play.google.com/store/apps/details?id=com.tangem.wallet) [View source](https://github.com/tangem/tangem-app-ios/) [View source](https://github.com/tangem/tangem-app-android/)
+
 Missing a wallet? [Learn how to submit it on GitHub](https://github.com/kaspamedia/kaspa-org/blob/main/docs/wallet-submissions.md)
 
 **Important:** Back up your recovery phrase or wallet instructions before moving meaningful funds. Send a small test transaction first, then move the rest only after it arrives.

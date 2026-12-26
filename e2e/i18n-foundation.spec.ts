@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { load } from "cheerio";
 
+import { kaspaWallets } from "../src/data/wallets";
 import { supportedLocaleCodes } from "../src/i18n/locale-registry";
 import { standaloneBasePath, standaloneExampleNames } from "./i18n-helpers";
 import {
@@ -320,7 +321,9 @@ test.describe("production i18n foundation contract", () => {
     await expect(logo).toBeFocused();
   });
 
-  test("serves links and headings without interaction", async ({ request }) => {
+  test("serves links, headings, and wallet names without interaction", async ({
+    request,
+  }) => {
     const readPage = async (path: string) =>
       load(await (await request.get(path)).text());
 
@@ -344,6 +347,12 @@ test.describe("production i18n foundation contract", () => {
 
     const hodl = await readPage("/hodl");
     expect(hodl("h1").text()).toBe("HODL Kaspa");
+    const walletNames = hodl("[data-wallet-list] h4")
+      .map((_, heading) => hodl(heading).text())
+      .get();
+    expect(walletNames.toSorted()).toEqual(
+      kaspaWallets.map(({ title }) => title).toSorted(),
+    );
   });
 
   test("keeps helper pages out of search results", async ({ request }) => {
