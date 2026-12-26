@@ -177,6 +177,9 @@ when a browser suite fails.
   `src/i18n/locale-registry.ts`; and localized metadata is created in
   `src/i18n/site.ts`. Guarded `[locale]` page adapters in
   `src/i18n/page-route.ts` expose metadata through `generateMetadata`.
+- Each sitemap date is the last commit to that page's own content, listed in
+  `src/i18n/last-modified.ts`. Add new content files there. Builds without full
+  git history publish no dates.
 - Build-example SDK versions, names, paths, source URLs, and localized artifact
   inventory live in `src/i18n/build-example-contract.ts`; Bash reads that
   contract through `scripts/i18n/print-build-example-contract.mts`.

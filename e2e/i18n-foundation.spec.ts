@@ -462,6 +462,15 @@ test.describe("production i18n foundation contract", () => {
         ),
       ),
     );
+    // Builds without git history publish no dates rather than wrong ones.
+    const dates = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/gu)];
+    expect([
+      0,
+      publicRouteGolden.length * supportedLocaleCodes.length,
+    ]).toContain(dates.length);
+    for (const [, date] of dates) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    }
     expect(sitemap).not.toContain("hreflang");
     expect(sitemap).not.toContain("/en");
 
