@@ -29,6 +29,8 @@ bitcoin's proof-of-work without the wait.
 
 [Get started](https://kaspa.org/lore) [Get a wallet](https://kaspa.org/hodl#wallet) [Buy Kaspa](https://kaspa.org/hodl#buy)
 
+## don't trust, verify.
+
 Every coin in Kaspa's history traces cryptographically back to an empty genesis.
 
 No premine. No hidden allocation. Fair launch.
@@ -405,7 +407,7 @@ Page through UTXOs by address, look them up by covenant ID, or fetch transaction
 
 Use public testing resources before shipping to mainnet.
 
-[Testnet faucet](https://faucet-testnet.kaspanet.io/)
+[Testnet faucet](https://faucet-tn10.kaspanet.io/)
 
 Developments
 
@@ -675,8 +677,6 @@ Buy KAS and move it into a wallet you control.
 
 ## Get a wallet
 
-## Get a wallet
-
 Choose a wallet that fits how you plan to hold and use KAS.
 
 Step 1 of 3 · Platform
@@ -737,15 +737,11 @@ Missing a wallet? [Learn how to submit it on GitHub](https://github.com/kaspamed
 
 ## Buy KAS
 
-## Buy KAS
-
 KAS is listed on many exchanges. Acquire it on a platform supported in your region, then transfer it to your private wallet.
 
 [Kraken](https://www.kraken.com/learn/buy-kaspa-kas)[KuCoin](https://www.kucoin.com/how-to-buy/kaspa)[MEXC](https://www.mexc.com/how-to-buy/KAS)[Bitvavo](https://bitvavo.com/en/kaspa)[Bybit](https://www.bybit.com/en/price/kaspa/)[Gate](https://www.gate.com/how-to-buy/kaspa-kas)[BingX](https://bingx.com/en-us/how-to-buy/kaspa/)[Bitget](https://www.bitget.com/how-to-buy/kaspa)[WEEX](https://www.weex.com/spot/KAS-USDT)[XT.com](https://www.xt.com/en/trade/kas_usdt)[OurBit](https://www.ourbit.com/exchange/KAS_USDT?_from=market)[BYDFi](https://www.bydfi.com/how-to-buy/KAS)[LBank](https://www.lbank.info/trade/kas_usdt)[Coinone](https://coinone.co.kr/exchange/trade/kas/)[More exchanges](https://coinmarketcap.com/currencies/kaspa/#Markets)
 
 3
-
-## Take custody of your KAS
 
 ## Take custody of your KAS
 

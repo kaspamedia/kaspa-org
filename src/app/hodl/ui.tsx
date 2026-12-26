@@ -23,23 +23,21 @@ export function JourneyStepHeader({
 }) {
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center gap-4 lg:hidden">
+      <div className="flex items-center gap-4 lg:block">
+        {/* From lg up, JourneyRail draws the number. */}
         <span
-          className="text-[48px] leading-none font-bold tracking-[-0.04em] md:text-[64px]"
+          className="text-[48px] leading-none font-bold tracking-[-0.04em] md:text-[64px] lg:hidden"
           style={{ color: accentAlpha(0.25) }}
         >
           {step}
         </span>
-        <h2 className="text-[28px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[36px]">
+        <h2
+          ref={headingRef}
+          className="text-[28px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[36px]"
+        >
           {title}
         </h2>
       </div>
-      <h2
-        ref={headingRef}
-        className="hidden text-[28px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[36px] lg:block"
-      >
-        {title}
-      </h2>
       <p className="text-tertiary mt-4 text-[16px] leading-[1.72] md:text-[17px]">
         {description}
       </p>
@@ -65,7 +63,6 @@ export function PhoneFrame({
           src={KASPIUM_SCREENSHOT_SRC}
           alt={t("media.kaspiumScreenshotAlt")}
           fill
-          priority
           sizes="(min-width: 1024px) 240px, (min-width: 768px) 260px, 248px"
           className="object-cover"
         />

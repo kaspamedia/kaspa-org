@@ -320,7 +320,7 @@ test.describe("production i18n foundation contract", () => {
     await expect(logo).toBeFocused();
   });
 
-  test("serves language links without interaction", async ({ request }) => {
+  test("serves links and headings without interaction", async ({ request }) => {
     const readPage = async (path: string) =>
       load(await (await request.get(path)).text());
 
@@ -338,6 +338,12 @@ test.describe("production i18n foundation contract", () => {
         ),
       );
     }
+
+    const home = await readPage("/");
+    expect(home("main h2").first().text()).toBe("don't trust, verify.");
+
+    const hodl = await readPage("/hodl");
+    expect(hodl("h1").text()).toBe("HODL Kaspa");
   });
 
   test("keeps helper pages out of search results", async ({ request }) => {

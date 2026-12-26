@@ -23,15 +23,16 @@ export default function StartSection() {
                 <span className="animate-flicker-out">{chunks}</span>
               ),
               replacement: (chunks) => (
+                // Drawn by CSS so the heading's text stays "HODL Kaspa".
                 <span
-                  className="animate-flicker-in absolute top-0 left-0 opacity-0"
+                  aria-hidden="true"
+                  data-glyph={[chunks].flat().join("")}
+                  className="animate-flicker-in absolute top-0 left-0 opacity-0 before:content-[attr(data-glyph)]"
                   style={{
                     color: ACCENT,
                     textShadow: `0 0 12px ${accentAlpha(0.5)}`,
                   }}
-                >
-                  {chunks}
-                </span>
+                />
               ),
             })}
           </h1>

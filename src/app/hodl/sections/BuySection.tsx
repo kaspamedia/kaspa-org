@@ -41,6 +41,7 @@ export default function BuySection({
                 <img
                   src={exchange.logo}
                   alt={exchange.name}
+                  loading="lazy"
                   width={exchange.logoWidth}
                   height={exchange.logoHeight}
                   className="h-auto w-[60%] max-w-[120px]"
