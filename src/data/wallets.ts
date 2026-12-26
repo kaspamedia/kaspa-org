@@ -209,6 +209,12 @@ const walletRecords = [
     icon: "/hodl/wallets/ledger/icon.svg",
     user: "beginner",
     summary: "Hardware wallets for Kaspa with the Ledger Wallet app.",
+    securityAdvisory: {
+      heading: "Security advisory · December 2026",
+      note: "A security issue affected earlier versions of Ledger’s Kaspa app. Update Ledger OS and the Kaspa app. If you sent KAS before updating, check whether you need to move your funds to a new account.",
+      linkLabel: "Read Ledger’s official guidance",
+      link: "https://support.ledger.com/article/Kaspa-Qtum-and-other-affected-apps-what-to-do",
+    },
     compatibility: {
       note: "Phone and computer compatibility varies by hardware model.",
       link: "https://shop.ledger.com/pages/hardware-wallets-comparison",

@@ -48,7 +48,7 @@ const { englishMessages, getHomeMessages, getMessages } = messages;
 const { getOpenGraphFontContract } = openGraphFonts;
 const { shouldBypassLocaleRouting } = proxyPolicy;
 const { kaspaWallets } = walletData;
-const { getLocalizedWallets } = walletLocalization;
+const { getLocalizedWallets, getWalletCopy } = walletLocalization;
 
 const repositoryRoot = process.cwd();
 const errors: string[] = [];
@@ -115,20 +115,10 @@ for (const namespace of sourceNamespaces) {
   }
 }
 
-const englishWalletSummaries = Object.fromEntries(
-  kaspaWallets.map((wallet) => [
-    wallet.id,
-    {
-      summary: wallet.summary,
-      ...(wallet.compatibility
-        ? { compatibilityNote: wallet.compatibility.note }
-        : {}),
-    },
-  ]),
+const englishWalletCopy = Object.fromEntries(
+  kaspaWallets.map((wallet) => [wallet.id, getWalletCopy(wallet)]),
 ) satisfies MessageCatalog;
-const englishWalletValidator = createLocaleCatalogValidator(
-  englishWalletSummaries,
-);
+const englishWalletValidator = createLocaleCatalogValidator(englishWalletCopy);
 for (const issue of englishWalletValidator.sourceDiagnostics) {
   fail("src/data/wallets.ts", issue);
 }
@@ -311,8 +301,8 @@ for (const locale of localeCodes) {
     Object.values(localeMessages)
       .flatMap((catalog) => [...flattenCatalog(catalog).values()])
       .concat(
-        getLocalizedWallets(locale).flatMap(({ summary, compatibility }) =>
-          compatibility ? [summary, compatibility.note] : [summary],
+        getLocalizedWallets(locale).flatMap((wallet) =>
+          Object.values(getWalletCopy(wallet)),
         ),
       )
       .join(""),

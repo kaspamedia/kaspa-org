@@ -15,6 +15,7 @@ import { supportedLocaleCodes } from "../../src/i18n/locale-registry.ts";
 import { englishMessages, spanishMessages } from "../../src/i18n/messages.ts";
 import {
   getLocalizedWallets,
+  getWalletCopy,
   localizeWalletCatalog,
 } from "../../src/i18n/wallets.ts";
 
@@ -39,17 +40,29 @@ test("English records are canonical", () => {
   assert.deepEqual(getLocalizedWallets("en"), kaspaWallets);
 });
 
-test("compatibility translations preserve canonical links and wallet behavior", () => {
+test("wallet translations preserve canonical links and wallet behavior", () => {
   for (const locale of supportedLocaleCodes) {
     for (const wallet of getLocalizedWallets(locale)) {
       const canonical = kaspaWallets.find(({ id }) => id === wallet.id)!;
-      const { summary, compatibility, ...behavior } = wallet;
+      const { summary, compatibility, securityAdvisory, ...behavior } = wallet;
       const {
         summary: englishSummary,
         compatibility: englishCompatibility,
+        securityAdvisory: englishAdvisory,
         ...canonicalBehavior
       } = canonical;
       assert.deepEqual(behavior, canonicalBehavior);
+      if (englishAdvisory) {
+        assert.ok(securityAdvisory);
+        assert.equal(securityAdvisory.link, englishAdvisory.link);
+        for (const key of ["heading", "note", "linkLabel"] as const) {
+          assert.ok(securityAdvisory[key].trim());
+          if (locale !== "en")
+            assert.notEqual(securityAdvisory[key], englishAdvisory[key]);
+        }
+      } else {
+        assert.equal(securityAdvisory, undefined);
+      }
       assert.ok(summary);
       assert.ok(englishSummary);
       assert.equal(compatibility?.link, englishCompatibility?.link);
@@ -66,15 +79,7 @@ test("compatibility translations preserve canonical links and wallet behavior", 
 
 test("catalogs cannot omit compatibility notes or invent them for other wallets", () => {
   const catalog = Object.fromEntries(
-    kaspaWallets.map((wallet) => [
-      wallet.id,
-      {
-        summary: wallet.summary,
-        ...(wallet.compatibility
-          ? { compatibilityNote: wallet.compatibility.note }
-          : {}),
-      },
-    ]),
+    kaspaWallets.map((wallet) => [wallet.id, getWalletCopy(wallet)]),
   );
   const missing = structuredClone(catalog);
   delete missing.ledger.compatibilityNote;
@@ -94,6 +99,49 @@ test("catalogs cannot omit compatibility notes or invent them for other wallets"
     () => localizeWalletCatalog("es", extra),
     /tangem-wallet:es must contain exactly/,
   );
+});
+
+test("advisory translations must match the wallet and cannot replace its URL", () => {
+  const catalog = Object.fromEntries(
+    kaspaWallets.map((wallet) => [wallet.id, getWalletCopy(wallet)]),
+  );
+  for (const { id, securityAdvisory } of kaspaWallets) {
+    if (!securityAdvisory) {
+      const extra = structuredClone(catalog);
+      extra[id].advisoryNote = "Unexpected notice";
+      assert.throws(
+        () => localizeWalletCatalog("es", extra),
+        /must contain exactly/,
+      );
+      continue;
+    }
+    for (const key of [
+      "advisoryHeading",
+      "advisoryNote",
+      "advisoryLinkLabel",
+    ] as const) {
+      const missing = structuredClone(catalog);
+      delete missing[id][key];
+      assert.throws(
+        () => localizeWalletCatalog("es", missing),
+        /must contain exactly/,
+      );
+      const empty = structuredClone(catalog);
+      empty[id][key] = " ";
+      assert.throws(
+        () => localizeWalletCatalog("es", empty),
+        /must be a non-empty string/,
+      );
+    }
+    const replaced = {
+      ...catalog,
+      [id]: { ...catalog[id], link: "https://example.org" },
+    };
+    assert.throws(
+      () => localizeWalletCatalog("es", replaced),
+      /must contain exactly/,
+    );
+  }
 });
 
 test("route catalogs do not own wallet records", () => {

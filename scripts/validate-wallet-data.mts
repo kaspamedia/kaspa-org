@@ -471,6 +471,26 @@ for (const locale of supportedLocaleCodes) {
       for (const issue of validateWalletCompatibility(wallet.compatibility)) {
         fail(`wallet compatibility:${locale}.${wallet.id}`, issue);
       }
+      if (wallet.securityAdvisory !== undefined) {
+        const path = `wallet advisory:${locale}.${wallet.id}`;
+        const { heading, note, linkLabel, link } = wallet.securityAdvisory;
+        for (const [key, text] of Object.entries({
+          heading,
+          note,
+          linkLabel,
+        })) {
+          if (!isNonEmptyString(text) || /[\r\n]/.test(text) || hasUrl(text)) {
+            fail(`${path}.${key}`, "must be a non-empty line without URLs");
+          }
+        }
+        const url = URL.parse(link);
+        if (!url || url.protocol !== "https:" || url.username || url.password) {
+          fail(
+            `${path}.link`,
+            "must be an absolute HTTPS URL without credentials",
+          );
+        }
+      }
       if (!isNonEmptyString(wallet.summary)) {
         fail(
           `wallet summaries:${locale}.${wallet.id}`,

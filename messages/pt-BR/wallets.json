@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "Carteiras de hardware para Kaspa com o aplicativo Ledger Wallet.",
-    "compatibilityNote": "A compatibilidade com celulares e computadores varia conforme o modelo de hardware."
+    "compatibilityNote": "A compatibilidade com celulares e computadores varia conforme o modelo de hardware.",
+    "advisoryHeading": "Aviso de segurança · dezembro de 2026",
+    "advisoryNote": "Um problema de segurança afetou versões anteriores do aplicativo da Kaspa para Ledger. Atualize o Ledger OS e o aplicativo da Kaspa. Se você enviou KAS antes da atualização, verifique se precisa transferir seus fundos para uma nova conta.",
+    "advisoryLinkLabel": "Leia as orientações oficiais da Ledger"
   },
   "onekey": {
     "summary": "Carteiras de hardware para Kaspa com o aplicativo OneKey.",

@@ -1,5 +1,31 @@
 import { expect, test } from "@playwright/test";
 
+import { kaspaWallets } from "../src/data/wallets";
+
+test("wallet advisories are visible before opening download links", async ({
+  page,
+}) => {
+  await page.goto("/hodl#wallet");
+  await page.getByRole("button", { name: /^Skip/ }).click();
+  const notices = page.locator("#wallet").getByRole("note");
+  const advisories = kaspaWallets.flatMap(
+    (wallet) => wallet.securityAdvisory ?? [],
+  );
+  await expect(notices).toHaveCount(advisories.length);
+  for (const [
+    index,
+    { heading, note, linkLabel, link },
+  ] of advisories.entries()) {
+    const notice = notices.nth(index);
+    await expect(notice).toContainText(note);
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText(heading);
+    const guidance = notice.getByRole("link", { name: linkLabel });
+    await expect(guidance).toHaveAttribute("href", link);
+    await expect(guidance).toHaveAttribute("rel", /noopener/);
+  }
+});
+
 test("compatibility Tab navigation stays beside the wallet", async ({
   page,
 }) => {

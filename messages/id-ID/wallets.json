@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "Dompet perangkat keras untuk Kaspa dengan aplikasi Ledger Wallet.",
-    "compatibilityNote": "Kompatibilitas ponsel dan komputer bergantung pada model perangkat keras."
+    "compatibilityNote": "Kompatibilitas ponsel dan komputer bergantung pada model perangkat keras.",
+    "advisoryHeading": "Pemberitahuan keamanan · Desember 2026",
+    "advisoryNote": "Masalah keamanan memengaruhi versi lama aplikasi Kaspa di perangkat Ledger. Perbarui Ledger OS dan aplikasi Kaspa. Jika Anda mengirim KAS sebelum memperbaruinya, periksa apakah Anda perlu memindahkan dana ke akun baru.",
+    "advisoryLinkLabel": "Baca panduan resmi Ledger"
   },
   "onekey": {
     "summary": "Dompet perangkat keras untuk Kaspa dengan aplikasi OneKey.",

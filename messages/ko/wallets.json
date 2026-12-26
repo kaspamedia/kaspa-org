@@ -22,7 +22,10 @@
   },
   "ledger": {
     "summary": "Ledger Wallet 앱과 함께 사용하는 Kaspa 하드웨어 지갑입니다.",
-    "compatibilityNote": "휴대폰 및 컴퓨터 호환성은 하드웨어 모델에 따라 다릅니다."
+    "compatibilityNote": "휴대폰 및 컴퓨터 호환성은 하드웨어 모델에 따라 다릅니다.",
+    "advisoryHeading": "보안 안내 · 2026년 12월",
+    "advisoryNote": "Ledger용 Kaspa 앱의 이전 버전에 보안 문제가 있었습니다. Ledger OS와 Kaspa 앱을 업데이트하세요. 업데이트 전에 KAS를 전송했다면 자금을 새 계정으로 옮겨야 하는지 확인하세요.",
+    "advisoryLinkLabel": "Ledger 공식 안내 보기"
   },
   "onekey": {
     "summary": "OneKey 앱과 함께 사용하는 Kaspa 하드웨어 지갑입니다.",
