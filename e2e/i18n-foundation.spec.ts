@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { load } from "cheerio";
 
 import { supportedLocaleCodes } from "../src/i18n/locale-registry";
+import { standaloneBasePath, standaloneExampleNames } from "./i18n-helpers";
 import {
   localizePublicPath,
   publicRouteGolden,
@@ -335,6 +336,22 @@ test.describe("production i18n foundation contract", () => {
             .filter((locale) => locale !== "en")
             .map((locale) => localizePublicPath(locale, path)),
         ),
+      );
+    }
+  });
+
+  test("keeps helper pages out of search results", async ({ request }) => {
+    for (const path of [
+      "/kaspa-worker.html",
+      ...standaloneExampleNames.map(
+        (name) => `${standaloneBasePath}/${name}.html`,
+      ),
+    ]) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      const $ = load(await response.text());
+      expect($('meta[name="robots"]').attr("content"), path).toBe(
+        "noindex, nofollow",
       );
     }
   });

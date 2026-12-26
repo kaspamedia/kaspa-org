@@ -19,17 +19,20 @@ const BUILD_EXAMPLE_NAMES: readonly BuildExampleName[] =
   buildExampleContract.examples.map(({ name }) => name);
 const SOURCE_UTILS_PATH = "resources/utils.js";
 
+// The demos have no content of their own, so keep them out of search results.
+const ROBOTS_META = '<meta name="robots" content="noindex, nofollow">';
+
 const ENGLISH_SOURCE_SHA256: Readonly<Record<string, string>> = {
   "get-server-info.html":
-    "ababa4c080d4814d3432a313d1825dd10a04fd78a9e73fde2f285e96386e6329",
+    "daf4aa40630e4bab3d23dd3dc88131856bb0ad0ce8e56bd774eab8ef46bafc9b",
   "get-block-dag-info.html":
-    "9f8cef76af9afa24b9ea6667c83ced42466277c9d3a3231bd21ed2d7ec642c2b",
+    "0700fee1fb967add0c3e46fc91ca129315a3d0d89a4ec5d50960a401292aa3f8",
   "subscribe-block-added.html":
-    "df59e12dc663773201f7443f61ac1dac72413e9bcfbc9be8bd77cf19df7a1dac",
+    "167ae5e3f1643f7f59c5ece097267f0f11bf97f9aed6f75a74d304ac51fe5629",
   "subscribe-daa-changed.html":
-    "c9407ddff8a26dba218377b17f15129701c51879d513103cf3b79faac737595a",
+    "24c52a20270017f0ed816f4b17a2bf76ee4ec08959d5649080a43e345dc6b6a2",
   "utxo-context.html":
-    "42cedf09a849c69fdacb4ef6d9cf02d90515c49bbd50410c6b67a0f4ac4f6def",
+    "5909e143233a4c346944356e86192134f2a3daf37e07805718be597783660971",
   [SOURCE_UTILS_PATH]:
     "2b22d8b026f2f829ce327768a7541eff3a65635197bcdabed7aba5d67d61ef2c",
 };
@@ -676,15 +679,10 @@ function generateLocalizedHtml(
     generated = replaceExactlyOnce(generated, replacement, `${name}.html`);
   }
 
-  return generated
-    .replace(
-      "<!DOCTYPE html>",
-      `<!DOCTYPE html>\n<!-- Generated ${locale} Build artifact; do not edit. -->`,
-    )
-    .replace(
-      "    <head>",
-      '    <head>\n        <meta name="robots" content="noindex, nofollow">',
-    );
+  return generated.replace(
+    "<!DOCTYPE html>",
+    `<!DOCTYPE html>\n<!-- Generated ${locale} Build artifact; do not edit. -->`,
+  );
 }
 
 function generateLocalizedUtils(
@@ -760,6 +758,9 @@ function validateEnglishSources(sources: BuildExampleSources): string[] {
     if (!source?.includes('<html lang="en" dir="ltr">')) {
       errors.push(`${path} must declare static lang="en" and dir="ltr"`);
     }
+    if (!source?.includes(ROBOTS_META)) {
+      errors.push(`${path} must block indexing and link following`);
+    }
     if (!source?.includes("from './resources/utils.js'")) {
       errors.push(`${path} must import the English shared controls`);
     }
@@ -807,9 +808,7 @@ function validateLocalizedBuildArtifacts(
     if (!artifact.includes(`from './resources/utils.${locale}.js'`)) {
       errors.push(`${path} must import ${locale} shared controls`);
     }
-    if (
-      !artifact.includes('<meta name="robots" content="noindex, nofollow">')
-    ) {
+    if (!artifact.includes(ROBOTS_META)) {
       errors.push(`${path} must block indexing and link following`);
     }
     if (
@@ -886,8 +885,12 @@ export function prepareBuildExampleVendorSources(
     const source = sources[sourcePath];
     if (source === undefined) throw new Error(`Missing source ${sourcePath}`);
     prepared[sourcePath] = replaceExactlyOnce(
-      source,
-      ["<html>", '<html lang="en" dir="ltr">'],
+      replaceExactlyOnce(
+        source,
+        ["<html>", '<html lang="en" dir="ltr">'],
+        sourcePath,
+      ),
+      ["    <head>", `    <head>\n        ${ROBOTS_META}`],
       sourcePath,
     );
   }
