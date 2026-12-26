@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { expect, test } from "@playwright/test";
+import { load } from "cheerio";
 
 import { supportedLocaleCodes } from "../src/i18n/locale-registry";
 import {
@@ -23,26 +24,27 @@ const englishRouteExpectations = {
       "Kaspa is a fair-launched proof-of-work blockDAG cryptocurrency running at 10 blocks per second, built for real-time decentralization.",
   },
   lore: {
-    title: "LORE | Kaspa",
+    title: "What Is Kaspa? History, blockDAG, and Fair Launch",
     description:
       "Kaspa is a fair-launched proof-of-work blockDAG focused on real-time decentralization, with no premine, no insider allocation, and 10 BPS mainnet performance.",
   },
   build: {
-    title: "Kaspa Developer Docs, SDKs, APIs, and Node Access | Kaspa",
+    title: "Kaspa Developer Docs, SDKs, APIs, and Node Access",
     description:
       "Everything you need to start building on Kaspa. Mainnet programmability, WASM SDK, Rust libraries, live API playground, node access, and developer tooling.",
   },
   assets: {
-    title: "Kaspa Logos & Assets | Kaspa",
+    title: "Kaspa Logos and Brand Assets in SVG and PNG",
     description:
       "Download the official Kaspa logo set — horizontal and stacked lockups, the icon, and brand colors. SVG and high-resolution PNG.",
   },
   hodl: {
-    title: "Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa",
-    description: "Get a wallet, buy KAS, and transfer to self-custody.",
+    title: "Kaspa Wallets, Exchanges and Self-Custody Guide",
+    description:
+      "Compare Kaspa wallets, see which exchanges list KAS, and move your coins into self-custody one step at a time.",
   },
   next: {
-    title: "NEXT | Kaspa",
+    title: "Kaspa Roadmap: PQAI, DAGKnight, and vProgs",
     description:
       "Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).",
   },
@@ -185,6 +187,9 @@ test.describe("production i18n foundation contract", () => {
       expect(readMeta(html, "name", "application-name"), route.path).toBe(
         "Kaspa",
       );
+      expect(readMeta(html, "name", "robots"), route.path).toBe(
+        "max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      );
       const canonical = `https://kaspa.org${route.path === "/" ? "" : route.path}`;
       expect(readCanonical(html), route.path).toBe(canonical);
       for (const [hrefLang, href] of [
@@ -193,6 +198,8 @@ test.describe("production i18n foundation contract", () => {
           "es",
           `https://kaspa.org${route.path === "/" ? "/es" : `/es${route.path}`}`,
         ],
+        // Portuguese readers outside Brazil get the Brazilian page, not English.
+        ["pt", `https://kaspa.org${localizePublicPath("pt-BR", route.path)}`],
         ["x-default", canonical],
       ] as const) {
         expect(html, `${route.path} ${hrefLang}`).toContain(
@@ -225,6 +232,7 @@ test.describe("production i18n foundation contract", () => {
         route.path === "/" ? "image/png" : null,
       );
       expect(readMeta(html, "property", "og:type"), route.path).toBe("website");
+      expect(readMeta(html, "property", "og:locale"), route.path).toBe("en_US");
       expect(readMeta(html, "name", "twitter:card"), route.path).toBe(
         "summary_large_image",
       );
@@ -309,6 +317,26 @@ test.describe("production i18n foundation contract", () => {
     await page.keyboard.press("Escape");
     await expect(menu).toHaveCount(0);
     await expect(logo).toBeFocused();
+  });
+
+  test("serves language links without interaction", async ({ request }) => {
+    const readPage = async (path: string) =>
+      load(await (await request.get(path)).text());
+
+    for (const { path } of publicRouteGolden) {
+      const $ = await readPage(path);
+      const links = $("a[href]")
+        .map((_, link) => $(link).attr("href"))
+        .get();
+      expect($('footer a[href="/assets"]'), path).toHaveLength(0);
+      expect(links, path).toEqual(
+        expect.arrayContaining(
+          supportedLocaleCodes
+            .filter((locale) => locale !== "en")
+            .map((locale) => localizePublicPath(locale, path)),
+        ),
+      );
+    }
   });
 
   test("preserves every legacy redirect", async ({ request }) => {

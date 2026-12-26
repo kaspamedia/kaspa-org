@@ -66,4 +66,4 @@ The [PQAI roadmap, December 13](https://someone235.medium.com/kaspas-roadmap-to-
 
 ## Navigation and maintenance
 
-The page title and shared social image description retain the site convention. The search description names the proposal and projects. The footer expands KIPs and KCCs and describes the correction link as a GitHub suggestion because it opens the repository. Recheck the roadmap when PRs merge, a network activates or a contributor revises a target. LORE's closing sequence and its description of proof verification predate the December guidance and merit a separate review.
+The shared social image description retains the site convention. The search title and description name the proposal and projects; on December 25 the title changed from "NEXT | Kaspa", which told searchers nothing about the page. The footer expands KIPs and KCCs and describes the correction link as a GitHub suggestion because it opens the repository. Recheck the roadmap when PRs merge, a network activates or a contributor revises a target. LORE's closing sequence and its description of proof verification predate the December guidance and merit a separate review.

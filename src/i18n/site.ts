@@ -18,7 +18,10 @@ import {
   getRouteMessages,
   type MessageNamespace,
 } from "./messages.ts";
-import { createOpenGraphImageDescriptor } from "./opengraph-contract.ts";
+import {
+  createOpenGraphImageDescriptor,
+  openGraphLocales,
+} from "./opengraph-contract.ts";
 import { localizePathname } from "./pathname.ts";
 export const siteUrl = "https://kaspa.org";
 
@@ -47,12 +50,11 @@ export function resolveLocalizedRoute(
     throw new Error(`Unable to localize ${definition.pathname} for ${locale}`);
   }
   const languageAlternatives = Object.fromEntries(
-    supportedLocaleCodes.map((publishedLocale) => {
-      const localeDefinition = getLocaleDefinition(publishedLocale);
-      return [
-        localeDefinition.hrefLang,
-        `${siteUrl}${localizePathname(definition.pathname, publishedLocale)}`,
-      ];
+    supportedLocaleCodes.flatMap((publishedLocale) => {
+      const { hrefLang, hrefLangFallbacks = [] } =
+        getLocaleDefinition(publishedLocale);
+      const url = `${siteUrl}${localizePathname(definition.pathname, publishedLocale)}`;
+      return [hrefLang, ...hrefLangFallbacks].map((code) => [code, url]);
     }),
   );
 
@@ -99,6 +101,12 @@ export function createRouteMetadata(
     title: metadata.title,
     description: metadata.description,
     applicationName: "Kaspa",
+    // Search engines show only a small image thumbnail unless a page opts in.
+    robots: {
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
     alternates: {
       canonical: route.canonicalPathname,
       languages,
@@ -107,6 +115,7 @@ export function createRouteMetadata(
       title: metadata.title,
       description: metadata.description,
       type: "website",
+      locale: openGraphLocales[locale],
       url: route.canonicalPathname,
       siteName: "Kaspa",
       images: [image],

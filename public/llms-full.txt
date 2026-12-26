@@ -39,7 +39,7 @@ The genesis proof follows the chain of pruning-point block hashes backward to th
 
 ---
 
-# LORE | Kaspa
+# What Is Kaspa? History, blockDAG, and Fair Launch
 
 Source: https://kaspa.org/lore
 
@@ -117,7 +117,7 @@ If this reads like it's early, that's because it is.
 
 ---
 
-# Kaspa Developer Docs, SDKs, APIs, and Node Access | Kaspa
+# Kaspa Developer Docs, SDKs, APIs, and Node Access
 
 Source: https://kaspa.org/build
 
@@ -529,7 +529,7 @@ Telegram R&D
 
 ---
 
-# Kaspa Logos & Assets | Kaspa
+# Kaspa Logos and Brand Assets in SVG and PNG
 
 Source: https://kaspa.org/assets
 
@@ -629,11 +629,11 @@ White
 
 ---
 
-# Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa
+# Kaspa Wallets, Exchanges and Self-Custody Guide
 
 Source: https://kaspa.org/hodl
 
-Get a wallet, buy KAS, and transfer to self-custody.
+Compare Kaspa wallets, see which exchanges list KAS, and move your coins into self-custody one step at a time.
 
 On this page
 
@@ -799,7 +799,7 @@ Explorer
 
 ---
 
-# NEXT | Kaspa
+# Kaspa Roadmap: PQAI, DAGKnight, and vProgs
 
 Source: https://kaspa.org/next
 

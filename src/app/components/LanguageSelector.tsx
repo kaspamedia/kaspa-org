@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { useIsKnownPathname } from "@/i18n/link";
 import { buildLanguageHref, usePathname } from "@/i18n/navigation";
 import { shouldBypassLocaleRouting } from "@/i18n/proxy-policy";
 
@@ -10,7 +11,6 @@ import {
   isLanguageSelectorLocale,
   isLanguageSelectorEnabled,
   LANGUAGE_SELECTOR_OPTIONS,
-  type LanguageSelectorLocale,
 } from "./language-selector-model";
 
 function LanguageIcon(): React.JSX.Element {
@@ -63,9 +63,15 @@ function EnabledLanguageSelector({
   const generatedId = useId();
   const menuId = `language-menu-${generatedId}`;
   const [menuOpen, setMenuOpen] = useState(false);
+  // The reader's query and hash, carried over to the other language.
+  const [urlSuffix, setUrlSuffix] = useState("");
   const selectorRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const itemRefs = useRef<Array<HTMLElement | null>>([]);
+  // Keep the links in the HTML so search engines can follow them to every
+  // language. The 404 page is prerendered before its real URL is known, so
+  // there they can only be built once the menu opens.
+  const linksInHtml = useIsKnownPathname(pathname);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -141,21 +147,14 @@ function EnabledLanguageSelector({
     return null;
   }
 
-  const navigateToLocale = (nextLocale: LanguageSelectorLocale) => {
-    if (nextLocale === locale) {
-      setMenuOpen(false);
-      triggerRef.current?.focus({ preventScroll: true });
-      return;
-    }
+  const openMenu = () => {
+    setUrlSuffix(`${window.location.search}${window.location.hash}`);
+    setMenuOpen(true);
+  };
 
-    window.location.assign(
-      buildLanguageHref(
-        pathname,
-        nextLocale,
-        window.location.search,
-        window.location.hash,
-      ),
-    );
+  const closeAndRestoreFocus = () => {
+    setMenuOpen(false);
+    triggerRef.current?.focus({ preventScroll: true });
   };
 
   const focusMenuItem = (index: number) => {
@@ -178,11 +177,11 @@ function EnabledLanguageSelector({
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         aria-controls={menuOpen ? menuId : undefined}
-        onClick={() => setMenuOpen((open) => !open)}
+        onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
-            setMenuOpen(true);
+            openMenu();
           }
         }}
         className={`text-primary flex ${
@@ -194,10 +193,11 @@ function EnabledLanguageSelector({
         <LanguageIcon />
       </button>
 
-      {menuOpen ? (
+      {menuOpen || linksInHtml ? (
         <div
           id={menuId}
           role="menu"
+          hidden={!menuOpen}
           aria-label={t("label")}
           onKeyDown={(event) => {
             const activeIndex = itemRefs.current.findIndex(
@@ -216,6 +216,10 @@ function EnabledLanguageSelector({
             } else if (event.key === "End") {
               event.preventDefault();
               focusMenuItem(LANGUAGE_SELECTOR_OPTIONS.length - 1);
+            } else if (event.key === " ") {
+              // Links only answer to Enter; menu items also expect Space.
+              event.preventDefault();
+              itemRefs.current[activeIndex]?.click();
             }
           }}
           className="border-subtle absolute top-[calc(100%+0.5rem)] right-0 z-[90] max-h-[min(24rem,calc(100vh-6rem))] min-w-[160px] overflow-y-auto rounded-xl border p-1 shadow-xl backdrop-blur-xl"
@@ -223,34 +227,44 @@ function EnabledLanguageSelector({
         >
           {LANGUAGE_SELECTOR_OPTIONS.map((option, index) => {
             const isCurrent = option.code === locale;
+            const itemProps = {
+              ref: (element: HTMLElement | null) => {
+                itemRefs.current[index] = element;
+              },
+              role: "menuitemradio",
+              "aria-checked": isCurrent,
+              "aria-label": option.label,
+              lang: option.hrefLang,
+              dir: option.dir,
+              tabIndex: -1,
+              className: `flex min-h-10 w-full cursor-pointer items-center justify-between gap-5 rounded-lg px-3 py-2 text-left text-[14px] transition-colors hover:bg-[var(--surface)] focus:bg-[var(--surface)] focus:outline-none ${
+                isCurrent
+                  ? "text-primary bg-[var(--surface)]"
+                  : "text-secondary"
+              }`,
+            };
 
-            return (
+            return isCurrent ? (
               <button
                 key={option.code}
-                ref={(element) => {
-                  itemRefs.current[index] = element;
-                }}
+                {...itemProps}
                 type="button"
-                role="menuitemradio"
-                aria-checked={isCurrent}
-                aria-label={option.label}
-                lang={option.hrefLang}
-                dir={option.dir}
-                tabIndex={-1}
-                onClick={() => navigateToLocale(option.code)}
-                className={`flex min-h-10 w-full cursor-pointer items-center justify-between gap-5 rounded-lg px-3 py-2 text-left text-[14px] transition-colors hover:bg-[var(--surface)] focus:bg-[var(--surface)] focus:outline-none ${
-                  isCurrent
-                    ? "text-primary bg-[var(--surface)]"
-                    : "text-secondary"
-                }`}
+                onClick={closeAndRestoreFocus}
               >
                 <span>{option.label}</span>
-                {isCurrent ? (
-                  <span aria-hidden="true" className="flex w-3.5">
-                    <CheckIcon />
-                  </span>
-                ) : null}
+                <span aria-hidden="true" className="flex w-3.5">
+                  <CheckIcon />
+                </span>
               </button>
+            ) : (
+              <a
+                key={option.code}
+                {...itemProps}
+                href={`${buildLanguageHref(pathname, option.code, "", "")}${urlSuffix}`}
+                hrefLang={option.hrefLang}
+              >
+                <span>{option.label}</span>
+              </a>
             );
           })}
         </div>
