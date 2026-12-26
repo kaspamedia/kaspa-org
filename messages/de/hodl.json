@@ -46,7 +46,7 @@
   "buy": {
     "heading": "KAS kaufen",
     "description": "KAS ist an vielen Börsen gelistet. Kaufe KAS auf einer Plattform, die in deiner Region verfügbar ist, und übertrage sie anschließend an deine private Wallet.",
-    "moreExchanges": "Und {count, number}+ weitere"
+    "moreExchanges": "Weitere Börsen"
   },
   "transfer": {
     "heading": "Übernimm die Verwahrung deiner KAS",

@@ -46,7 +46,7 @@
   "buy": {
     "heading": "Compra KAS",
     "description": "KAS cotiza en muchas plataformas de intercambio. Adquiérelo en una plataforma disponible en tu región y luego transfiérelo a tu billetera privada.",
-    "moreExchanges": "Y más de {count, number}"
+    "moreExchanges": "Más plataformas"
   },
   "transfer": {
     "heading": "Asume la custodia de tus KAS",

@@ -46,7 +46,7 @@
   "buy": {
     "heading": "KAS 구매",
     "description": "KAS는 여러 거래소에 상장되어 있습니다. 거주 지역에서 지원되는 플랫폼을 통해 구매한 뒤 개인 지갑으로 전송하세요.",
-    "moreExchanges": "외 {count, number}개 이상"
+    "moreExchanges": "더 많은 거래소"
   },
   "transfer": {
     "heading": "KAS를 직접 보관하세요",

@@ -46,7 +46,7 @@
   "buy": {
     "heading": "Compre KAS",
     "description": "KAS está disponível em muitas corretoras. Adquira em uma plataforma que opere na sua região e depois transfira para sua carteira privada.",
-    "moreExchanges": "E mais de {count, number}"
+    "moreExchanges": "Mais corretoras"
   },
   "transfer": {
     "heading": "Assuma a custódia dos seus KAS",

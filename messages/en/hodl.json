@@ -46,7 +46,7 @@
   "buy": {
     "heading": "Buy KAS",
     "description": "KAS is listed on many exchanges. Acquire it on a platform supported in your region, then transfer it to your private wallet.",
-    "moreExchanges": "And {count, number}+ more"
+    "moreExchanges": "More exchanges"
   },
   "transfer": {
     "heading": "Take custody of your KAS",

@@ -46,7 +46,7 @@
   "buy": {
     "heading": "KAS を購入",
     "description": "KAS は多くの取引所に上場しています。お住まいの地域で利用できるプラットフォームで入手し、その後、自分で管理するウォレットへ移してください。",
-    "moreExchanges": "ほか {count, number}件以上"
+    "moreExchanges": "その他の取引所"
   },
   "transfer": {
     "heading": "KAS を自分で管理する",

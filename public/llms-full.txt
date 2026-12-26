@@ -741,9 +741,7 @@ Missing a wallet? [Learn how to submit it on GitHub](https://github.com/kaspamed
 
 KAS is listed on many exchanges. Acquire it on a platform supported in your region, then transfer it to your private wallet.
 
-[Kraken](https://www.kraken.com/learn/buy-kaspa-kas)[KuCoin](https://www.kucoin.com/how-to-buy/kaspa)[MEXC](https://www.mexc.com/how-to-buy/KAS)[CoinEx](https://www.coinex.com/s/buy-kaspa)[Bybit](https://www.bybit.com/en/how-to-buy/kaspa/)[Gate](https://www.gate.io/how-to-buy/kaspa)[BingX](https://bingx.com/en-us/how-to-buy/kaspa/)[Bitget](https://www.bitget.com/how-to-buy/kaspa)[WEEX](https://www.weex.com/spot/KAS-USDT)[BitMart](https://www.bitmart.com/trade/KAS_USDT)[OurBit](https://www.ourbit.com/exchange/KAS_USDT?_from=market)[BYDFi](https://www.bydfi.com/en/spot/kas_usdt)[LBank](https://www.lbank.info/trade/kas_usdt)[CoinW](https://www.coinw.com/spot/kasusdt)
-
-And 50+ more
+[Kraken](https://www.kraken.com/learn/buy-kaspa-kas)[KuCoin](https://www.kucoin.com/how-to-buy/kaspa)[MEXC](https://www.mexc.com/how-to-buy/KAS)[Bitvavo](https://bitvavo.com/en/kaspa)[Bybit](https://www.bybit.com/en/price/kaspa/)[Gate](https://www.gate.com/how-to-buy/kaspa-kas)[BingX](https://bingx.com/en-us/how-to-buy/kaspa/)[Bitget](https://www.bitget.com/how-to-buy/kaspa)[WEEX](https://www.weex.com/spot/KAS-USDT)[XT.com](https://www.xt.com/en/trade/kas_usdt)[OurBit](https://www.ourbit.com/exchange/KAS_USDT?_from=market)[BYDFi](https://www.bydfi.com/how-to-buy/KAS)[LBank](https://www.lbank.info/trade/kas_usdt)[Coinone](https://coinone.co.kr/exchange/trade/kas/)[More exchanges](https://coinmarketcap.com/currencies/kaspa/#Markets)
 
 3
 

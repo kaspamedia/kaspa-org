@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import type { RefObject } from "react";
 
 import ExternalLink from "../../components/ExternalLink";
+import { ArrowUpRightIcon } from "../../components/icons";
 import { exchanges } from "../content";
 import { JourneyStepHeader } from "../ui";
 
@@ -46,12 +47,13 @@ export default function BuySection({
                 />
               </ExternalLink>
             ))}
-            <div
-              className="text-primary col-span-2 flex items-center justify-center text-[clamp(16px,2vw,24px)] font-semibold"
-              style={{ background: "var(--surface)" }}
+            <ExternalLink
+              href="https://coinmarketcap.com/currencies/kaspa/#Markets"
+              className="col-span-2 flex items-center justify-center gap-[0.52em] bg-white px-1 text-center text-[clamp(14px,1.45vw,20px)] font-[550] tracking-[-0.02em] text-[#1a1a1e] transition-opacity hover:opacity-80 [&>svg]:size-[0.76em] [&>svg]:shrink-0"
             >
-              {t("buy.moreExchanges", { count: 50 })}
-            </div>
+              {t("buy.moreExchanges")}
+              <ArrowUpRightIcon />
+            </ExternalLink>
           </div>
         </div>
       </div>

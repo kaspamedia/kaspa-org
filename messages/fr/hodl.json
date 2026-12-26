@@ -46,7 +46,7 @@
   "buy": {
     "heading": "Acheter des KAS",
     "description": "Le KAS est coté sur de nombreuses plateformes d’échange. Achetez des KAS sur une plateforme disponible dans votre région, puis transférez-les vers votre portefeuille privé.",
-    "moreExchanges": "Et plus de {count, number} autres"
+    "moreExchanges": "Autres plateformes"
   },
   "transfer": {
     "heading": "Prenez le contrôle de vos KAS",
