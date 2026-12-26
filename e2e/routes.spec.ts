@@ -42,6 +42,55 @@ test("home hero CTAs route to the expected destinations", async ({
   ).toBeVisible();
 });
 
+// Shipped upgrades sit in NEXT's closed history, which must open before there
+// is anything to scroll to.
+for (const [source, id] of [
+  ["/toccata-hard-fork-kaspa-covenants", "toccata"],
+  ["/crescendo-features-benefits", "crescendo"],
+  ["/note-from-founder-on-dagknight", "dagknight"],
+] as const) {
+  test(`${source} opens its roadmap entry`, async ({ page }) => {
+    await page.goto(source);
+    await expect(page).toHaveURL(new RegExp(`/next#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  });
+}
+
+for (const id of ["toccata", "crescendo"]) {
+  test(`reloading #${id} keeps the roadmap entry open at the reading position`, async ({
+    page,
+  }) => {
+    await page.goto(`/next#${id}`);
+    const entry = page.locator(`#${id}`);
+    await expect(entry).toBeInViewport();
+    await page.evaluate(() => document.fonts.ready);
+
+    // Move off the anchor and wait for the controller to save this position.
+    await page.evaluate(() =>
+      window.scrollBy({ top: -80, behavior: "instant" }),
+    );
+    const roadmap = page.locator("#page-next");
+    await expect
+      .poll(() =>
+        roadmap.evaluate(
+          (el) =>
+            history.state?.stackOffset ===
+            Math.round(-el.getBoundingClientRect().top),
+        ),
+      )
+      .toBe(true);
+    const top = () => entry.evaluate((el) => el.getBoundingClientRect().top);
+    const before = await top();
+
+    await page.reload();
+    await expect(entry).toBeVisible();
+    await expect(entry).toBeInViewport();
+    await expect
+      .poll(async () => Math.abs((await top()) - before))
+      .toBeLessThan(3);
+  });
+}
+
 test("DAGVIZ nav link opens in a new tab", async ({ page }) => {
   await page.goto("/");
 

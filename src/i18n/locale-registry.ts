@@ -26,6 +26,11 @@ export type LocaleDefinition = {
   code: Locale;
   label: string;
   hrefLang: string;
+  /**
+   * Wider audiences for the same pages. `pt-BR` alone matches only readers in
+   * Brazil; everyone else reading Portuguese would be offered English.
+   */
+  hrefLangFallbacks?: readonly string[];
   dir: TextDirection;
 };
 
@@ -52,6 +57,7 @@ export const localeRegistry: Readonly<Record<Locale, LocaleDefinition>> = {
     code: "zh-CN",
     label: "简体中文",
     hrefLang: "zh-CN",
+    hrefLangFallbacks: ["zh-Hans"],
     dir: "ltr",
   },
   ru: {
@@ -70,12 +76,14 @@ export const localeRegistry: Readonly<Record<Locale, LocaleDefinition>> = {
     code: "id-ID",
     label: "Bahasa Indonesia",
     hrefLang: "id-ID",
+    hrefLangFallbacks: ["id"],
     dir: "ltr",
   },
   "pt-BR": {
     code: "pt-BR",
     label: "Português (Brasil)",
     hrefLang: "pt-BR",
+    hrefLangFallbacks: ["pt"],
     dir: "ltr",
   },
   ja: {

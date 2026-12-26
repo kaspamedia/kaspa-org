@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Documentation, SDK, API et accès aux nœuds pour les développeurs Kaspa | Kaspa",
+    "title": "Documentation développeur Kaspa : SDK, API et accès aux nœuds",
     "description": "Tout ce dont vous avez besoin pour commencer à développer sur Kaspa : programmabilité sur le réseau principal, SDK WASM, bibliothèques Rust, espace d’essai d’API en direct, accès aux nœuds et outils de développement."
   },
   "openGraph": {

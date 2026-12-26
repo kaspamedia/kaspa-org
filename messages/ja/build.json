@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Kaspa 開発者向けドキュメント、SDK、API、ノードアクセス | Kaspa",
+    "title": "Kaspa 開発者向けドキュメント、SDK、API、ノードアクセス",
     "description": "Kaspa 上で開発を始めるために必要なものがすべて揃っています。メインネットのプログラマビリティ、WASM SDK、Rust ライブラリ、ライブ API プレイグラウンド、ノード接続、開発者向けツール。"
   },
   "openGraph": {

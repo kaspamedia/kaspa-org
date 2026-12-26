@@ -105,9 +105,14 @@ async function restoreUpstreamVendorInputs(root: string): Promise<void> {
       const path = join(directory, `${name}.html`);
       const source = await readFile(path, "utf8");
       assert.match(source, /<html lang="en" dir="ltr">/u);
+      const robots =
+        '        <meta name="robots" content="noindex, nofollow">\n';
+      assert.ok(source.includes(robots));
       await writeFile(
         path,
-        source.replace('<html lang="en" dir="ltr">', "<html>"),
+        source
+          .replace('<html lang="en" dir="ltr">', "<html>")
+          .replace(robots, ""),
         "utf8",
       );
     }),

@@ -5,6 +5,19 @@ import { getHomeMessages, getRouteMessages } from "./messages.ts";
 export const openGraphSize = { width: 1200, height: 630 } as const;
 export const openGraphContentType = "image/png" as const;
 
+export const openGraphLocales: Readonly<Record<Locale, string>> = {
+  en: "en_US",
+  es: "es_ES",
+  fr: "fr_FR",
+  "zh-CN": "zh_CN",
+  ru: "ru_RU",
+  de: "de_DE",
+  "id-ID": "id_ID",
+  "pt-BR": "pt_BR",
+  ja: "ja_JP",
+  ko: "ko_KR",
+};
+
 const MAX_HEADING_FONT_SIZE = 140;
 const MIN_HEADING_FONT_SIZE = 68;
 // Keep a small width reserve for glyph and script differences that a character

@@ -1,8 +1,11 @@
 import { createHash } from "node:crypto";
 
 import { expect, test } from "@playwright/test";
+import { load } from "cheerio";
 
+import { kaspaWallets } from "../src/data/wallets";
 import { supportedLocaleCodes } from "../src/i18n/locale-registry";
+import { standaloneBasePath, standaloneExampleNames } from "./i18n-helpers";
 import {
   localizePublicPath,
   publicRouteGolden,
@@ -23,26 +26,27 @@ const englishRouteExpectations = {
       "Kaspa is a fair-launched proof-of-work blockDAG cryptocurrency running at 10 blocks per second, built for real-time decentralization.",
   },
   lore: {
-    title: "LORE | Kaspa",
+    title: "What Is Kaspa? History, blockDAG, and Fair Launch",
     description:
       "Kaspa is a fair-launched proof-of-work blockDAG focused on real-time decentralization, with no premine, no insider allocation, and 10 BPS mainnet performance.",
   },
   build: {
-    title: "Kaspa Developer Docs, SDKs, APIs, and Node Access | Kaspa",
+    title: "Kaspa Developer Docs, SDKs, APIs, and Node Access",
     description:
       "Everything you need to start building on Kaspa. Mainnet programmability, WASM SDK, Rust libraries, live API playground, node access, and developer tooling.",
   },
   assets: {
-    title: "Kaspa Logos & Assets | Kaspa",
+    title: "Kaspa Logos and Brand Assets in SVG and PNG",
     description:
       "Download the official Kaspa logo set — horizontal and stacked lockups, the icon, and brand colors. SVG and high-resolution PNG.",
   },
   hodl: {
-    title: "Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa",
-    description: "Get a wallet, buy KAS, and transfer to self-custody.",
+    title: "Kaspa Wallets, Exchanges and Self-Custody Guide",
+    description:
+      "Compare Kaspa wallets, see which exchanges list KAS, and move your coins into self-custody one step at a time.",
   },
   next: {
-    title: "NEXT | Kaspa",
+    title: "Kaspa Roadmap: PQAI, DAGKnight, and vProgs",
     description:
       "Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).",
   },
@@ -91,6 +95,7 @@ const legacyRedirects = [
   ["/developers-resources", "/build"],
   ["/developers-resourses", "/build"],
   ["/developments", "/build#developments"],
+  ["/roadmap", "/next"],
   ["/swaps", "/hodl#buy"],
   ["/where-to-buy-kaspa-cryptocurrency-exchanges-for-trading-kas", "/hodl#buy"],
   ["/kaspa-wallets-non-custodial-wallet-options-for-kas", "/hodl#wallet"],
@@ -102,6 +107,21 @@ const legacyRedirects = [
   ["/whitepapers", "/lore"],
   ["/resources/white-papers", "/lore"],
   ["/kaspa-faq", "/lore"],
+  ["/about", "/lore"],
+  ["/kaspas-fair-launch", "/lore"],
+  ["/kaspa-on-rust", "/lore"],
+  ["/roadmaps", "/next"],
+  ["/updated-dagknight-whitepaper-released", "/next#dagknight"],
+  ["/the-dag-knight-protocol-elevating-kaspa", "/next#dagknight"],
+  ["/note-from-founder-on-dagknight", "/next#dagknight"],
+  ["/crescendo-hard-fork-roadmap-10bps", "/next#crescendo"],
+  ["/crescendo-features-benefits", "/next#crescendo"],
+  ["/kaspa-updates-to-crescendo-and-10bps", "/next#crescendo"],
+  ["/toccata-hard-fork-kaspa-covenants", "/next#toccata"],
+  ["/wallets", "/hodl#wallet"],
+  ["/all-listings", "/hodl#buy"],
+  ["/category/exchanges", "/hodl#buy"],
+  ["/media-kit", "/assets"],
 ] as const;
 
 function decodeHtml(value: string) {
@@ -169,6 +189,9 @@ test.describe("production i18n foundation contract", () => {
       expect(readMeta(html, "name", "application-name"), route.path).toBe(
         "Kaspa",
       );
+      expect(readMeta(html, "name", "robots"), route.path).toBe(
+        "max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      );
       const canonical = `https://kaspa.org${route.path === "/" ? "" : route.path}`;
       expect(readCanonical(html), route.path).toBe(canonical);
       for (const [hrefLang, href] of [
@@ -177,6 +200,8 @@ test.describe("production i18n foundation contract", () => {
           "es",
           `https://kaspa.org${route.path === "/" ? "/es" : `/es${route.path}`}`,
         ],
+        // Portuguese readers outside Brazil get the Brazilian page, not English.
+        ["pt", `https://kaspa.org${localizePublicPath("pt-BR", route.path)}`],
         ["x-default", canonical],
       ] as const) {
         expect(html, `${route.path} ${hrefLang}`).toContain(
@@ -209,6 +234,7 @@ test.describe("production i18n foundation contract", () => {
         route.path === "/" ? "image/png" : null,
       );
       expect(readMeta(html, "property", "og:type"), route.path).toBe("website");
+      expect(readMeta(html, "property", "og:locale"), route.path).toBe("en_US");
       expect(readMeta(html, "name", "twitter:card"), route.path).toBe(
         "summary_large_image",
       );
@@ -261,7 +287,7 @@ test.describe("production i18n foundation contract", () => {
     for (const route of publicRoutes) {
       const prefixed = route.path === "/" ? "/en" : `/en${route.path}`;
       const response = await request.get(prefixed, { maxRedirects: 0 });
-      expect(response.status(), prefixed).toBe(307);
+      expect(response.status(), prefixed).toBe(308);
       expect(response.headers().location, prefixed).toBe(route.path);
     }
 
@@ -295,6 +321,56 @@ test.describe("production i18n foundation contract", () => {
     await expect(logo).toBeFocused();
   });
 
+  test("serves links, headings, and wallet names without interaction", async ({
+    request,
+  }) => {
+    const readPage = async (path: string) =>
+      load(await (await request.get(path)).text());
+
+    for (const { path } of publicRouteGolden) {
+      const $ = await readPage(path);
+      const links = $("a[href]")
+        .map((_, link) => $(link).attr("href"))
+        .get();
+      expect($('footer a[href="/assets"]'), path).toHaveLength(0);
+      expect(links, path).toEqual(
+        expect.arrayContaining(
+          supportedLocaleCodes
+            .filter((locale) => locale !== "en")
+            .map((locale) => localizePublicPath(locale, path)),
+        ),
+      );
+    }
+
+    const home = await readPage("/");
+    expect(home("main h2").first().text()).toBe("don't trust, verify.");
+
+    const hodl = await readPage("/hodl");
+    expect(hodl("h1").text()).toBe("HODL Kaspa");
+    const walletNames = hodl("[data-wallet-list] h4")
+      .map((_, heading) => hodl(heading).text())
+      .get();
+    expect(walletNames.toSorted()).toEqual(
+      kaspaWallets.map(({ title }) => title).toSorted(),
+    );
+  });
+
+  test("keeps helper pages out of search results", async ({ request }) => {
+    for (const path of [
+      "/kaspa-worker.html",
+      ...standaloneExampleNames.map(
+        (name) => `${standaloneBasePath}/${name}.html`,
+      ),
+    ]) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      const $ = load(await response.text());
+      expect($('meta[name="robots"]').attr("content"), path).toBe(
+        "noindex, nofollow",
+      );
+    }
+  });
+
   test("preserves every legacy redirect", async ({ request }) => {
     for (const [source, destination] of legacyRedirects) {
       const response = await request.get(source, { maxRedirects: 0 });
@@ -307,6 +383,12 @@ test.describe("production i18n foundation contract", () => {
     request,
   }) => {
     const unknownPaths = [
+      "/contributors",
+      "/contributors/page/3",
+      "/the-kaspa-founding-contributors",
+      "/what-is-ghostdag-and-dagknight",
+      "/kaspa-and-bitcoin-whats-the-difference",
+      "/kaspa-development-milestones-revealed-2025",
       "/missing",
       "/zz/missing",
       "/missing.txt",
@@ -380,6 +462,15 @@ test.describe("production i18n foundation contract", () => {
         ),
       ),
     );
+    // Builds without git history publish no dates rather than wrong ones.
+    const dates = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/gu)];
+    expect([
+      0,
+      publicRouteGolden.length * supportedLocaleCodes.length,
+    ]).toContain(dates.length);
+    for (const [, date] of dates) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    }
     expect(sitemap).not.toContain("hreflang");
     expect(sitemap).not.toContain("/en");
 

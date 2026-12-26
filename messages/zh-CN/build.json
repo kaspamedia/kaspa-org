@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Kaspa 开发者文档、SDK、API 与节点访问 | Kaspa",
+    "title": "Kaspa 开发者文档、SDK、API 与节点访问",
     "description": "在 Kaspa 上开始构建所需的一切：主网可编程能力、WASM SDK、Rust 库、在线 API 体验区、节点访问及开发者工具。"
   },
   "openGraph": {

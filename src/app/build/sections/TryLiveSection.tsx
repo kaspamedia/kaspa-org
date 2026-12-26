@@ -90,9 +90,9 @@ export default function TryLiveSection({
                       {t("upstream")}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-[22px] leading-[1.04] font-medium tracking-[-0.03em]">
+                  <span className="mt-4 block text-[22px] leading-[1.04] font-medium tracking-[-0.03em]">
                     {example.title}
-                  </h3>
+                  </span>
                   <p className="text-tertiary mt-3 text-[15px] leading-[1.68]">
                     {example.desc}
                   </p>

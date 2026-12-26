@@ -7,11 +7,11 @@ English content generated from the website during the build. External resources 
 ## Pages
 
 - [Kaspa | Proof-of-Work blockDAG for Real-Time Decentralization](https://kaspa.org/): Kaspa is a fair-launched proof-of-work blockDAG cryptocurrency running at 10 blocks per second, built for real-time decentralization.
-- [LORE | Kaspa](https://kaspa.org/lore): Kaspa is a fair-launched proof-of-work blockDAG focused on real-time decentralization, with no premine, no insider allocation, and 10 BPS mainnet performance.
-- [Kaspa Developer Docs, SDKs, APIs, and Node Access | Kaspa](https://kaspa.org/build): Everything you need to start building on Kaspa. Mainnet programmability, WASM SDK, Rust libraries, live API playground, node access, and developer tooling.
-- [Kaspa Logos & Assets | Kaspa](https://kaspa.org/assets): Download the official Kaspa logo set — horizontal and stacked lockups, the icon, and brand colors. SVG and high-resolution PNG.
-- [Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa](https://kaspa.org/hodl): Get a wallet, buy KAS, and transfer to self-custody.
-- [NEXT | Kaspa](https://kaspa.org/next): Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).
+- [What Is Kaspa? History, blockDAG, and Fair Launch](https://kaspa.org/lore): Kaspa is a fair-launched proof-of-work blockDAG focused on real-time decentralization, with no premine, no insider allocation, and 10 BPS mainnet performance.
+- [Kaspa Developer Docs, SDKs, APIs, and Node Access](https://kaspa.org/build): Everything you need to start building on Kaspa. Mainnet programmability, WASM SDK, Rust libraries, live API playground, node access, and developer tooling.
+- [Kaspa Logos and Brand Assets in SVG and PNG](https://kaspa.org/assets): Download the official Kaspa logo set — horizontal and stacked lockups, the icon, and brand colors. SVG and high-resolution PNG.
+- [Kaspa Wallets, Exchanges and Self-Custody Guide](https://kaspa.org/hodl): Compare Kaspa wallets, see which exchanges list KAS, and move your coins into self-custody one step at a time.
+- [Kaspa Roadmap: PQAI, DAGKnight, and vProgs](https://kaspa.org/next): Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).
 
 ## Developer resources
 

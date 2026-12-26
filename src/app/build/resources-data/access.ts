@@ -86,7 +86,7 @@ export function useNetworkAccessGroups(): LinkGroup[] {
         links: [
           {
             label: t("testnet.faucet"),
-            href: "https://faucet-testnet.kaspanet.io",
+            href: "https://faucet-tn10.kaspanet.io",
           },
         ],
       },

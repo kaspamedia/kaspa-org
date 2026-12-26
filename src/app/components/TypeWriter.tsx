@@ -44,10 +44,16 @@ export default function TypeWriter({
 
   return (
     <span ref={ref} className={className}>
-      {started ? text.slice(0, count) : "\u00A0"}
+      {text.slice(0, count)}
       {started && count < text.length && (
-        <span className="typewriter-cursor">|</span>
+        <span aria-hidden="true" className="typewriter-cursor absolute">
+          |
+        </span>
       )}
+      {/* Untyped text stays in the document for search engines and screen
+          readers. It holds its space, and the cursor takes none, so nothing
+          moves while typing. */}
+      <span className="opacity-0">{text.slice(count)}</span>
     </span>
   );
 }

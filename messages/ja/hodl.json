@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "KAS の購入、ウォレット設定、セルフカストディ | Kaspa",
-    "description": "ウォレットを用意し、KAS を購入して、自己管理のウォレットへ移す方法。"
+    "title": "Kaspa のウォレット・取引所・セルフカストディガイド",
+    "description": "Kaspa のウォレットを比較し、KAS を扱う取引所を確認して、コインを自己管理のウォレットへ移す手順を紹介します。"
   },
   "openGraph": {
     "imageAlt": "Kaspa — リアルタイムの分散化"
@@ -46,7 +46,7 @@
   "buy": {
     "heading": "KAS を購入",
     "description": "KAS は多くの取引所に上場しています。お住まいの地域で利用できるプラットフォームで入手し、その後、自分で管理するウォレットへ移してください。",
-    "moreExchanges": "ほか {count, number}件以上"
+    "moreExchanges": "その他の取引所"
   },
   "transfer": {
     "heading": "KAS を自分で管理する",

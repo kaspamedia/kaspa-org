@@ -40,16 +40,14 @@
       ]
     },
     {
-      "name": "coinex",
-      "displayName": "CoinEx",
-      "href": "https://www.coinex.com/s/buy-kaspa",
-      "file": "/exchanges/coinex.svg",
-      "background": "linear-gradient(to right, #22E6B8, #11D4C3, #00C1CE)",
-      "width": 286.688,
-      "height": 72.094,
-      "sourceAssets": [
-        "https://kaspa.figma.site/_assets/v11/a5b533026dc781874aa8ff1c0a534fd354e1952f.svg"
-      ]
+      "name": "bitvavo",
+      "displayName": "Bitvavo",
+      "href": "https://bitvavo.com/en/kaspa",
+      "file": "/exchanges/bitvavo.svg",
+      "background": "#fff",
+      "width": 373.116,
+      "height": 59.243,
+      "sourceAssets": ["https://networks.bitvavo.com/en"]
     },
     {
       "name": "bybit",
@@ -118,16 +116,14 @@
       ]
     },
     {
-      "name": "bitmart",
-      "displayName": "BitMart",
-      "href": "https://www.bitmart.com/trade/KAS_USDT",
-      "file": "/exchanges/bitmart.svg",
+      "name": "xt",
+      "displayName": "XT.com",
+      "href": "https://www.xt.com/en/trade/kas_usdt",
+      "file": "/exchanges/xt.svg",
       "background": "#000",
-      "width": 100.391,
-      "height": 24.797,
-      "sourceAssets": [
-        "https://kaspa.figma.site/_assets/v11/d8964775a4cad2c5c6f7f33965fa20fdbbc2e32e.svg"
-      ]
+      "width": 351,
+      "height": 74,
+      "sourceAssets": ["https://www.xt.com/en/trade/kas_usdt"]
     },
     {
       "name": "ourbit",
@@ -168,7 +164,7 @@
       "displayName": "LBank",
       "href": "https://www.lbank.info/trade/kas_usdt",
       "file": "/exchanges/lbank.svg",
-      "background": "#000",
+      "background": "#F2E045",
       "width": 203.938,
       "height": 40.781,
       "sourceAssets": [
@@ -176,15 +172,15 @@
       ]
     },
     {
-      "name": "coinw",
-      "displayName": "CoinW",
-      "href": "https://www.coinw.com/spot/kasusdt",
-      "file": "/exchanges/coinw.svg",
-      "background": "#5227FF",
-      "width": 253.797,
-      "height": 63.438,
+      "name": "coinone",
+      "displayName": "Coinone",
+      "href": "https://coinone.co.kr/exchange/trade/kas/",
+      "file": "/exchanges/coinone.svg",
+      "background": "#0059F3",
+      "width": 157,
+      "height": 28,
       "sourceAssets": [
-        "https://kaspa.figma.site/_assets/v11/401f4a16d85c0a1aee121e89437f65c0838bb6c2.svg"
+        "https://image-public.coinone.co.kr/_data/coinone-logo-blue.svg"
       ]
     }
   ]

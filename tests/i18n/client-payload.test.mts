@@ -488,13 +488,13 @@ test("prerender validation requires the exact localized page set", () => {
 test("server-only fingerprints cover metadata and Open Graph catalogs", async () => {
   const fingerprints = await readServerOnlyCatalogFingerprints();
   for (const expected of [
-    "LORE | Kaspa",
-    "Kaspa Logos & Assets | Kaspa",
-    "Kaspa Developer Docs, SDKs, APIs, and Node Access | Kaspa",
-    "Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa",
+    "What Is Kaspa? History, blockDAG, and Fair Launch",
+    "Kaspa Logos and Brand Assets in SVG and PNG",
+    "Kaspa Developer Docs, SDKs, APIs, and Node Access",
+    "Kaspa Wallets, Exchanges and Self-Custody Guide",
     "Kaspa — Real-time Decentralization",
-    "Documentación, SDKs, APIs y acceso a nodos para desarrolladores | Kaspa",
-    "Comprar KAS, configurar una billetera y usar la autocustodia | Kaspa",
+    "Documentación de Kaspa para desarrolladores: SDKs, APIs y nodos",
+    "Guía de Kaspa: billeteras, plataformas de intercambio y autocustodia",
     "Kaspa — Descentralización en tiempo real",
   ]) {
     assert.ok(fingerprints.includes(expected), expected);

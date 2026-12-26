@@ -23,6 +23,7 @@ function LogoTile({
   previewClassName,
   width,
   height,
+  loading,
 }: {
   asset: LogoAsset;
   name: string;
@@ -32,6 +33,7 @@ function LogoTile({
   previewClassName: string;
   width: number;
   height: number;
+  loading: "eager" | "lazy";
 }) {
   return (
     <div className="border-subtle overflow-hidden rounded-2xl border bg-[var(--surface)]">
@@ -45,6 +47,7 @@ function LogoTile({
           alt={imageAlt}
           width={width}
           height={height}
+          loading={loading}
           className={`${previewClassName} h-auto`}
         />
       </div>
@@ -89,7 +92,7 @@ export default async function LogoLibrary({
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 pt-28 pb-24 md:gap-20 md:px-12 lg:px-20 lg:pt-36">
       <h1 className="sr-only">{t("page.heading")}</h1>
-      {logoGroups.map((group) => {
+      {logoGroups.map((group, groupIndex) => {
         const dims = previewDims[group.id] ?? { width: 200, height: 120 };
         return (
           <section key={group.id}>
@@ -97,7 +100,7 @@ export default async function LogoLibrary({
               {t(`groups.${group.id}`)}
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {group.assets.map((asset) => (
+              {group.assets.map((asset, assetIndex) => (
                 <LogoTile
                   key={asset.id}
                   asset={asset}
@@ -115,6 +118,10 @@ export default async function LogoLibrary({
                   previewClassName={group.previewClassName}
                   width={dims.width}
                   height={dims.height}
+                  // The first row is on screen at load.
+                  loading={
+                    groupIndex === 0 && assetIndex < 3 ? "eager" : "lazy"
+                  }
                 />
               ))}
             </div>

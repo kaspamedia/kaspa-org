@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Beli KAS, Siapkan Dompet, dan Lakukan Kustodi Mandiri | Kaspa",
-    "description": "Dapatkan dompet, beli KAS, dan pindahkan ke kustodi mandiri."
+    "title": "Panduan Kaspa: Dompet, Bursa, dan Kustodi Mandiri",
+    "description": "Bandingkan dompet Kaspa, lihat di bursa mana saja KAS terdaftar, lalu pindahkan koin Anda ke kustodi mandiri langkah demi langkah."
   },
   "openGraph": {
     "imageAlt": "Kaspa — Desentralisasi Real-time"
@@ -46,7 +46,7 @@
   "buy": {
     "heading": "Beli KAS",
     "description": "KAS terdaftar di banyak bursa. Dapatkan KAS melalui platform yang didukung di wilayah Anda, lalu pindahkan ke dompet pribadi.",
-    "moreExchanges": "Dan {count, number}+ lainnya"
+    "moreExchanges": "Bursa lainnya"
   },
   "transfer": {
     "heading": "Pegang sendiri KAS Anda",

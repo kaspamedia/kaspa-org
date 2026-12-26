@@ -331,11 +331,21 @@ export default function WalletFinder({ wallets }: { wallets: KaspaWallet[] }) {
                 />
               </div>
             )}
+          </>
+        )}
 
-            <div className="md:hidden">
-              <MobileResults matches={model.matches} />
-            </div>
+        {/* Rendered before the reader opens it: otherwise the page's HTML
+            names no wallets, and search engines can't press the buttons. */}
+        <div
+          data-wallet-list=""
+          hidden={mode !== "table"}
+          className="md:hidden"
+        >
+          <MobileResults matches={model.matches} />
+        </div>
 
+        {mode === "table" && (
+          <>
             <div className="hidden md:block lg:hidden">
               <DesktopResults
                 matches={model.matches}

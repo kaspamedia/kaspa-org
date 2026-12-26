@@ -19,6 +19,9 @@ import { stackPageIds, type StackPageId } from "./stack";
  * opens at that page. Reloads and back/forward return to the reader's offset
  * within the page (saved in history.state by the controller); the browser's
  * own restoration can't, because the other pages aren't in the HTML yet.
+ *
+ * Expand linked roadmap entries before restoring an offset, since the saved
+ * position assumes the release history is open.
  */
 function openAtPageScript(initialPage: StackPageId): string {
   const pageId = JSON.stringify(`page-${initialPage}`);
@@ -31,8 +34,10 @@ var p=document.getElementById(${pageId});
 var nav=performance.getEntriesByType("navigation")[0];
 var restoring=nav&&(nav.type==="reload"||nav.type==="back_forward");
 var off=restoring&&history.state&&typeof history.state.stackOffset==="number"?history.state.stackOffset:null;
+var h=null;
+if(location.hash)try{h=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+for(var d=h&&h.parentElement;d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;
 if(off!==null){window.scrollTo({top:p.getBoundingClientRect().top+window.scrollY+off,behavior:"instant"});return;}
-var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
 if(!h&&${page}==="home")return;
 (h||p).scrollIntoView({block:"start",behavior:"instant"});
 }catch(e){}})();`;

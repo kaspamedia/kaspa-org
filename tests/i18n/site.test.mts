@@ -54,13 +54,18 @@ function expectedCanonicalPathname(routeId: RouteId, locale: Locale): string {
 
 function expectedLanguageAlternatives(routeId: RouteId) {
   const defaultPathname = expectedCanonicalPathname(routeId, defaultLocale);
+  const urlFor = (locale: Locale) =>
+    `${siteUrl}${expectedCanonicalPathname(routeId, locale)}`;
   return {
     ...Object.fromEntries(
       supportedLocaleCodes.map((locale) => [
         localeRegistry[locale].hrefLang,
-        `${siteUrl}${expectedCanonicalPathname(routeId, locale)}`,
+        urlFor(locale),
       ]),
     ),
+    "zh-Hans": urlFor("zh-CN"),
+    id: urlFor("id-ID"),
+    pt: urlFor("pt-BR"),
     "x-default":
       defaultPathname === "/" ? siteUrl : `${siteUrl}${defaultPathname}`,
   };
@@ -223,30 +228,31 @@ test("published route contexts and English metadata share one authority", () => 
     },
     lore: {
       pathname: "/lore",
-      title: "LORE | Kaspa",
+      title: "What Is Kaspa? History, blockDAG, and Fair Launch",
       description:
         "Kaspa is a fair-launched proof-of-work blockDAG focused on real-time decentralization, with no premine, no insider allocation, and 10 BPS mainnet performance.",
     },
     build: {
       pathname: "/build",
-      title: "Kaspa Developer Docs, SDKs, APIs, and Node Access | Kaspa",
+      title: "Kaspa Developer Docs, SDKs, APIs, and Node Access",
       description:
         "Everything you need to start building on Kaspa. Mainnet programmability, WASM SDK, Rust libraries, live API playground, node access, and developer tooling.",
     },
     assets: {
       pathname: "/assets",
-      title: "Kaspa Logos & Assets | Kaspa",
+      title: "Kaspa Logos and Brand Assets in SVG and PNG",
       description:
         "Download the official Kaspa logo set — horizontal and stacked lockups, the icon, and brand colors. SVG and high-resolution PNG.",
     },
     hodl: {
       pathname: "/hodl",
-      title: "Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa",
-      description: "Get a wallet, buy KAS, and transfer to self-custody.",
+      title: "Kaspa Wallets, Exchanges and Self-Custody Guide",
+      description:
+        "Compare Kaspa wallets, see which exchanges list KAS, and move your coins into self-custody one step at a time.",
     },
     next: {
       pathname: "/next",
-      title: "NEXT | Kaspa",
+      title: "Kaspa Roadmap: PQAI, DAGKnight, and vProgs",
       description:
         "Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).",
     },
@@ -264,6 +270,11 @@ test("published route contexts and English metadata share one authority", () => 
     assert.equal(metadata.title, expected[routeId].title);
     assert.equal(metadata.description, expected[routeId].description);
     assert.equal(metadata.applicationName, "Kaspa");
+    assert.deepEqual(metadata.robots, {
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    });
     assert.deepEqual(metadata.alternates, {
       canonical: expected[routeId].pathname,
       languages: expectedLanguageAlternatives(routeId),

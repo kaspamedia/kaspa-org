@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import hodl from "../messages/en/hodl.json" with { type: "json" };
+import { initialFilters } from "../src/app/hodl/wallet-finder/constants.ts";
+import { WALLET_CRITERIA_IDS } from "../src/app/hodl/wallet-finder/taxonomy.ts";
+import { createWalletFinderModel } from "../src/app/hodl/wallet-finder/walletModel.ts";
 import { startProductionServer } from "./i18n/production-server.mts";
+import { kaspaWallets } from "../src/data/wallets.ts";
 import { routeIds, routeManifest } from "../src/i18n/manifest.ts";
 import { DOCKER_RUN_COMMAND } from "../src/app/build/constants.ts";
 
@@ -56,6 +61,24 @@ try {
     full.includes(DOCKER_RUN_COMMAND),
     "Docker quickstart command is exported",
   );
+  const { matches } = createWalletFinderModel(kaspaWallets, initialFilters);
+  const { criteria, ratings } = hodl.walletFinder;
+  for (const { wallet, presentation } of matches) {
+    const { title, securityAdvisory, compatibility } = wallet;
+    const section = full.split(`#### ${title}\n`)[1]?.split("\n#### ")[0];
+    assert.ok(section, `${title} is exported`);
+    for (const id of WALLET_CRITERIA_IDS) {
+      const line = `${criteria[id].label} — ${ratings[presentation.ratings[id]]}`;
+      assert.ok(section.includes(line), `${title} is missing ${line}`);
+    }
+    for (const notice of [compatibility, securityAdvisory]) {
+      if (!notice) continue;
+      assert.ok(
+        section.includes(notice.note) && section.includes(notice.link),
+        `${title} is missing the notice for ${notice.link}`,
+      );
+    }
+  }
   for (const id of routeIds)
     assert.ok(
       full.includes(`Source: https://kaspa.org${routeManifest[id].pathname}`),

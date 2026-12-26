@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Documentação para desenvolvedores, SDKs, APIs e acesso a nós | Kaspa",
+    "title": "Documentação da Kaspa para desenvolvedores: SDKs, nós e APIs",
     "description": "Tudo o que você precisa para começar a desenvolver na Kaspa. Programabilidade na mainnet, WASM SDK, bibliotecas Rust, playground de API ao vivo, acesso a nós e ferramentas para desenvolvedores."
   },
   "openGraph": {

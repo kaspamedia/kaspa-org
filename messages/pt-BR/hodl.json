@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Compre KAS, configure uma carteira e use a autocustódia | Kaspa",
-    "description": "Obtenha uma carteira, compre KAS e mantenha seus fundos em autocustódia."
+    "title": "Guia da Kaspa: carteiras, corretoras e autocustódia",
+    "description": "Compare carteiras de Kaspa, veja quais corretoras oferecem KAS e transfira suas moedas para a autocustódia passo a passo."
   },
   "openGraph": {
     "imageAlt": "Kaspa — Descentralização em tempo real"
@@ -46,7 +46,7 @@
   "buy": {
     "heading": "Compre KAS",
     "description": "KAS está disponível em muitas corretoras. Adquira em uma plataforma que opere na sua região e depois transfira para sua carteira privada.",
-    "moreExchanges": "E mais de {count, number}"
+    "moreExchanges": "Mais corretoras"
   },
   "transfer": {
     "heading": "Assuma a custódia dos seus KAS",

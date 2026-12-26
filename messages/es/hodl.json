@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Comprar KAS, configurar una billetera y usar la autocustodia | Kaspa",
-    "description": "Obtén una billetera, compra KAS y transfiérelos a una billetera de autocustodia."
+    "title": "Guía de Kaspa: billeteras, plataformas de intercambio y autocustodia",
+    "description": "Compara billeteras de Kaspa, consulta qué plataformas de intercambio ofrecen KAS y transfiere tus monedas a una billetera de autocustodia paso a paso."
   },
   "openGraph": {
     "imageAlt": "Kaspa — Descentralización en tiempo real"
@@ -46,7 +46,7 @@
   "buy": {
     "heading": "Compra KAS",
     "description": "KAS cotiza en muchas plataformas de intercambio. Adquiérelo en una plataforma disponible en tu región y luego transfiérelo a tu billetera privada.",
-    "moreExchanges": "Y más de {count, number}"
+    "moreExchanges": "Más plataformas"
   },
   "transfer": {
     "heading": "Asume la custodia de tus KAS",
