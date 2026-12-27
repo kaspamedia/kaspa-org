@@ -255,7 +255,7 @@ test("NEXT separates the three roadmap topics from earlier releases", async ({
   await expect(roadmap.locator("#pqai article")).toHaveCount(6);
   await expect(roadmap.locator("#pqai [data-stage]")).toHaveText([
     "Development",
-    "Planning",
+    "Development",
     "Development",
     "Development",
     "Planning",

@@ -74,7 +74,7 @@
     },
     "security": {
       "label": "Sicherheitsprüfung:",
-      "body": "Prüfe vor dem Bestätigen immer die ersten und letzten Zeichen deiner Adresse."
+      "body": "Vergleiche vor dem Bestätigen die vollständige Auszahlungsadresse mit der Empfangsadresse in deiner Wallet."
     }
   },
   "help": {

@@ -36,11 +36,11 @@
         "overview": "Toccata 于 2026 年 6 月 30 日在主网激活，当时 DAA 分数为 474,165,565。L1 由此具备可编程性。契约——Gregory Maxwell 在 2013 年一篇 BitcoinTalk 帖子中提出的概念——是在交易之间延续状态的花费规则。它限制谁可以花费，以及如何花费。在 Bitcoin 或 Kaspa 这样遵循 UTXO 原则、重视验证的环境中，这就是可编程性的含义。契约为保险库、智能钱包和原生资产开辟了道路。<bitcoinTalk>BitcoinTalk，2013 年</bitcoinTalk>",
         "implementation": "Toccata 为 Kaspa Script 新增了原生契约和新的操作码，并启用了在 Bitcoin 社区引发激烈讨论的 OP_CAT。区块头包含对应用交易顺序的密码学承诺，为 Based Apps 提供了基础设施。",
         "verification": "Toccata 还引入了在 L1 原生验证 Groth16 和 RISC Zero STARK 证明的功能。两种验证方式在主网上仍然有效。Rusty Kaspa 已将两者共用的操作码标记为弃用。开发者建议在生产环境中新部署应用时<advisory>避免使用这两种方式</advisory>。KAS 转账和不使用 ZK 的契约不受影响。",
-        "silverscript": "Silverscript 是用于在 Kaspa 上编写契约逻辑的编译器。它将高级语言编写的契约逻辑编译为 Kaspa Script。v1.0.0 已打上版本标签，现已可用。<github>Silverscript GitHub</github>"
+        "silverscript": "Silverscript 是用于在 Kaspa 上编写契约逻辑的编译器。它将高级语言编写的契约逻辑编译为 Kaspa Script。v1.0.3 已打上版本标签，现已可用。<github>Silverscript GitHub</github>"
       },
       "dagKnight": {
         "heading": "DAGKnight 硬分叉",
-        "overview": "DAGKnight 是继 Toccata 之后的共识协议升级。它是工作量证明和无需许可共识的一次重大飞跃：在无需预知网络延迟上限的设定下，它是唯一能容忍 49% 拜占庭故障的部分同步 BFT 协议。它让工作量证明向抵御网络分裂更进一步。目标区块时间为 25 至 40 毫秒。<paper>DAGKnight 论文</paper>"
+        "overview": "DAGKnight 是一项正在开发的共识协议升级。它是工作量证明和无需许可共识的一次重大飞跃：在无需预知网络延迟上限的设定下，它是唯一能容忍 49% 拜占庭故障的部分同步 BFT 协议。它让工作量证明向抵御网络分裂更进一步。目标区块时间为 25 至 40 毫秒。<paper>DAGKnight 论文</paper>"
       },
       "hardfork2027": {
         "heading": "2027 年硬分叉",
@@ -50,7 +50,7 @@
     },
     "closing": {
       "origin": "Kaspa 并非诞生于寻常的炒作周期。它源自深厚的研究积累、公平启动、开源实践，以及在大多数加密项目止步之处仍坚持推进的岁月。",
-      "summary": "运行中的 blockDAG。主网 10 BPS。以实时去中心化为目标。Toccata 已上线。DAGKnight 将随后到来。",
+      "summary": "运行中的 blockDAG。主网 10 BPS。以实时去中心化为目标。Toccata 已上线。DAGKnight 正在开发中。",
       "early": "如果读到这里觉得一切仍处于早期，那正是因为确实还早。"
     }
   },

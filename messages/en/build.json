@@ -259,7 +259,7 @@
       "python": {
         "status": "Stable",
         "title": "{pythonSdk}",
-        "description": "Released as Production/Stable in v2.1.0. Native {python} bindings.",
+        "description": "With the native {python} bindings in v2.3.0, you can page through unspent outputs by address. Enable the node’s UTXO index first.",
         "action": "Open repo"
       }
     },
@@ -332,7 +332,8 @@
       "testnet": {
         "title": "Testnet",
         "description": "Use public testing resources before shipping to mainnet.",
-        "faucet": "Testnet faucet"
+        "faucet": "Testnet 10 faucet",
+        "guide": "Testnet 14 developer guide"
       }
     }
   },
@@ -377,7 +378,7 @@
       "python": {
         "label": "{sdk}",
         "title": "{pythonSdk}",
-        "description": "Released as Production/Stable in v2.1.0. Native {python} bindings."
+        "description": "Stable {python} bindings v2.3.0 can page through unspent outputs by covenant ID with both the UTXO and covenant indexes enabled. The separate v2.3.0.dev1401 prerelease targets Testnet 14."
       },
       "kips": {
         "label": "Protocol",

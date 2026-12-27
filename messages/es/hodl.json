@@ -74,7 +74,7 @@
     },
     "security": {
       "label": "Comprobación de seguridad:",
-      "body": "Comprueba siempre los primeros y los últimos caracteres de tu dirección antes de confirmar."
+      "body": "Antes de confirmar, compara la dirección de retiro completa con la dirección de recepción de tu monedero."
     }
   },
   "help": {

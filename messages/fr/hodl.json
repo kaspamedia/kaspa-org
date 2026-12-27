@@ -74,7 +74,7 @@
     },
     "security": {
       "label": "Contrôle de sécurité :",
-      "body": "Vérifiez toujours les premiers et les derniers caractères de votre adresse avant de confirmer."
+      "body": "Avant de confirmer, comparez l’adresse de retrait dans son intégralité avec l’adresse de réception de votre portefeuille."
     }
   },
   "help": {

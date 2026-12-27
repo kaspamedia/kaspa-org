@@ -93,13 +93,13 @@ Toccata also introduced native verification of Groth16 and RISC Zero STARK proof
 
 #### Silverscript
 
-Silverscript is a compiler for writing covenant logic on Kaspa. It takes covenant logic written in high-level language and compiles it down to Kaspa Script. v1.0.0 is tagged and live. [Silverscript GitHub](https://github.com/kaspanet/silverscript/)
+Silverscript is a compiler for writing covenant logic on Kaspa. It takes covenant logic written in high-level language and compiles it down to Kaspa Script. v1.0.3 is tagged and live. [Silverscript GitHub](https://github.com/kaspanet/silverscript/)
 
 * * *
 
 ### DAGKnight hardfork
 
-DAGKnight is the consensus protocol upgrade that follows Toccata. It is a major leap for proof of work and for permissionless consensus: the only 49% BFT partially synchronous protocol (in the oblivious setup). It is a step toward netsplit-resilient proof of work. Block times are targeted for the 40-25 millisecond range. [DAGKnight paper](https://eprint.iacr.org/2022/1494.pdf)
+DAGKnight is a consensus protocol upgrade currently in development. It is a major leap for proof of work and for permissionless consensus: the only 49% BFT partially synchronous protocol (in the oblivious setup). It is a step toward netsplit-resilient proof of work. Block times are targeted for the 40-25 millisecond range. [DAGKnight paper](https://eprint.iacr.org/2022/1494.pdf)
 
 * * *
 
@@ -113,7 +113,7 @@ On the consensus side, DAGKnight already provides safety under netsplits: transa
 
 Kaspa did not come out of the usual hype cycle. It came out of veteran research, fair launch, open-source execution, and years of pushing where most of crypto stopped pushing.
 
-A live blockDAG. 10 BPS on mainnet. Real-time decentralization as the north star. Toccata live. DAGKnight next.
+A live blockDAG. 10 BPS on mainnet. Real-time decentralization as the north star. Toccata live. DAGKnight in development.
 
 If this reads like it's early, that's because it is.
 
@@ -331,7 +331,7 @@ Open docs
 
 StablePython SDK
 
-Released as Production/Stable in v2.1.0. Native Python bindings.
+With the native Python bindings in v2.3.0, you can page through unspent outputs by address. Enable the node’s UTXO index first.
 
 Open repo
 
@@ -407,7 +407,7 @@ Page through UTXOs by address, look them up by covenant ID, or fetch transaction
 
 Use public testing resources before shipping to mainnet.
 
-[Testnet faucet](https://faucet-tn10.kaspanet.io/)
+[Testnet 10 faucet](https://faucet-tn10.kaspanet.io/)[Testnet 14 developer guide](https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md)
 
 Developments
 
@@ -481,9 +481,9 @@ SDK
 
 ### Python SDK
 
-Released as Production/Stable in v2.1.0. Native Python bindings.
+Stable Python bindings v2.3.0 can page through unspent outputs by covenant ID with both the UTXO and covenant indexes enabled. The separate v2.3.0.dev1401 prerelease targets Testnet 14.
 
-](https://github.com/kaspanet/kaspa-python-sdk)
+](https://github.com/kaspanet/kaspa-python-sdk/releases)
 
 [
 
@@ -958,7 +958,7 @@ Once the test transaction arrives safely in your wallet, withdraw the remaining 
 
 **Exchange wait times:** Kaspa transfers are fast, but exchanges may apply delays or withdrawal holds. Check your withdrawal status and the exchange’s guidance.
 
-**Security Check:** Always verify the first and last few characters of your address before confirming.
+**Security Check:** Before you confirm, compare the entire withdrawal address with the receive address in your wallet.
 
 Help
 
@@ -1010,11 +1010,15 @@ The core developers working on PQAI are targeting the end of January 2027. Activ
 
 [Read the PQAI roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)
 
-Latest update Dec 18, 2026
+Latest update Dec 25, 2026
 
-A proposal would set the script cost for each SLH-DSA variant based on its verification time. [PR #1202](https://github.com/kaspanet/rusty-kaspa/pull/1202)
+With this Rusty Kaspa prerelease, developers can try hash-based signatures, QuHash and proof verification opcodes on Testnet 14. Mainnet rules are unchanged. [Rusty Kaspa v2.3.0-tn14.1](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1)
 
 Earlier updates
+
+Dec 18, 2026
+
+A proposal would set the script cost for each SLH-DSA variant based on its verification time. [PR #1202](https://github.com/kaspanet/rusty-kaspa/pull/1202)
 
 Dec 17, 2026
 
@@ -1034,27 +1038,27 @@ The PQAI roadmap outlined the proposed fork and how existing wallets could migra
 
 Development
 
-A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. The Testnet 14 code supports SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.
+A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. Developers merged WOTS+C verification into Rusty Kaspa’s pq branch on December 24, 2026. On December 25, they added a distinct script cost for each of the 12 SLH-DSA variants.
 
 A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second.
 
-Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [PR #1199](https://github.com/kaspanet/rusty-kaspa/pull/1199) · [PR #1201](https://github.com/kaspanet/rusty-kaspa/pull/1201)
+Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [PR #1199](https://github.com/kaspanet/rusty-kaspa/pull/1199) · [PR #1201](https://github.com/kaspanet/rusty-kaspa/pull/1201) · [PR #1214](https://github.com/kaspanet/rusty-kaspa/pull/1214)
 
 #### QuHash UTXO commitment
 
-Planning
+Development
 
-When a node syncs, it checks the unspent transaction outputs (UTXOs) it receives against a commitment in the block header. QuHash would replace MuHash. It uses a queue to limit how many hashes each update needs, no matter how large the set grows.
+When a node syncs, it checks the unspent transaction outputs (UTXOs) it receives against a commitment in the block header. Testnet 14 uses QuHash for this check. Replacing MuHash on mainnet is still a proposal. QuHash uses a queue to limit how many hashes each update needs, no matter how large the set grows.
 
-Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [QuHash paper](https://arxiv.org/abs/2612.16808)
+Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [QuHash paper](https://arxiv.org/abs/2612.16808) · [PR #1208](https://github.com/kaspanet/rusty-kaspa/pull/1208)
 
 #### Stwo proofs in Kaspa Script
 
 Development
 
-A covenant could use Kaspa Script to verify a STARK proof generated by Stwo. The proposed opcodes would add BLAKE2s hashing, arithmetic over finite fields such as M31, and OpHashChain to speed up Merkle proof checks.
+On Testnet 14, developers can test Stwo proof verification in Kaspa Script using BLAKE2s hashing, finite-field arithmetic and OpMerkleFold for Merkle proofs.
 
-Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [PR #1195](https://github.com/kaspanet/rusty-kaspa/pull/1195)
+Sources: [PQAI roadmap by Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [PR #1195](https://github.com/kaspanet/rusty-kaspa/pull/1195) · [PR #1207](https://github.com/kaspanet/rusty-kaspa/pull/1207)
 
 ### Wallets and migration
 
@@ -1098,11 +1102,15 @@ Developers are implementing DAGKnight on a separate branch of Rusty Kaspa. In Fe
 
 Sources: [KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md) · [DAGKnight branch](https://github.com/kaspanet/rusty-kaspa/tree/dagknight) · [DAGKnight paper](https://eprint.iacr.org/2022/1494) · [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
 
-Latest update Dec 13, 2026
+Latest update Dec 21, 2026
 
-A proposed change would let DAGKnight reconsider which path to follow as it evaluates a wider set of blocks. [PR #1200](https://github.com/kaspanet/rusty-kaspa/pull/1200)
+Diamond coloring merged into the dagknight branch. It compares possible ancestors and favors the one that gives the block the most accumulated blue work. [PR #1190](https://github.com/kaspanet/rusty-kaspa/pull/1190)
 
 Earlier updates
+
+Dec 13, 2026
+
+A proposed change would let DAGKnight reconsider which path to follow as it evaluates a wider set of blocks. [PR #1200](https://github.com/kaspanet/rusty-kaspa/pull/1200)
 
 Dec 2, 2026
 

@@ -29,12 +29,16 @@ export const sources = {
   signatures: pull(1199),
   wots: pull(1201),
   pricing: pull(1202),
+  variantPricing: pull(1214),
+  tn14: release("2.3.0-tn14.1"),
+  quhashImplementation: pull(1208),
   quhash: {
     label: "quhash",
     kind: "paper",
     href: "https://arxiv.org/abs/2612.16808",
   },
   stwo: pull(1195),
+  proofOpcodes: pull(1207),
   kaa: {
     kind: "repository",
     ref: "KAA · GitHub",
@@ -69,6 +73,7 @@ export const sources = {
     href: "https://eprint.iacr.org/2022/1494",
   },
   reroute: pull(1200),
+  diamond: pull(1190),
   tiebreak: pull(1172),
   depth: pull(1127),
   design: {
@@ -145,6 +150,7 @@ export const topics = [
     target: { source: "pqai" },
     sources: [],
     updates: [
+      { id: "tn14", date: "2026-12-25", source: "tn14" },
       { id: "signatureCost", date: "2026-12-18", source: "pricing" },
       { id: "wotsOpcode", date: "2026-12-17", source: "wots" },
       { id: "signaturesMerged", date: "2026-12-17", source: "signatures" },
@@ -158,13 +164,17 @@ export const topics = [
             id: "pqSignatures",
             stage: "development",
             note: true,
-            sources: ["pqai", "signatures", "wots"],
+            sources: ["pqai", "signatures", "wots", "variantPricing"],
           },
-          { id: "quhash", stage: "planning", sources: ["pqai", "quhash"] },
+          {
+            id: "quhash",
+            stage: "development",
+            sources: ["pqai", "quhash", "quhashImplementation"],
+          },
           {
             id: "starkOpcodes",
             stage: "development",
-            sources: ["pqai", "stwo"],
+            sources: ["pqai", "stwo", "proofOpcodes"],
           },
         ],
       },
@@ -186,6 +196,7 @@ export const topics = [
     id: "dagknight",
     sources: ["kip2", "dkBranch", "dkPaper", "february"],
     updates: [
+      { id: "diamond", date: "2026-12-21", source: "diamond" },
       { id: "reroute", date: "2026-12-13", source: "reroute" },
       { id: "tiebreak", date: "2026-12-02", source: "tiebreak" },
       { id: "depthLimit", date: "2026-09-08", source: "depth" },

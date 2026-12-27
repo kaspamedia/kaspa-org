@@ -54,16 +54,16 @@
   "items": {
     "pqSignatures": {
       "title": "基于哈希的签名",
-      "summary": "一个 SPHINCS+ 密钥可以为多笔付款签名。WOTS+C 密钥只能签名一次，但签名更小，验证速度更快。Testnet 14 的代码支持 SPHINCS+ 的标准化变体 SLH-DSA-SHA2-128s。",
+      "summary": "一个 SPHINCS+ 密钥可以为多笔付款签名。WOTS+C 密钥只能签名一次，但签名更小，验证速度更快。2026 年 12 月 24 日，Rusty Kaspa 的 pq 分支合入了 WOTS+C 签名验证功能。12 月 25 日，该分支又为 SLH-DSA 的 12 种变体分别设定了脚本执行成本。",
       "note": "一笔包含一个输入和两个输出的 Schnorr 支付约占 300 字节。开发者估计，若原生支持 WOTS+C，优化后的单笔支付约占 1 至 2 kB。按此大小估算，Kaspa 每秒仍可处理 800 至 1,800 笔交易。"
     },
     "starkOpcodes": {
       "title": "在 Kaspa Script 中验证 Stwo 证明",
-      "summary": "契约可以通过 Kaspa Script 验证 Stwo 生成的 STARK 证明。拟议的操作码将支持 BLAKE2s 哈希运算、M31 等有限域上的算术运算，以及用于加快默克尔证明验证速度的 OpHashChain。"
+      "summary": "在测试网 14 上，开发者可以在 Kaspa Script 中利用 BLAKE2s 哈希运算、有限域运算和处理默克尔证明的 OpMerkleFold 来测试 Stwo 证明的验证流程。"
     },
     "quhash": {
       "title": "QuHash 对 UTXO 集合的承诺",
-      "summary": "同步时，节点会根据区块头中的承诺核验收到的未花费交易输出（UTXO）。QuHash 拟取代 MuHash。它使用队列来限制每次更新所需的哈希运算次数，无论集合增长到多大。"
+      "summary": "同步时，节点会根据区块头中的承诺核验收到的未花费交易输出（UTXO）。测试网 14 使用 QuHash 进行这项核验。在主网上用 QuHash 取代 MuHash 仍处于提案阶段。QuHash 使用队列来限制每次更新所需的哈希运算次数，无论集合增长到多大。"
     },
     "kaa": {
       "title": "Kaspa 账户抽象（KAA）",
@@ -121,10 +121,12 @@
   "updates": {
     "latest": "最新进展",
     "earlier": "以往进展",
+    "tn14": "开发者可使用这个 Rusty Kaspa 预发布版在测试网 14 上试用基于哈希的签名、QuHash 和用于验证证明的操作码。主网规则保持不变。",
     "signatureCost": "一项新提案建议根据验证耗时来确定各类 SLH-DSA 签名的验证成本。",
     "wotsOpcode": "一项新提案建议增加操作码，让脚本能够验证 WOTS+C 一次性签名。",
     "signaturesMerged": "用于在 Testnet 14 验证 SPHINCS+ 签名的代码已合并到 Rusty Kaspa 的 pq 分支。",
     "roadmapPublished": "PQAI 路线图介绍了拟议的分叉方案和现有钱包的迁移方式。",
+    "diamond": "菱形着色算法已合入 dagknight 分支。它比较各个候选祖先区块，优先选择能让当前区块的累计蓝色工作量最大的那个。",
     "reroute": "一项提案建议让 DAGKnight 在评估更大范围的区块时，重新考虑应沿哪条路径前进。",
     "tiebreak": "开发者已将一条新规则合并到 Rusty Kaspa 的 DAGKnight 分支，用于在多条竞争路径不分高下时决定选取哪条路径。",
     "depthLimit": "一项提案建议限制 DAGKnight 在对区块排序时需要回溯的深度。",

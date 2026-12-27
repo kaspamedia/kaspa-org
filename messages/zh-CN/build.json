@@ -257,9 +257,9 @@
     },
     "emerging": {
       "python": {
-        "status": "测试版",
+        "status": "稳定版",
         "title": "{pythonSdk}",
-        "description": "已接近完成。如果您的技术栈包含 {python}，现在即可使用。",
+        "description": "使用 v2.3.0 的原生 {python} 绑定，可以按地址分页查询未花费的交易输出。请先在节点上启用 UTXO 索引。",
         "action": "打开代码仓库"
       }
     },
@@ -332,7 +332,8 @@
       "testnet": {
         "title": "测试网",
         "description": "发布到主网前，请先使用公共测试资源。",
-        "faucet": "测试网水龙头"
+        "faucet": "测试网 10 水龙头",
+        "guide": "测试网 14 开发者指南"
       }
     }
   },
@@ -377,7 +378,7 @@
       "python": {
         "label": "{sdk}",
         "title": "{pythonSdk}",
-        "description": "目前处于测试版并已接近完成。{python} 工具正在公开推进，不断扩展开发者能力。"
+        "description": "启用 UTXO 索引和契约索引后，就能用稳定版 {python} 绑定 v2.3.0 按契约 ID 分页查询未花费的交易输出。测试网 14 另有预发布版 v2.3.0.dev1401。"
       },
       "kips": {
         "label": "协议",

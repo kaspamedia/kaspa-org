@@ -54,16 +54,16 @@
   "items": {
     "pqSignatures": {
       "title": "Tanda tangan berbasis hash",
-      "summary": "Satu kunci SPHINCS+ dapat menandatangani banyak pembayaran. Kunci WOTS+C hanya bisa digunakan sekali, tetapi tanda tangannya lebih kecil dan lebih cepat diverifikasi. Kode Testnet 14 mendukung SLH-DSA-SHA2-128s, varian standar SPHINCS+.",
+      "summary": "Satu kunci SPHINCS+ dapat menandatangani banyak pembayaran. Kunci WOTS+C hanya bisa digunakan sekali, tetapi tanda tangannya lebih kecil dan lebih cepat diverifikasi. Verifikasi WOTS+C digabungkan ke cabang pq Rusty Kaspa pada 24 Desember 2026. Pada 25 Desember, cabang itu juga menerapkan biaya eksekusi skrip yang berbeda untuk masing-masing dari 12 varian SLH-DSA.",
       "note": "Pembayaran Schnorr dengan satu input dan dua output membutuhkan sekitar 300 byte. Dengan dukungan bawaan WOTS+C, pengembang memperkirakan bahwa pembayaran yang dioptimalkan akan berukuran 1–2 kB. Dengan ukuran itu, Kaspa diperkirakan masih bisa memproses 800–1.800 transaksi per detik."
     },
     "starkOpcodes": {
       "title": "Bukti Stwo dalam Kaspa Script",
-      "summary": "Covenant dapat menggunakan Kaspa Script untuk memverifikasi bukti STARK yang dibuat oleh Stwo. Kode operasi yang diusulkan akan menambahkan fungsi hash BLAKE2s, aritmetika pada medan hingga seperti M31, serta OpHashChain untuk mempercepat pemeriksaan bukti Merkle."
+      "summary": "Di Testnet 14, pengembang dapat menguji verifikasi bukti Stwo dalam Kaspa Script dengan fungsi hash BLAKE2s, operasi pada medan hingga, dan OpMerkleFold untuk bukti Merkle."
     },
     "quhash": {
       "title": "Komitmen UTXO dengan QuHash",
-      "summary": "Saat melakukan sinkronisasi, node mencocokkan output transaksi yang belum dibelanjakan (UTXO) dengan komitmen di header blok. QuHash diusulkan untuk menggantikan MuHash. QuHash menggunakan antrean untuk membatasi jumlah operasi hash per pembaruan, berapa pun ukuran kumpulannya."
+      "summary": "Saat melakukan sinkronisasi, node mencocokkan output transaksi yang belum dibelanjakan (UTXO) dengan komitmen di header blok. Testnet 14 menggunakan QuHash untuk pemeriksaan ini. Penggantian MuHash dengan QuHash di mainnet masih berupa usulan. QuHash menggunakan antrean untuk membatasi jumlah operasi hash per pembaruan, berapa pun ukuran kumpulannya."
     },
     "kaa": {
       "title": "Abstraksi akun Kaspa (KAA)",
@@ -121,10 +121,12 @@
   "updates": {
     "latest": "Pembaruan terbaru",
     "earlier": "Pembaruan sebelumnya",
+    "tn14": "Dengan versi prarilis Rusty Kaspa ini, pengembang dapat mencoba tanda tangan berbasis hash, QuHash, dan kode operasi untuk verifikasi bukti di Testnet 14. Aturan mainnet tetap sama.",
     "signatureCost": "Sebuah usulan menyarankan penetapan biaya verifikasi untuk setiap jenis tanda tangan SLH-DSA berdasarkan waktu yang dibutuhkan untuk memverifikasinya.",
     "wotsOpcode": "Kode operasi yang diusulkan akan memungkinkan skrip memverifikasi tanda tangan sekali pakai WOTS+C.",
     "signaturesMerged": "Kode verifikasi tanda tangan SPHINCS+ untuk Testnet 14 telah digabungkan ke cabang pq Rusty Kaspa.",
     "roadmapPublished": "Peta jalan PQAI menjelaskan usulan perubahan protokol dan cara migrasi dompet yang sudah ada.",
+    "diamond": "Metode diamond coloring telah digabungkan ke cabang dagknight. Metode ini membandingkan kandidat blok leluhur dan mengutamakan blok yang menghasilkan akumulasi blue work terbesar bagi blok yang sedang dinilai.",
     "reroute": "Perubahan yang diusulkan akan memungkinkan DAGKnight mempertimbangkan kembali jalur yang akan diikuti saat mengevaluasi kumpulan blok yang lebih luas.",
     "tiebreak": "Pengembang telah menggabungkan aturan baru ke cabang DAGKnight di Rusty Kaspa untuk memilih di antara jalur yang bersaing jika terjadi seri.",
     "depthLimit": "Ada usulan untuk membatasi seberapa jauh DAGKnight perlu menelusuri blok terdahulu saat mengurutkan blok.",

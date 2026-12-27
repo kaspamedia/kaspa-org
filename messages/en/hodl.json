@@ -74,7 +74,7 @@
     },
     "security": {
       "label": "Security Check:",
-      "body": "Always verify the first and last few characters of your address before confirming."
+      "body": "Before you confirm, compare the entire withdrawal address with the receive address in your wallet."
     }
   },
   "help": {

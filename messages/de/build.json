@@ -257,9 +257,9 @@
     },
     "emerging": {
       "python": {
-        "status": "Beta",
+        "status": "Stabil",
         "title": "{pythonSdk}",
-        "description": "Fast vollständig. Bereits heute nutzbar, wenn {python} zu deinem Stack gehört.",
+        "description": "Mit den nativen {python}-Bindings in v2.3.0 kannst du nicht ausgegebene Transaktionsausgänge nach Adresse seitenweise abrufen. Aktiviere dazu den UTXO-Index des Nodes.",
         "action": "Repository öffnen"
       }
     },
@@ -332,7 +332,8 @@
       "testnet": {
         "title": "Testnet",
         "description": "Nutze öffentliche Testressourcen, bevor du im Mainnet veröffentlichst.",
-        "faucet": "Testnet-Faucet"
+        "faucet": "Faucet für Testnet 10",
+        "guide": "Entwicklerleitfaden für Testnet 14"
       }
     }
   },
@@ -377,7 +378,7 @@
       "python": {
         "label": "{sdk}",
         "title": "{pythonSdk}",
-        "description": "In der Beta und fast vollständig. Die {python}-Werkzeuge werden offen weiterentwickelt und erweitern die Entwickleroberfläche."
+        "description": "Die stabilen {python}-Bindings v2.3.0 erlauben seitenweise Abfragen nach Covenant-ID, wenn der UTXO- und der Covenant-Index aktiv sind. Für Testnet 14 gibt es die separate Vorabversion v2.3.0.dev1401."
       },
       "kips": {
         "label": "Protokoll",

@@ -257,9 +257,9 @@
     },
     "emerging": {
       "python": {
-        "status": "Beta",
+        "status": "Estable",
         "title": "{pythonSdk}",
-        "description": "Casi completo. Ya puedes usarlo si {python} forma parte de tu pila tecnológica.",
+        "description": "Con los enlaces nativos de {python} de la versión v2.3.0 puedes consultar por páginas las salidas sin gastar de una dirección. Activa primero el índice UTXO del nodo.",
         "action": "Abrir repositorio"
       }
     },
@@ -332,7 +332,8 @@
       "testnet": {
         "title": "Red de pruebas",
         "description": "Usa recursos públicos de prueba antes de publicar en la red principal.",
-        "faucet": "Faucet de la red de pruebas"
+        "faucet": "Faucet de la red de pruebas 10",
+        "guide": "Guía para desarrolladores de la red de pruebas 14"
       }
     }
   },
@@ -377,7 +378,7 @@
       "python": {
         "label": "{sdk}",
         "title": "{pythonSdk}",
-        "description": "En fase beta y casi completo. Las herramientas de {python} se desarrollan abiertamente y amplían las opciones para desarrolladores."
+        "description": "La versión estable v2.3.0 de los enlaces de {python} permite consultar las salidas sin gastar por páginas y por ID de covenant con los índices de UTXO y de covenants activados. La versión preliminar v2.3.0.dev1401 es específica de la red de pruebas 14."
       },
       "kips": {
         "label": "Protocolo",

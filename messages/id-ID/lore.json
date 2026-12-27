@@ -36,11 +36,11 @@
         "overview": "Toccata diaktifkan di mainnet pada 30 Juni 2026 saat skor DAA mencapai 474.165.565. Programabilitas di L1. Covenant -- konsep yang diberi nama oleh Gregory Maxwell dalam unggahan BitcoinTalk tahun 2013 -- adalah aturan pengeluaran yang meneruskan keadaan dari satu transaksi ke transaksi berikutnya. Aturan ini membatasi siapa yang dapat membelanjakan koin dan bagaimana caranya. Inilah arti kemampuan pemrograman dalam lingkungan yang berpegang pada prinsip UTXO dan berorientasi pada verifikasi, seperti Bitcoin atau Kaspa. Covenant membuka jalan bagi brankas, dompet pintar, dan aset native. <bitcoinTalk>BitcoinTalk, 2013</bitcoinTalk>",
         "implementation": "Toccata menambahkan covenant native dan opcode baru ke Kaspa Script dan mengaktifkan OP_CAT, opcode Bitcoin yang banyak diperdebatkan. Header blok memuat komitmen kriptografis atas urutan transaksi aplikasi sebagai dasar bagi Based Apps.",
         "verification": "Toccata juga memperkenalkan verifikasi native untuk bukti Groth16 dan bukti STARK dari RISC Zero di L1. Kedua metode verifikasi masih aktif di mainnet. Rusty Kaspa telah menandai opcode yang digunakan keduanya sebagai usang. Pengembang <advisory>menyarankan agar keduanya dihindari</advisory> untuk penerapan baru di lingkungan produksi. Transfer KAS dan covenant tanpa ZK tidak terpengaruh.",
-        "silverscript": "Silverscript adalah kompiler untuk menulis logika covenant di Kaspa. Kompiler ini mengubah logika covenant yang ditulis dalam bahasa tingkat tinggi menjadi Kaspa Script. v1.0.0 sudah diberi tag dan tersedia. <github>GitHub Silverscript</github>"
+        "silverscript": "Silverscript adalah kompiler untuk menulis logika covenant di Kaspa. Kompiler ini mengubah logika covenant yang ditulis dalam bahasa tingkat tinggi menjadi Kaspa Script. v1.0.3 sudah diberi tag dan tersedia. <github>GitHub Silverscript</github>"
       },
       "dagKnight": {
         "heading": "Hardfork DAGKnight",
-        "overview": "DAGKnight adalah peningkatan protokol konsensus setelah Toccata. Ini merupakan lompatan besar bagi proof-of-work dan konsensus tanpa izin: satu-satunya protokol sinkron sebagian 49% BFT (dalam pengaturan oblivious). Ini adalah langkah menuju proof-of-work yang tahan terhadap pemisahan jaringan. Waktu blok ditargetkan pada kisaran 40–25 milidetik. <paper>Makalah DAGKnight</paper>"
+        "overview": "DAGKnight adalah peningkatan protokol konsensus yang sedang dikembangkan. Ini merupakan lompatan besar bagi proof-of-work dan konsensus tanpa izin: satu-satunya protokol sinkron sebagian 49% BFT (dalam pengaturan oblivious). Ini adalah langkah menuju proof-of-work yang tahan terhadap pemisahan jaringan. Waktu blok ditargetkan pada kisaran 40–25 milidetik. <paper>Makalah DAGKnight</paper>"
       },
       "hardfork2027": {
         "heading": "Hardfork 2027",
@@ -50,7 +50,7 @@
     },
     "closing": {
       "origin": "Kaspa tidak lahir dari siklus sensasi biasa. Kaspa lahir dari riset para peneliti berpengalaman, peluncuran adil, pengembangan sumber terbuka, dan upaya bertahun-tahun untuk terus melangkah maju ketika sebagian besar dunia kripto berhenti.",
-      "summary": "blockDAG yang aktif. 10 BPS di mainnet. Desentralisasi real-time sebagai arah utama. Toccata sudah aktif. DAGKnight menyusul.",
+      "summary": "blockDAG yang aktif. 10 BPS di mainnet. Desentralisasi real-time sebagai arah utama. Toccata sudah aktif. DAGKnight sedang dikembangkan.",
       "early": "Jika semua ini terasa masih dini, memang begitulah adanya."
     }
   },

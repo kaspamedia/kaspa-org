@@ -36,11 +36,11 @@
         "overview": "Toccata activated on mainnet on June 30, 2026, at DAA score 474,165,565. Programmability on L1. Covenants -- the construction coined by Gregory Maxwell in a 2013 BitcoinTalk post -- are spending rules that carry state forward across transactions. They restrict who can spend and how. This is what programmability means in a UTXO-principled, verification-oriented environment like Bitcoin or Kaspa. Covenants open the way to vaults, smart wallets, and native assets. <bitcoinTalk>BitcoinTalk, 2013</bitcoinTalk>",
         "implementation": "Toccata expanded Kaspa Script with native covenants, new opcodes and enabled OP_CAT, the heatedly debated Bitcoin opcode. Block headers carry a sequencing commitment to application transaction ordering, providing infrastructure for based applications.",
         "verification": "Toccata also introduced native verification of Groth16 and RISC Zero STARK proofs at L1. Both verification paths remain active on mainnet. Rusty Kaspa has deprecated the opcode they share. Developers <advisory>advise against using either</advisory> for new production deployments. KAS transfers and non-ZK covenants are unaffected.",
-        "silverscript": "Silverscript is a compiler for writing covenant logic on Kaspa. It takes covenant logic written in high-level language and compiles it down to Kaspa Script. v1.0.0 is tagged and live. <github>Silverscript GitHub</github>"
+        "silverscript": "Silverscript is a compiler for writing covenant logic on Kaspa. It takes covenant logic written in high-level language and compiles it down to Kaspa Script. v1.0.3 is tagged and live. <github>Silverscript GitHub</github>"
       },
       "dagKnight": {
         "heading": "DAGKnight hardfork",
-        "overview": "DAGKnight is the consensus protocol upgrade that follows Toccata. It is a major leap for proof of work and for permissionless consensus: the only 49% BFT partially synchronous protocol (in the oblivious setup). It is a step toward netsplit-resilient proof of work. Block times are targeted for the 40-25 millisecond range. <paper>DAGKnight paper</paper>"
+        "overview": "DAGKnight is a consensus protocol upgrade currently in development. It is a major leap for proof of work and for permissionless consensus: the only 49% BFT partially synchronous protocol (in the oblivious setup). It is a step toward netsplit-resilient proof of work. Block times are targeted for the 40-25 millisecond range. <paper>DAGKnight paper</paper>"
       },
       "hardfork2027": {
         "heading": "2027 hardfork",
@@ -50,7 +50,7 @@
     },
     "closing": {
       "origin": "Kaspa did not come out of the usual hype cycle. It came out of veteran research, fair launch, open-source execution, and years of pushing where most of crypto stopped pushing.",
-      "summary": "A live blockDAG. 10 BPS on mainnet. Real-time decentralization as the north star. Toccata live. DAGKnight next.",
+      "summary": "A live blockDAG. 10 BPS on mainnet. Real-time decentralization as the north star. Toccata live. DAGKnight in development.",
       "early": "If this reads like it's early, that's because it is."
     }
   },

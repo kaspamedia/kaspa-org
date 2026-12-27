@@ -88,6 +88,10 @@ export function useNetworkAccessGroups(): LinkGroup[] {
             label: t("testnet.faucet"),
             href: "https://faucet-tn10.kaspanet.io",
           },
+          {
+            label: t("testnet.guide"),
+            href: "https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md",
+          },
         ],
       },
     ],

@@ -36,11 +36,11 @@
         "overview": "Toccata는 2026년 6월 30일 DAA 점수가 474,165,565일 때 메인넷에서 활성화됐다. L1에서 프로그래밍이 가능해졌다. 커버넌트 -- Gregory Maxwell이 2013년 BitcoinTalk 게시물에서 이름 붙인 구조 -- 는 트랜잭션 간에 상태를 이어 가는 지출 규칙이다. 누가 어떤 방식으로 코인을 사용할 수 있는지 제한한다. Bitcoin이나 Kaspa처럼 UTXO 원칙을 따르고 검증을 중시하는 환경에서 이것이 프로그래밍 가능성의 의미다. 커버넌트는 볼트, 스마트 지갑, 네이티브 자산으로 가는 길을 연다. <bitcoinTalk>BitcoinTalk, 2013</bitcoinTalk>",
         "implementation": "Toccata는 Kaspa Script에 네이티브 커버넌트와 새로운 옵코드를 추가하고 Bitcoin에서 많은 논쟁을 불러온 OP_CAT을 활성화했다. 블록 헤더에는 애플리케이션의 트랜잭션 순서에 대한 암호학적 커밋먼트가 포함되어 Based Apps의 기반을 제공한다.",
         "verification": "Toccata는 Groth16과 RISC Zero STARK 증명을 L1에서 네이티브로 검증하는 기능도 도입했다. 두 검증 방식 모두 메인넷에서 여전히 활성화되어 있다. Rusty Kaspa는 두 방식이 공통으로 사용하는 옵코드를 비권장으로 지정했다. 개발자들은 운영 환경에 새로 배포할 때 <advisory>두 방식 모두 사용하지 않도록 권고한다</advisory>. KAS 전송과 ZK를 사용하지 않는 커버넌트에는 영향이 없다.",
-        "silverscript": "Silverscript는 Kaspa에서 커버넌트 로직을 작성하는 컴파일러다. 고급 언어로 작성된 커버넌트 로직을 Kaspa Script로 컴파일한다. v1.0.0 버전에 태그가 붙었고 현재 사용 가능하다. <github>Silverscript GitHub</github>"
+        "silverscript": "Silverscript는 Kaspa에서 커버넌트 로직을 작성하는 컴파일러다. 고급 언어로 작성된 커버넌트 로직을 Kaspa Script로 컴파일한다. v1.0.3 버전에 태그가 붙었고 현재 사용 가능하다. <github>Silverscript GitHub</github>"
       },
       "dagKnight": {
         "heading": "DAGKnight 하드포크",
-        "overview": "DAGKnight는 Toccata에 이어지는 합의 프로토콜 업그레이드다. 작업 증명과 무허가 합의 모두에 큰 도약으로, 네트워크 지연 상한을 사전에 알 수 없는 환경에서 49%의 비잔틴 장애를 견디는 유일한 부분 동기식 BFT 프로토콜이다. 네트워크 분할에 강한 작업 증명을 향한 한 걸음이다. 블록 시간은 40~25밀리초 범위를 목표로 한다. <paper>DAGKnight 논문</paper>"
+        "overview": "DAGKnight는 현재 개발 중인 합의 프로토콜 업그레이드다. 작업 증명과 무허가 합의 모두에 큰 도약으로, 네트워크 지연 상한을 사전에 알 수 없는 환경에서 49%의 비잔틴 장애를 견디는 유일한 부분 동기식 BFT 프로토콜이다. 네트워크 분할에 강한 작업 증명을 향한 한 걸음이다. 블록 시간은 40~25밀리초 범위를 목표로 한다. <paper>DAGKnight 논문</paper>"
       },
       "hardfork2027": {
         "heading": "2027년 하드포크",
@@ -50,7 +50,7 @@
     },
     "closing": {
       "origin": "Kaspa는 흔한 과대광고의 순환 속에서 탄생하지 않았다. 베테랑 연구진의 연구, 공정한 출시, 오픈 소스 기반의 실행력, 그리고 암호화폐 업계 대부분이 멈춰 선 지점에서도 수년간 계속 밀어붙인 노력에서 탄생했다.",
-      "summary": "가동 중인 blockDAG. 메인넷 10 BPS. 북극성은 실시간 탈중앙화. Toccata는 가동 중이다. 다음은 DAGKnight다.",
+      "summary": "가동 중인 blockDAG. 메인넷 10 BPS. 북극성은 실시간 탈중앙화. Toccata는 가동 중이다. DAGKnight는 개발 중이다.",
       "early": "아직 초기처럼 느껴진다면, 실제로 그렇기 때문이다."
     }
   },

@@ -257,9 +257,9 @@
     },
     "emerging": {
       "python": {
-        "status": "Bêta",
+        "status": "Version stable",
         "title": "{pythonSdk}",
-        "description": "Presque terminé. Utilisable dès aujourd’hui si {python} fait partie de votre pile.",
+        "description": "Les liaisons natives {python} de la version v2.3.0 permettent de consulter page par page les sorties non dépensées d’une adresse. Activez d’abord l’index UTXO du nœud.",
         "action": "Ouvrir le dépôt"
       }
     },
@@ -332,7 +332,8 @@
       "testnet": {
         "title": "Réseau de test",
         "description": "Utilisez les ressources publiques de test avant un déploiement sur le réseau principal.",
-        "faucet": "Robinet du réseau de test"
+        "faucet": "Robinet du réseau de test 10",
+        "guide": "Guide de développement sur le réseau de test 14"
       }
     }
   },
@@ -377,7 +378,7 @@
       "python": {
         "label": "{sdk}",
         "title": "{pythonSdk}",
-        "description": "En version bêta et presque terminé. Les outils {python} progressent ouvertement et élargissent les possibilités offertes aux développeurs."
+        "description": "Avec les index UTXO et covenants activés, les liaisons {python} stables v2.3.0 permettent de parcourir les sorties non dépensées par identifiant de covenant, page par page. La préversion v2.3.0.dev1401 est réservée au réseau de test 14."
       },
       "kips": {
         "label": "Protocole",

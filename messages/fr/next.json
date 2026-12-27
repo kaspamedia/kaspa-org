@@ -54,16 +54,16 @@
   "items": {
     "pqSignatures": {
       "title": "Signatures fondées sur le hachage",
-      "summary": "Une clé SPHINCS+ peut signer de nombreux paiements. Une clé WOTS+C ne sert qu’une fois, mais sa signature est plus petite et plus rapide à vérifier. Le code de Testnet 14 prend en charge SLH-DSA-SHA2-128s, une variante normalisée de SPHINCS+.",
+      "summary": "Une clé SPHINCS+ peut signer de nombreux paiements. Une clé WOTS+C ne sert qu’une fois, mais sa signature est plus petite et plus rapide à vérifier. La branche pq de Rusty Kaspa a intégré la vérification des signatures WOTS+C le 24 décembre 2026, puis un coût d’exécution propre à chacune des 12 variantes de SLH-DSA le 25 décembre.",
       "note": "Un paiement Schnorr avec une entrée et deux sorties occupe environ 300 octets. Avec une prise en charge native de WOTS+C, les développeurs estiment qu’un paiement optimisé occuperait 1 à 2 ko. À cette taille, Kaspa pourrait encore traiter selon eux 800 à 1 800 transactions par seconde."
     },
     "starkOpcodes": {
       "title": "Preuves Stwo dans Kaspa Script",
-      "summary": "Un covenant pourrait utiliser Kaspa Script pour vérifier une preuve STARK produite par Stwo. Les instructions proposées ajouteraient le hachage BLAKE2s, l’arithmétique sur des corps finis comme M31 et OpHashChain pour accélérer la vérification des preuves de Merkle."
+      "summary": "Sur le réseau de test 14, les développeurs peuvent tester la vérification de preuves Stwo dans Kaspa Script avec BLAKE2s, des opérations sur des corps finis et OpMerkleFold pour les preuves de Merkle."
     },
     "quhash": {
       "title": "Engagement QuHash sur les UTXO",
-      "summary": "Lors de la synchronisation, un nœud compare les sorties de transaction non dépensées (UTXO) qu’il reçoit à un engagement dans l’en-tête du bloc. QuHash remplacerait MuHash. Une file d’attente limite le nombre de hachages par mise à jour, quelle que soit la taille de l’ensemble."
+      "summary": "Lors de la synchronisation, un nœud compare les sorties de transaction non dépensées (UTXO) qu’il reçoit à un engagement dans l’en-tête du bloc. Le réseau de test 14 utilise QuHash pour ce contrôle. Sur le réseau principal, le remplacement de MuHash par QuHash reste à l’étude. Une file d’attente limite le nombre de hachages par mise à jour, quelle que soit la taille de l’ensemble."
     },
     "kaa": {
       "title": "Abstraction de compte sur Kaspa (KAA)",
@@ -121,10 +121,12 @@
   "updates": {
     "latest": "Dernière mise à jour",
     "earlier": "Mises à jour précédentes",
+    "tn14": "Cette préversion de Rusty Kaspa permet de tester les signatures fondées sur le hachage, QuHash et les instructions de vérification de preuves sur le réseau de test 14. Les règles du réseau principal restent inchangées.",
     "signatureCost": "Une proposition vise à calculer le coût de vérification de chaque type de signature SLH-DSA en fonction du temps nécessaire à sa vérification.",
     "wotsOpcode": "Une nouvelle instruction permettrait aux scripts de vérifier les signatures à usage unique WOTS+C.",
     "signaturesMerged": "Le code de vérification des signatures SPHINCS+ sur Testnet 14 a été intégré à la branche pq de Rusty Kaspa.",
     "roadmapPublished": "La feuille de route de PQAI a présenté la bifurcation proposée et les possibilités de migration des portefeuilles existants.",
+    "diamond": "La branche dagknight intègre désormais la coloration en diamant. L’algorithme compare les blocs ancêtres possibles et privilégie celui qui donne au bloc le plus de travail bleu cumulé.",
     "reroute": "Une modification proposée permettrait à DAGKnight de réexaminer le choix du chemin à suivre en évaluant un ensemble plus large de blocs.",
     "tiebreak": "Les développeurs ont intégré à la branche DAGKnight de Rusty Kaspa une nouvelle règle pour départager les chemins concurrents en cas d’égalité.",
     "depthLimit": "Une proposition limiterait la profondeur de recherche de DAGKnight lors de l’ordonnancement des blocs.",
