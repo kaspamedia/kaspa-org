@@ -257,9 +257,9 @@
     },
     "emerging": {
       "python": {
-        "status": "Beta",
+        "status": "Stabil",
         "title": "{pythonSdk}",
-        "description": "Hampir selesai. Sudah dapat digunakan jika {python} menjadi bagian dari stack Anda.",
+        "description": "Dengan binding native {python} v2.3.0, Anda dapat menelusuri output yang belum dibelanjakan per halaman berdasarkan alamat. Aktifkan dahulu indeks UTXO pada node.",
         "action": "Buka repo"
       }
     },
@@ -332,7 +332,8 @@
       "testnet": {
         "title": "Testnet",
         "description": "Gunakan sumber daya pengujian publik sebelum merilis ke mainnet.",
-        "faucet": "Faucet testnet"
+        "faucet": "Faucet Testnet 10",
+        "guide": "Panduan pengembang Testnet 14"
       }
     }
   },
@@ -377,7 +378,7 @@
       "python": {
         "label": "{sdk}",
         "title": "{pythonSdk}",
-        "description": "Dalam tahap beta dan hampir selesai. Alat {python} terus dikembangkan secara terbuka dan memperluas sarana bagi pengembang."
+        "description": "Binding {python} versi stabil v2.3.0 dapat menampilkan output yang belum dibelanjakan per halaman berdasarkan ID covenant jika indeks UTXO dan covenant aktif. Versi prarilis v2.3.0.dev1401 khusus untuk Testnet 14."
       },
       "kips": {
         "label": "Protokol",

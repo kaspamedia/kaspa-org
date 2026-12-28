@@ -54,16 +54,16 @@
   "items": {
     "pqSignatures": {
       "title": "Hashbasierte Signaturen",
-      "summary": "Ein einzelner SPHINCS+-Schlüssel kann viele Zahlungen signieren. Ein WOTS+C-Schlüssel kann nur einmal signieren, aber die Signatur ist kleiner und schneller zu prüfen. Der Code für Testnet 14 unterstützt SLH-DSA-SHA2-128s, eine standardisierte Variante von SPHINCS+.",
+      "summary": "Ein einzelner SPHINCS+-Schlüssel kann viele Zahlungen signieren. Ein WOTS+C-Schlüssel kann nur einmal signieren, aber die Signatur ist kleiner und schneller zu prüfen. Am 24. Dezember 2026 wurde die WOTS+C-Prüfung in den pq-Branch von Rusty Kaspa übernommen. Am 25. Dezember folgten eigene Skriptkosten für jede der 12 SLH-DSA-Varianten.",
       "note": "Eine Schnorr-Zahlung mit einem Eingang und zwei Ausgängen benötigt etwa 300 Byte. Bei nativer WOTS+C-Unterstützung schätzen die Entwickler die Größe einer optimierten Zahlung auf 1–2 kB. Damit könnte Kaspa nach ihrer Einschätzung noch 800–1.800 Transaktionen pro Sekunde verarbeiten."
     },
     "starkOpcodes": {
       "title": "Stwo-Beweise in Kaspa Script",
-      "summary": "Ein Covenant könnte mit Kaspa Script einen von Stwo erzeugten STARK-Beweis prüfen. Die vorgeschlagenen Opcodes würden BLAKE2s-Hashing, Arithmetik über endlichen Körpern wie M31 und OpHashChain zur schnelleren Prüfung von Merkle-Beweisen ergänzen."
+      "summary": "Im Testnet 14 können Entwickler die Prüfung von Stwo-Beweisen in Kaspa Script mit BLAKE2s, Rechenoperationen über endlichen Körpern und OpMerkleFold für Merkle-Beweise testen."
     },
     "quhash": {
       "title": "QuHash-Commitment für die UTXO-Menge",
-      "summary": "Bei der Synchronisierung gleicht ein Node die empfangenen, noch nicht ausgegebenen Transaktionsausgänge (UTXO) mit einem Commitment im Blockheader ab. QuHash würde MuHash ersetzen. Eine Warteschlange begrenzt die Zahl der Hashberechnungen je Aktualisierung, unabhängig von der Größe der Menge."
+      "summary": "Bei der Synchronisierung gleicht ein Node die empfangenen, noch nicht ausgegebenen Transaktionsausgänge (UTXO) mit einem Commitment im Blockheader ab. Im Testnet 14 kommt dafür QuHash zum Einsatz. Im Mainnet ist die Ablösung von MuHash durch QuHash noch ein Vorschlag. Eine Warteschlange begrenzt die Zahl der Hashberechnungen je Aktualisierung, unabhängig von der Größe der Menge."
     },
     "kaa": {
       "title": "Kontoabstraktion für Kaspa (KAA)",
@@ -121,10 +121,12 @@
   "updates": {
     "latest": "Letzte Aktualisierung",
     "earlier": "Frühere Aktualisierungen",
+    "tn14": "Mit dieser Vorabversion von Rusty Kaspa können Entwickler hashbasierte Signaturen, QuHash und Opcodes zur Beweisprüfung im Testnet 14 ausprobieren. Die Regeln im Mainnet bleiben unverändert.",
     "signatureCost": "Ein Vorschlag sieht vor, die Prüfkosten für jede SLH-DSA-Signaturvariante anhand der benötigten Prüfzeit zu berechnen.",
     "wotsOpcode": "Ein vorgeschlagener Opcode würde es Skripten ermöglichen, WOTS+C-Einmalsignaturen zu prüfen.",
     "signaturesMerged": "Der Code zur Prüfung von SPHINCS+-Signaturen auf Testnet 14 wurde in den pq-Zweig von Rusty Kaspa übernommen.",
     "roadmapPublished": "Die PQAI-Roadmap stellte die vorgeschlagene Protokolländerung und mögliche Umstiegswege für bestehende Wallets vor.",
+    "diamond": "Diamond Coloring wurde in den Branch dagknight übernommen. Das Verfahren vergleicht mögliche Vorgängerblöcke und bevorzugt denjenigen, mit dem der Block die meiste Blue Work ansammelt.",
     "reroute": "Eine vorgeschlagene Änderung würde es DAGKnight ermöglichen, die Wahl des Pfads zu überdenken, wenn es weitere Blöcke in die Bewertung einbezieht.",
     "tiebreak": "Die Entwickler haben eine neue Regel in den DAGKnight-Branch von Rusty Kaspa übernommen. Sie entscheidet bei Gleichstand zwischen konkurrierenden Pfaden.",
     "depthLimit": "Ein Vorschlag würde begrenzen, wie weit DAGKnight beim Ordnen von Blöcken zurückgehen muss.",

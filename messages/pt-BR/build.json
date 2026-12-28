@@ -257,9 +257,9 @@
     },
     "emerging": {
       "python": {
-        "status": "Em beta",
+        "status": "Estável",
         "title": "{pythonSdk}",
-        "description": "Quase completo. Já pode ser usado hoje se {python} fizer parte da sua stack.",
+        "description": "Com os bindings nativos de {python} da v2.3.0, você pode consultar as saídas não gastas de um endereço por página. Primeiro, ative o índice de UTXO no nó.",
         "action": "Abrir repositório"
       }
     },
@@ -332,7 +332,8 @@
       "testnet": {
         "title": "Rede de testes",
         "description": "Use recursos públicos de teste antes de lançar na mainnet.",
-        "faucet": "Faucet da testnet"
+        "faucet": "Faucet da Testnet 10",
+        "guide": "Guia da Testnet 14 para desenvolvedores"
       }
     }
   },
@@ -377,7 +378,7 @@
       "python": {
         "label": "{sdk}",
         "title": "{pythonSdk}",
-        "description": "Em beta e quase completo. As ferramentas de {python} avançam de forma aberta e ampliam os recursos para desenvolvedores."
+        "description": "Com os índices de UTXO e de covenants ativos, os bindings de {python} da versão estável v2.3.0 permitem paginar as saídas não gastas por ID de covenant. A versão preliminar v2.3.0.dev1401 é exclusiva da Testnet 14."
       },
       "kips": {
         "label": "Protocolo",

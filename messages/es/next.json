@@ -54,16 +54,16 @@
   "items": {
     "pqSignatures": {
       "title": "Firmas basadas en hashes",
-      "summary": "Una clave SPHINCS+ permite firmar muchos pagos. Una clave WOTS+C solo se usa una vez, pero su firma es más pequeña y se verifica más rápido. El código de la red de pruebas 14 admite SLH-DSA-SHA2-128s, una variante estandarizada de SPHINCS+.",
+      "summary": "Una clave SPHINCS+ permite firmar muchos pagos. Una clave WOTS+C solo se usa una vez, pero su firma es más pequeña y se verifica más rápido. El 24 de diciembre de 2026 se incorporó a la rama pq de Rusty Kaspa la verificación de WOTS+C. El día 25 se asignó un coste de ejecución distinto a cada una de las 12 variantes de SLH-DSA.",
       "note": "Un pago con Schnorr de una entrada y dos salidas ocupa unos 300 bytes. Con soporte nativo para WOTS+C, los desarrolladores estiman que un pago optimizado ocuparía entre 1 y 2 kB. Con ese tamaño, calculan que Kaspa aún podría procesar entre 800 y 1.800 transacciones por segundo."
     },
     "starkOpcodes": {
       "title": "Pruebas de Stwo en Kaspa Script",
-      "summary": "Un covenant podría usar Kaspa Script para verificar una prueba STARK generada por Stwo. Los códigos de operación propuestos añadirían la función hash BLAKE2s, aritmética en cuerpos finitos como M31 y OpHashChain para agilizar la verificación de pruebas de Merkle."
+      "summary": "En la red de pruebas 14 se puede experimentar con la verificación de pruebas de Stwo en Kaspa Script mediante BLAKE2s, aritmética en cuerpos finitos y OpMerkleFold para las pruebas de Merkle."
     },
     "quhash": {
       "title": "Compromiso de UTXO con QuHash",
-      "summary": "Al sincronizarse, un nodo contrasta las salidas de transacción sin gastar (UTXO) que recibe con un compromiso de la cabecera del bloque. QuHash sustituiría a MuHash. Usa una cola para limitar el número de hashes por actualización, por mucho que crezca el conjunto."
+      "summary": "Al sincronizarse, un nodo contrasta las salidas de transacción sin gastar (UTXO) que recibe con un compromiso de la cabecera del bloque. La red de pruebas 14 usa QuHash para esta comprobación. Sustituir MuHash por QuHash en la red principal sigue siendo una propuesta. QuHash usa una cola para limitar el número de hashes por actualización, por mucho que crezca el conjunto."
     },
     "kaa": {
       "title": "Abstracción de cuentas de Kaspa (KAA)",
@@ -121,10 +121,12 @@
   "updates": {
     "latest": "Última novedad",
     "earlier": "Novedades anteriores",
+    "tn14": "Esta versión preliminar de Rusty Kaspa permite probar firmas basadas en hashes, QuHash y códigos de operación para verificar pruebas en la red de pruebas 14. Las reglas de la red principal siguen igual.",
     "signatureCost": "Una propuesta plantea calcular el coste de verificar cada tipo de firma SLH-DSA según el tiempo que lleva comprobarla.",
     "wotsOpcode": "Una nueva instrucción permitiría que los scripts verificaran firmas de un solo uso WOTS+C.",
     "signaturesMerged": "El código para verificar firmas SPHINCS+ en la red de pruebas 14 se incorporó a la rama pq de Rusty Kaspa.",
     "roadmapPublished": "La hoja de ruta de PQAI describió la bifurcación propuesta y cómo podrían migrar las billeteras actuales.",
+    "diamond": "La rama dagknight incorporó el coloreado de diamantes. El algoritmo compara posibles antecesores y da preferencia al que aporta al bloque el mayor trabajo azul acumulado.",
     "reroute": "Un cambio propuesto permitiría a DAGKnight reconsiderar qué ruta seguir al evaluar un conjunto más amplio de bloques.",
     "tiebreak": "Los desarrolladores incorporaron a la rama DAGKnight de Rusty Kaspa una nueva regla para desempatar entre rutas en competencia.",
     "depthLimit": "Una propuesta limitaría cuánto debe retroceder DAGKnight para ordenar los bloques.",

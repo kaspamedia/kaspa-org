@@ -77,7 +77,7 @@ export function useDevelopmentCards(): DevelopmentCard[] {
         label: t("python.label", { sdk: BUILD_TERMS.sdk }),
         title: t("python.title", { pythonSdk: BUILD_TERMS.pythonSdk }),
         desc: t("python.description", { python: BUILD_TERMS.python }),
-        href: "https://github.com/kaspanet/kaspa-python-sdk",
+        href: "https://github.com/kaspanet/kaspa-python-sdk/releases",
       },
       {
         id: "kips",

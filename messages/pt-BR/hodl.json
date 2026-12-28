@@ -74,7 +74,7 @@
     },
     "security": {
       "label": "Verificação de segurança:",
-      "body": "Sempre confira os primeiros e os últimos caracteres do seu endereço antes de confirmar."
+      "body": "Antes de confirmar, compare o endereço de saque completo com o endereço de recebimento da sua carteira."
     }
   },
   "help": {

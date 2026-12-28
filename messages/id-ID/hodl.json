@@ -74,7 +74,7 @@
     },
     "security": {
       "label": "Pemeriksaan keamanan:",
-      "body": "Selalu periksa beberapa karakter pertama dan terakhir alamat Anda sebelum mengonfirmasi."
+      "body": "Sebelum mengonfirmasi, cocokkan seluruh alamat penarikan dengan alamat penerimaan di dompet Anda."
     }
   },
   "help": {

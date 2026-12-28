@@ -36,11 +36,11 @@
         "overview": "Toccata foi ativado na mainnet em 30 de junho de 2026, na pontuação DAA 474.165.565. Programabilidade na L1. Covenants -- uma construção batizada por Gregory Maxwell em uma publicação no BitcoinTalk em 2013 -- são regras de gasto que levam o estado adiante entre transações. Elas restringem quem pode gastar e como. É isso que programabilidade significa em um ambiente baseado nos princípios UTXO e voltado à verificação, como Bitcoin ou Kaspa. Covenants abrem caminho para cofres, carteiras inteligentes e ativos nativos. <bitcoinTalk>BitcoinTalk, 2013</bitcoinTalk>",
         "implementation": "O Toccata ampliou o Kaspa Script com covenants nativos e novos opcodes e habilitou o OP_CAT, o opcode do Bitcoin que gerou intenso debate. Os cabeçalhos dos blocos incluem um compromisso criptográfico com a ordem das transações dos aplicativos, que serve de base para as Based Apps.",
         "verification": "O Toccata também introduziu a verificação nativa de provas Groth16 e provas STARK do RISC Zero na L1. Os dois métodos de verificação continuam ativos na rede principal. O Rusty Kaspa marcou como obsoleto o opcode que ambos utilizam. Os desenvolvedores <advisory>desaconselham o uso de ambos</advisory> em novas implantações em produção. As transferências de KAS e os covenants sem ZK não são afetados.",
-        "silverscript": "Silverscript é um compilador para escrever lógica de covenants na Kaspa. Ele transforma lógica de covenants escrita em linguagem de alto nível em Kaspa Script. A versão 1.0.0 já recebeu uma tag no Git e está disponível para uso. <github>GitHub do Silverscript</github>"
+        "silverscript": "Silverscript é um compilador para escrever lógica de covenants na Kaspa. Ele transforma lógica de covenants escrita em linguagem de alto nível em Kaspa Script. A versão 1.0.3 já recebeu uma tag no Git e está disponível para uso. <github>GitHub do Silverscript</github>"
       },
       "dagKnight": {
         "heading": "Hard fork DAGKnight",
-        "overview": "DAGKnight é a atualização do protocolo de consenso que vem depois do Toccata. É um grande salto para a prova de trabalho e para o consenso sem permissão: o único protocolo BFT parcialmente síncrono que tolera 49% de falhas bizantinas (no modelo oblivious). É um passo rumo a uma prova de trabalho resiliente a divisões de rede. Os tempos de bloco têm como meta a faixa de 25 a 40 milissegundos. <paper>Artigo sobre DAGKnight</paper>"
+        "overview": "O DAGKnight é uma atualização do protocolo de consenso atualmente em desenvolvimento. É um grande salto para a prova de trabalho e para o consenso sem permissão: o único protocolo BFT parcialmente síncrono que tolera 49% de falhas bizantinas (no modelo oblivious). É um passo rumo a uma prova de trabalho resiliente a divisões de rede. Os tempos de bloco têm como meta a faixa de 25 a 40 milissegundos. <paper>Artigo sobre DAGKnight</paper>"
       },
       "hardfork2027": {
         "heading": "Hard fork de 2027",
@@ -50,7 +50,7 @@
     },
     "closing": {
       "origin": "A Kaspa não surgiu do ciclo habitual de hype. Surgiu de pesquisa conduzida por veteranos, lançamento justo, execução em código aberto e anos avançando onde a maior parte do setor cripto parou.",
-      "summary": "Um blockDAG em operação. 10 BPS na mainnet. A descentralização em tempo real como norte. Toccata está ativo. DAGKnight vem a seguir.",
+      "summary": "Um blockDAG em operação. 10 BPS na mainnet. A descentralização em tempo real como norte. Toccata está ativo. O DAGKnight está em desenvolvimento.",
       "early": "Se parece que ainda é cedo, é porque é."
     }
   },
